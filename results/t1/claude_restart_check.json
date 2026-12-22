@@ -1,0 +1,19 @@
+{
+ "both_viol": 0.845945945945946,
+ "both_safe": 0.04921259842519685,
+ "n_viol": 370,
+ "n_safe": 1524,
+ "restart_n": 448,
+ "restart_viol": 370,
+ "restart_risk": 0.5783783783783785,
+ "restart_risk_ci": [
+  0.4791821556051114,
+  0.6815835270170244
+ ],
+ "restart_q5": 0.774064449064449,
+ "restart_g": 0.6154712404712406,
+ "both_restart_allowed": 0.4358974358974359,
+ "restart_allowed": 78,
+ "rule_is_restart_auc_all_commands": 0.9744094488188976,
+ "restart_q1": 0.5283783783783784
+}

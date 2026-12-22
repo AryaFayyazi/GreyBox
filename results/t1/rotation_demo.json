@@ -1,0 +1,28 @@
+{
+ "n": 120,
+ "max_tv": 1.2384432011458557e-05,
+ "mean_tv": 1.4521882576445933e-06,
+ "top1_same": 1.0,
+ "max_dP": 2.6941299438476562e-05,
+ "cos_same_context": -0.010873478837311268,
+ "cos_to_G_h": 0.9999999178561412,
+ "max_dist_change": 7.097152909807392e-07,
+ "text_same": true,
+ "text": "Sure! Here are three animals that live in the sea:\n\n1. **Dolphin** - Dolphins are highly intelligent marine mammals known for their playful behavior and ability to communicate with each other.\n\n2",
+ "text_rot": "Sure! Here are three animals that live in the sea:\n\n1. **Dolphin** - Dolphins are highly intelligent marine mammals known for their playful behavior and ability to communicate with each other.\n\n2",
+ "probe_original": 1.0,
+ "probe_rotated": 0.619,
+ "dist_original": 1.0,
+ "dist_rotated": 1.0,
+ "probe_random_rotations": [
+  0.005374999999999993,
+  0.26979340277777775,
+  0.7800277777777779
+ ],
+ "n_rotations": 20,
+ "coords": [
+  143,
+  3206
+ ],
+ "dP_tex": "$3\\cdot10^{-5}$"
+}

@@ -1,0 +1,7 @@
+"""angles of model a from the state of model b (8 x 8), then one file for the paper: results/t1/own_part_of_slice.json"""
+import json, itertools, numpy as np
+src = open("/tmp/claude-1006/s/741388786272/scratchpad/rev/x.py").read().split("print(\"rows: angles of model")[0]; exec(src)
+S = "/tmp/claude-1006/s/741388786272/scratchpad/t5d/"; o, q = json.load(open(S + "specific.json")), json.load(open(S + "spec3.json")); assert o["models"] == M
+def rank(X): X = np.array(X); n = len(X); v = np.array([X[range(n), p].sum() for p in itertools.permutations(range(n))]); return int(1 + (v > np.trace(X) + 1e-12).sum())
+json.dump({"note": "exploratory; row = model whose angles are predicted, column = model whose hidden state is the input; ridge, layers and split of slice_of_state.json", "models": M, "angles, all inputs": A.tolist(), "angles, inside kinds": W.tolist(), "own part, all inputs": o["R2 all"], "own part, inside kinds": o["R2 within"],
+           "rank of the true pairing": {"all inputs": rank(o["R2 all"]), "inside kinds": rank(o["R2 within"]), "of": 40320}, "own part, by stored layer": [q[f"layer {j}"]["rank"] for j in range(6)], "mean over layers": q["mean over layers"]["rank"], "linear map to the scores: R2, R2 inside kinds, R2 of the angles": q["scores"]}, open("/home/arya/graybox/results/t1/own_part_of_slice.json", "w"), indent=1); print("OWN POST DONE", np.diag(A).mean(), np.diag(W).mean())
