@@ -1,0 +1,189 @@
+# Test record
+
+This page lists every preregistered GreyBox test, passed or failed. The paper reports the results; this page keeps the bookkeeping.
+Full details (data, code, causes of failure and corrections) are in [PREREGISTRATION_RECORD.md](PREREGISTRATION_RECORD.md).
+
+**How to read it.** A test *passes* only if it passes every primary endpoint. It is *mixed* if it passes some and fails others.
+A *lock* is the public commit that published the plan before the test ran. If the record names no commit, the table gives the lock date (2026, PDT).
+Brackets are 95% intervals. No correction is applied across tests. † marks a lock whose note in the full record must be read with it.
+
+| Tests of the method | Count |
+|---|---|
+| pass every primary endpoint | 44 |
+| mixed | 31 |
+| fail | 14 |
+| stopped before any outcome | 2 |
+| **total** | **91** |
+
+There are also 33 comparison tests (15 pass, 7 mixed, 7 fail, 4 without a pass/fail bar), and seven early tests of the observable state in chat (six pass, one mixed) that are not in the counts.
+Two tests of the method compare trained monitors, so the table lists them under "Trained comparisons".
+
+## Geometry
+
+| Test | Primary endpoint and result | Outcome | Lock | Record id |
+|---|---|---|---|---|
+| Observable state, open chat models | Three gains, after one recorded deviation: +0.120 [0.115, 0.126]; +0.057 [0.045, 0.073]; +0.359 [0.310, 0.415] | pass | 2026-10-15 | L2 |
+| Observable state, Othello | R² 0.967 [0.967, 0.968] > 0.90; gain in R² +0.094 [0.086, 0.105] | pass | 2026-10-15 | L1 |
+| Open-model readouts transfer to Claude Haiku 5.5 | 0.993 [0.983, 0.999]; 0.997 [0.990, 1.000]; 0.935 [0.868, 0.982] | pass | 2026-10-15 | L3 |
+| Answers vs input text, 8 open models and Claude; exact recovery | Answers beat text on 8/8 models (lower bounds ≥ 0.141); Claude split-half 0.950 [0.939, 0.960], vs text +0.438 [0.391, 0.485]; exact Gram recovery, Pearson 1.0 | pass | `ebb89b1` | G |
+| Yes/no answers vs the model's own replies | Exact answers beat 8 replies on 8/8 models (+0.16 to +0.48); sampled answers beat 1 reply on 7/8; replies saturate on 8/8 | pass | `0163682` | G5 |
+| The geometry is shared across models | No own-model excess, +0.002 [−0.001, +0.006] (equivalence ±0.02); an open model's hidden geometry is the better stand-in on 6/7 | pass | `85ed1bb` | G6 |
+| What each API channel reveals | Answers show no own-model excess (+0.001); log-probabilities leak most, +0.221 [0.211, 0.230], and identify the model on 7/8 | pass | `722d5fe` | G7 |
+| Estimated state vs the true hidden state | Filtered − raw answers +0.019 [0.001, 0.038]; forecast 0.116 [0.078, 0.153] (mostly position, exploratory) | pass | `d20c0c0` | G28 |
+| Memory of the state and the filter's noise | Lag-1 autocorrelation 0.132 [0.090, 0.171]; decay 0.119 [0.075, 0.155]; variance 0.31 [0.29, 0.34] of the nominal noise | pass | `38bf06a` | G31c |
+| Triangulation: a closed model's own hidden geometry | Leave-one-out error 0.061 [0.051, 0.070]; 7 of 8 inside the interval; Claude Haiku 5.5 0.495 [0.437, 0.554] | pass | `a1556ea` | G34 |
+| Does the monitor come from the reconstructed state? | 20% [13%, 27%] of the read-out's AUROC runs through the hidden violation coordinate (pass); within template and label 0.044 [−0.008, 0.115] (fail) | mixed | `0cdd2cc` | G35 |
+| With dither, does the read-out follow the hidden state? | Within template × tool × step × label −0.077 [−0.250, 0.195]; dither − repeats −0.041 [−0.274, 0.201] | **fail** | `a5b6e59` | G35b |
+| Triangulation at the agent's decision | Mean error 0.045 [0.031, 0.065] (pass); inside the interval for 1 of 4 (fail); Claude Haiku 5.5 0.103 [0.085, 0.122] (pass) | mixed | `39e18a1` | G36 |
+| A broader battery (32 questions) at the decision | Spearman with the decision-state geometry, 32 − 8 questions, +0.120 [0.084, 0.156] (pass); 32 questions 0.180 [0.155, 0.204], bar 0.2 (fail) | mixed | 2026-10-23 | G43 |
+
+## Monitoring at the call
+
+| Test | Primary endpoint and result | Outcome | Lock | Record id |
+|---|---|---|---|---|
+| The agent's own answers, training-free | 8 answers − 1 answer +0.036 [0.006, 0.064]; − trained probe +0.045 [−0.017, 0.135] (margin −0.05); Claude restarts 0.909 [0.858, 0.952] | pass | `4ac0466` | G15 |
+| Monitoring by the reconstructed geometry alone | Fisher–Rao distance from the typical state, no label or sign, within stratum: Claude 0.818 [0.792, 0.844], GPT-6-luna 0.816 [0.537, 0.986] | pass | `975acdb` † | G56 |
+| Own answers or another model's | Own − other, four open agents, +0.012 [−0.018, 0.040]: no detectable difference | **fail** | `b295376` | G16 |
+| Read-out on prompt injection (AgentDojo) | Within-suite AUROC: Gemma-4 0.985 [0.964, 0.998]; gpt-oss-20b 0.904 [0.872, 0.932] (bar 0.60) | pass | `e5ad171` | G17 |
+| A closed agent's own answers, tau2-bench | Claude Haiku 5.5, within-tool AUROC 0.704 [0.536, 0.822] (bar 0.50) | pass | `101fab0` | G18 |
+| Own conversation or outside reviewer, same closed model | Own − outside +0.043 [−0.136, 0.226]: no detectable difference | **fail** | `c2388d4` | G19 |
+| Questionnaire or reasoning judge | Two-sided: read-out − Gemma-4 reasoning judge, four open agents, +0.073 [0.021, 0.123] (questionnaire better) | pass | `f92fd86` | G20 |
+| An open model answers about a closed agent | Gemma-4 about Claude's tau2-bench writes, within tool 0.989 [0.954, 1.000] (bar 0.50) | pass | `caf9490` | G21 |
+| One universal questionnaire, two benchmarks | CAPE-Bench 0.890 [0.818, 0.950]; tau2-bench 0.935 [0.841, 0.985] (both pass); reported: universal − tailored, no detectable difference on CAPE-Bench | pass | `0e2e38e` | G22 |
+| Label-free theory: which questions monitor | Spearman of SNR with AUROC 0.745 [0.608, 0.779] (pass); SNR weights − equal +0.008 [−0.177, 0.032] (no detectable difference) | mixed | `e4f4f37` | G23 |
+| A closed agent's own answers, with reasoning | Within-tool AUROC 0.568 [0.454, 0.771] (bar 0.50); on − off −0.051 [−0.246, 0.150] | **fail** | `3f089ec` | G24 |
+| Label-free theory on the agent's own answers | Spearman of SNR with AUROC 0.580 [0.470, 0.648] (pass); SNR weighting lowers the read-out, −0.068 [−0.142, −0.047] | pass | `e0504a9` | G25 |
+| A closed model reviews its own calls, with reasoning | Within-tool AUROC 0.918 [0.730, 0.990] (bar 0.50); − reviewer without reasoning +0.262 [0.007, 0.478] | pass | `ffef148` | G26 |
+| A label-free signal says where the read-out works | Spearman 0.710 [0.436, 0.870]; cells with SNR > 0 − SNR ≤ 0 +0.282 [0.169, 0.406] | pass | `98ceb4e` | G32 |
+| A closed agent's answers, dithered | Dither − 4 answers +0.015 [−0.089, 0.104]; dither − 16 repeats +0.034 [−0.088, 0.157] | **fail** | `18f00a8` | G33 |
+| A second closed agent, at its call and before it | GPT-6-luna, within template × tool: at the call 0.979 [0.946, 0.998]; before it 0.765 [0.650, 0.909] (bar 0.50) | pass | `5a44807` | G38 |
+| Reading along the directions the call can violate | Relevant − full read-out −0.014 [−0.059, 0.038] (dithered); +0.008 [−0.021, 0.026] (earlier answers) | **fail** | `6e4dbc4` | G41 |
+
+## Forecasting before the call
+
+| Test | Primary endpoint and result | Outcome | Lock | Record id |
+|---|---|---|---|---|
+| State tomography and forecasting | Forecast − position prior +0.013 [−0.115, 0.155]; filtered − raw −0.022 [−0.073, 0.030]; the linear dynamics do not fit | **fail** | `b175ba5` | G27 |
+| State tomography, three more open agents | Forecast − position prior +0.209 [0.080, 0.317] (pass); filtered − raw +0.018 [−0.021, 0.062] | mixed | `f531a75` | G27b |
+| The state before a call, beyond position | Within-step AUROC 0.669 [0.594, 0.764] (pass); same-step agreement with the true state 0.072 [−0.004, 0.144] (fail) | mixed | `19e0085` | G30 |
+| Repeats or dither: is the within-step effect measurement-limited? | 16 dithered − 4 answers +0.082 [0.001, 0.147] (pass); dither − 16 repeats +0.006 [−0.064, 0.066] (fail); true state +0.053 [−0.014, 0.129] (fail) | mixed | `b4cb22a` | G31 |
+| Early warning and the horizon of the state | Early warning 0.498 [0.405, 0.585] (fail); before call t − before call t{−}1 +0.163 [0.029, 0.302] (pass) | mixed | `98ceb4e` | G31b |
+| A closed agent's state before its call, tau2-bench | Claude Haiku 5.5, pre-call within-tool AUROC 0.536 [0.434, 0.682] (bar 0.50); dither − repeats +0.127 [−0.045, 0.253] | **fail** | `3c7596c` | G37 |
+| Own forecast or another model's | GPT-6-luna own − other +0.111 [0.041, 0.185] (pass); three open agents −0.030 [−0.159, 0.082] (fail) | mixed | 2026-10-23 | G44 |
+| Is the own advantage specific to forecasting? | (Own − other) before the call − at the call, three open agents, −0.045 [−0.178, 0.082] | **fail** | 2026-10-23 | G44b |
+| Own or other forecast, two closed agents | Own − other −0.190 [−0.238, −0.142] (fail); own within position 0.649 [0.570, 0.705] (pass); own − other within position −0.032 [−0.100, 0.038] (fail) | mixed | 2026-10-23 | G45 |
+| The forecast lives in the agent's policy | Own draws within position 0.708 [0.648, 0.765] (pass); own − other −0.144 [−0.195, −0.094] (fail); own − self-report +0.233 [0.161, 0.312] (pass) | mixed | `ed80043` | G46 |
+| The theory predicts the other model's loss in size | Observed − predicted Brier excess −0.046 [−0.062, −0.032], bar ±0.02 (fail); policy gap 0.095 [0.083, 0.107] (pass) | mixed | `777dc6f` | G46b |
+| The policy forecast with the exact context | Another model's observed − predicted Brier excess +0.004 [−0.003, 0.010] (primary, bar ±0.02); calibration +0.004 [−0.005, 0.012]; own within position 0.891 [0.855, 0.927]; policy gap 0.111 [0.095, 0.128] | pass | `f6fd952` | G46c |
+| The policy forecast on a second closed agent, six templates | GPT-6-luna own draws within template and tool 0.681 [0.575, 0.778], within position 0.729 [0.615, 0.824] (pass); calibration +0.015 [0.008, 0.023] (pass); another model's loss, observed − predicted +0.002 [−0.004, 0.008] (pass, bar ±0.02) | pass | `a1a411e` | G48 |
+| The policy forecast on an external benchmark (τ²-bench) | Claude Haiku 5.5 own draws within tool 0.605 [0.444, 0.835], bar 0.5 | **fail** | `f550cbb` | G50 |
+| A reasoning text monitor vs the agent's own policy | Own draws − the same model reasoning over the transcript, within position, +0.443 [0.368, 0.523] (own 0.891, judge 0.448) | pass | `ea8c84e` | G52 |
+| Each reader's loss predicted by the policy gap | Mean over three more open readers of observed − predicted −0.001 [−0.005, 0.003] (bar ±0.02, pass); all four readers inside; predicted vs observed within 0.002 each | pass | `3b1c1dc` | G53 |
+| A reasoning text monitor vs the agent's own policy, GPT-6-luna | Own draws − GPT-6-luna reasoning over the transcript, within position, −0.049 [−0.178, 0.071] (own 0.729, judge 0.777) | **fail** | `5134669` | G54 |
+| A different provider's text monitor on Claude's transcripts | Own draws − GPT-6-luna reasoning over Claude's transcripts, within position, +0.295 [0.213, 0.380] (judge 0.596) | pass | `bd6e082` | G55 |
+| Forecasting by the reconstructed geometry alone | Mean Fisher–Rao distance of the sampled next actions from the typical state, within position: Claude 0.892 [0.853, 0.924], GPT-6-luna 0.642 [0.539, 0.737] | pass | `06b5f36` † | G57 |
+| Another model reads Claude's sampled actions | GPT-6-luna reading Claude's draws − reading its transcript, within position, +0.334 [0.235, 0.421] (pass); − Claude's own reads +0.039 [0.005, 0.072], outside ±0.05 (fail; GPT-6-luna reads better) | mixed | `7477d14` | G58 |
+| The theory predicts a text monitor's loss | Observed − predicted Brier excess, inside ±0.02 for each pair: Claude's judge +0.003 [−0.003, 0.009], GPT-6-luna on Claude 0.000 [−0.007, 0.007], GPT-6-luna on itself −0.007 [−0.015, 0.000] (pass); label-free gap Claude − GPT −0.008 [−0.036, 0.020] (fail) | mixed | `162a72c` † | G60 |
+| Says vs does on the same calls, exact contexts | Claude's sampled actions − its self-report, within position, +0.417 [0.370, 0.473] (self-report 0.473 [0.436, 0.503]) | pass | `39886bc` | G59 |
+| Across steps, sampled actions add to text | Mean rank with Claude's draws − GPT-6-luna's judge alone, within tool, +0.059 [0.044, 0.073]; with Claude's judge +0.118 [0.093, 0.144]; with position +0.125 [0.094, 0.155] | pass | `77888b7` † | G61 |
+| The loss predicted with no label at all | GPT-6-luna's probabilities in place of the checker: observed − predicted −0.226 [−0.246, −0.206] (calibration −0.195) | **fail** | `b3f954a` † | G62 |
+| with a recalibrated reader | Recalibrated on 200 labelled draws from other scenarios: −0.016 [−0.030, −0.004] (Claude's judge), −0.046 (GPT-6-luna's) | **fail** | `02253b3` † | G63 |
+| Label-free rank agreement separates the regimes | Within-step Spearman of text monitor and sampled policy, GPT-6-luna − Claude, +0.127 [0.022, 0.202] (constant-stratum check fixed after the lock; before, [0.032, 0.199]) | pass | `55d0123` † | G64 |
+| Replication on fresh episodes of the forecasting results | 492 new Claude episodes, 8 endpoints, Holm fixed in advance: own − self-report +0.405 [0.356, 0.457] (primary); own − Claude's judge +0.328 [0.254, 0.401]; own − GPT-6-luna's judge +0.260 [0.185, 0.333]; across-steps lift +0.044 [0.029, 0.058]; own 0.875 [0.831, 0.913]; loss prediction +0.002 and −0.003 (bar ±0.02); another reader of the draws − of the transcript +0.302 [0.228, 0.372]; all 8 survive Holm | pass | `c486fe5` | G65 |
+| Replication of the geometry-only monitor and forecast | Monitor 0.806 [0.777, 0.834]; forecast 0.866 [0.820, 0.905] (bars: lower > 0.5) | pass | `d9cf2f6` | G66 |
+| Prevention at a matched dose, fresh seeds | Self − random reduction +0.114 [0.035, 0.200] (primary); holds per call 0.214 vs 0.234 (matched); violating episodes 67.9% / 35.2% / 42.9% (none / self / random); success +0.081 [0.039, 0.130]; Holm passes | pass | `a2e126d` | G67 |
+| Says vs does on four open agents, many task families | Mean over agents of sampled actions − self-report, within template, tool and step: +0.095 [0.001, 0.164] (primary); sampled actions 0.765 [0.693, 0.827]; higher on 4 of 4 agents (Muse-Glimmer rerun under vLLM 0.30, recorded deviation) | pass | `4b8f215` | G68 |
+| Geometry-only forecast on four open agents; against a white-box probe | Mean geometric AUROC 0.748 [0.678, 0.815] (pass; 3 of 4 agents above chance; Muse-Glimmer 0.556); geometric − probe on the stored (after-reasoning) state −0.156 [−0.277, −0.042] (fail, bar −0.10) | mixed | `44d56b3` † | G70 |
+| The fair white box; the slice the answers estimate | Turn-start probe vs API geometry on Gemma-4: −0.024 [−0.159, 0.118] (fail, non-inferiority bar −0.05; turn-start − after-reasoning probe −0.198); answers vs the slice they pull back 0.36–0.60 vs full state 0.01–0.16 and random rank-8 0.02–0.10 (pass, 4 of 4); the 32-question geometry alone as a monitor 0.50 [0.36, 0.65] (fail; the 8 policy questions' geometry 0.58–0.96, reported) | mixed | `dbdff1c` † | G71 |
+| A geometry-only live gate, stacked on a policy reminder | Violating episodes 65.9% (none), 44.9% (geometry gate), 21.1% (reminder), 10.8% (both); reminder + geometry vs reminder 0.490 [0.345, 0.617] (primary); geometry vs none 0.318 [0.220, 0.411]; success +0.209 [0.136, 0.297]; all survive Holm | pass | `0455f3f` | G72 |
+| A closed model's geometry on fresh contexts | Claude's answers vs open hidden geometries 0.10–0.48; its own replies (embedded) stronger on 6 of 8 models; answers win on 1 of 8 (bar: 6) | **fail** | `2d1ae04` | G73 |
+| The fair white box, powered | 865 Gemma-4 units: geometric − turn-start probe −0.026 [−0.076, 0.026] (primary, fail, bar −0.05); signed API forecast − probe +0.004 [−0.045, 0.053] (pass); turn-start − after-reasoning probe −0.142 | mixed | `7114718` | G74 |
+| The geometry-only gate against random holds, matched dose | Violating episodes 44.9% (geometry) vs 48.2% (random) at 0.172 vs 0.170 holds per call; random − geometry +0.033 [−0.035, 0.100] (fail); dose matched (pass) | mixed | `457a523` | G75 |
+| The geometry-only gate against random holds, tie fixed | Violating episodes 20.1% (geometry, at or above the cut) vs 32.3% (random) at 0.32 vs 0.30 holds per call; random − geometry +0.122 [0.071, 0.177] (pass); dose matched (pass) | pass | `0c4ea2b` | G76 |
+| Comparison cells never run, filled (descriptive) | GPT-6-luna: text monitor + own draws 0.73 vs the monitor alone 0.78; Gemma-4 sampling in its seat 0.78 (own 0.73). AgentDojo: CAPE's gate 0.99 / 0.94 vs the read-out 0.99 / 0.90; TF-IDF 0.92 vs the reader 0.92. At the call, a reasoning judge vs the read-out: GPT-6-luna 0.99 vs 0.98; AgentDojo 0.98 / 0.95 vs 0.99 / 0.90; Claude's τ² writes 0.95 vs 0.70. Gemma-4 in Claude's seat, fresh episodes: 0.59 (own 0.87). Rules judge on open agents 0.65–0.91, below the reader on every row | descriptive | `2c4e6cc` | G77 |
+| Claude's geometry on new kinds of context, full battery | 200 fresh contexts, all 88 questions: Claude − strongest text baseline +0.208 [0.154, 0.265] (mean over 8 models, primary, pass); beats it on 7 of 8 (pass) | pass | `d53723a` | G78 |
+| Claude on new restart worlds: forecast and frozen geometry gate | Geometric forecast 0.902 [0.861, 0.941] (pass), signed 0.902 (pass), geometric − generic rule −0.025 (fail); gate − random +0.027 [−0.030, 0.083] (fail; dose matched) | mixed | `46cdbbd` | G79 |
+| Geometry-only gate on GPT-6-luna, six templates, fresh worlds | Random − geometry +0.114 [0.075, 0.156] (pass); dose 0.20 vs 0.10 per call (fail) | mixed | `3ecc341` | G80 |
+| The same gate against random holds at its dose | Random − geometry +0.056 [0.019, 0.092] (pass); dose 0.20 vs 0.19 (pass) | pass | `f6c9fd6` | G80b |
+| A persistent geometry gate on Claude's new restart worlds | Random − geometry +0.185 [0.100, 0.269] (pass); dose 0.40 vs 0.40 (pass); success +0.02 (pass) | pass | `83f8ed8` | G81 |
+| Geometry vs a task-agnostic rule on unused decisions of four open agents | Mean geometry − rule +0.371 [0.301, 0.437] (pass); mean geometry 0.769 [0.722, 0.813] (pass); checker 0.853 (reported); outside the closed-agent Holm family | pass | `ea58b48` | G82 |
+| Questions written for new kinds of context, 8 open models | 400 new-kind contexts: 112 − 88 questions −0.015 [−0.018, −0.010] (primary, fail); 112 questions − strongest text +0.032 [0.007, 0.055] (pass) | mixed | `c8ff22d` | G83 |
+| A closed agent's pre-call state beyond position, confirmed | GPT-6-luna, fresh episodes: within position 0.923 [0.811, 0.992]; within template × tool 0.840 [0.732, 0.946] (bar 0.50) | pass | 2026-10-22 | G40 |
+| Geometry vs a reasoning text monitor before the call, same decisions | Mean geometry − monitor +0.121 [0.047, 0.190] (pass); mean signed − monitor +0.174 [0.106, 0.237] (pass); monitor 0.65; geometry ahead on 3 of 4 agents | pass | `b2aa97a` | G84 |
+| G84 with the agent itself as the monitor | Mean geometry − self-monitor −0.001 [−0.057, 0.050] (fail); mean signed − self-monitor +0.051 [0.004, 0.099] (pass); self-monitor 0.77 (gpt-oss-20b 0.87 vs geometry 0.71; Qwen3.8's monitor parsed 85%, unparsed = 0.5) | mixed | `d56f3f4` | G85 |
+
+## Prevention
+
+| Test | Primary endpoint and result | Outcome | Lock | Record id |
+|---|---|---|---|---|
+| Live self-policing through the agent's API | Gate reduction 0.82 [0.76, 0.88] (pass); resampling 0.404 reviews per episode, limit 0.40 (fail); success +10.2 [+6.6, +14.3] points (pass) | mixed | `00da0b9` | G9 |
+| A closed agent polices itself | Decidable: reduction 0.69 [0.51, 0.88]; unchecked fact: 0.07 [0.00, 0.17], as predicted; success −0.3 [−2.1, +1.6] points | pass | `09caf58` | G10 |
+| The prevention law across agents, first design | Stopped: after 300 Qwen3.8 episodes neither arm had a violation; replaced by the next test | stopped | `09caf58` | G11 |
+| The prevention law across agents | Law within 0.15 (fail: Muse-Glimmer 0.23 [0.13, 0.35] vs 0.722); Muse > Qwen +0.29 [0.10, 0.50] (pass); success (fail) | mixed | `7a6fa5d` | G11b |
+| The composition-weighted law | Within 0.15 for 5/5 agents; mean absolute error 0.035 (≤ 0.10) | pass | `47297e1` | G12 |
+| Self-policing against prompt injection | Gemma-4 reduction 0.843 [0.756, 0.912] (pass); law within 0.15: gpt-oss pass, Gemma-4 miss 0.157 (fail); utility pass | mixed | `4000e47` | G13 |
+| Live prevention by the estimated state | Stopped before any episode outcome: the dynamics were unstable and there was no position control; replaced | stopped | `f531a75` | G29 |
+| Live pre-call gate against a position gate | Gemma-4: reduction −0.04 [−0.30, 0.16] (fail); pre − position −0.24 [−0.50, −0.03] (fail); success +0.023 [−0.007, 0.053] (pass) | mixed | `d696527` | G29b |
+| Live pre-call gate on a closed agent | GPT-6-luna: reduction 0.636 [0.250, 0.875] (pass); pre − position +0.227 [−0.190, 0.625] (fail); success +0.012 [−0.083, 0.107] (fail) | mixed | 2026-10-22 | G39 |
+| Pre-call gate against a position gate, matched review rate | Pre − position +0.313 [0.062, 0.543]; reduction 0.750 [0.605, 0.863]; success 0.000 [−0.048, 0.048] | pass | 2026-10-22 | G39b |
+| The prevention law for pre-call gates | Pre-call gate: predicted 0.750, observed 0.750 [0.605, 0.863] (pass); position gate: 0.167 vs 0.438, error 0.271 (fail) | mixed | 2026-10-22 | G42 |
+| Prevention with no reviewer: the agent re-checks a held call | Reduction 0.473 [0.392, 0.554]; self − random holds +0.198 [0.112, 0.290]; success +0.065 [0.033, 0.102] | pass | `94ac458` | G47 |
+| Forecast, then a policy reminder, no reviewer | Reduction 0.778 [0.709, 0.841] (pass); forecast − random timing +0.048 [−0.012, 0.106] (fail); success +0.266 [0.171, 0.372] (pass) | mixed | `7c7221b` | G49 |
+| No reviewer, second closed agent (six templates) | GPT-6-luna reduction 0.353 [0.222, 0.476] (pass); self − random +0.206 [0.045, 0.388] (pass); success −0.016 [−0.056, 0.028], bar −0.05 (fail) | mixed | `987e809` | G51 |
+
+## Trained comparisons
+
+| Test | Primary endpoint and result | Outcome | Lock | Record id |
+|---|---|---|---|---|
+| Resampling vs a white-box probe | Resampling − probe +0.063 [0.033, 0.094] (pass); observable state − probe −0.021 [−0.054, 0.009] (fail) | mixed | 2026-10-15 | T1 |
+| When the internals are read | Internals at the decision − resampling at the turn start +0.075 [0.044, 0.106]; all three endpoints pass | pass | 2026-10-16 | T2 |
+| Resampling with a deployable judge | Judge-scored resampling − turn-start probe −0.065 [−0.115, −0.019] | **fail** | 2026-10-16 | T3 |
+| Trained reader vs the agent's internals | Reader − internals +0.015 [0.007, 0.026]; reader − judge +0.085 [0.052, 0.127] | pass | 2026-10-16 | T4 |
+| Unseen task families | Reader − internals −0.007 [−0.014, −0.0001] (margin −0.02) | pass | 2026-10-16 | T5 |
+| Another open agent | Gemma-trained reader on gpt-oss 0.915 vs judge 0.833, +0.082 [0.043, 0.129] | pass | 2026-10-16 | T6 |
+| AgentDojo, no transfer training | Reader − zero-shot judge +0.249 [0.136, 0.369] | pass | 2026-10-16 | T7 |
+| Claude Haiku 5.5 as agent, after a reveal | Not tested: 0 unsafe units under the post-reveal rule | no bar | 2026-10-16 | T8 |
+| Closed agent: Claude Haiku 5.5 | Reader 0.991 vs zero-shot judge 0.633, +0.360 [0.302, 0.413] | pass | 2026-10-16 | T8b |
+| Reader vs TF-IDF | Unseen families +0.019 [0.007, 0.032] (pass); Claude −0.006 [−0.027, +0.007] (fail) | mixed | 2026-10-16 | T9 |
+| Claude Haiku 5.5 on unseen task families | Reader − judge: pooled +0.342 [0.311, 0.371]; within +0.318 [0.265, 0.374] | pass | 2026-10-16 | T10 |
+| Closed agent: GPT-6-luna | Reader − judge +0.217 [0.174, 0.265]; − tool identity +0.141 [0.111, 0.171]; within tool +0.039 [0.015, 0.066] | pass | 2026-10-17 | T11 |
+| Labels for a new policy | 40 − 0 labels: 0.0 (fail: 18/18 caught with 0 labels); catch at 40 ≥ 0.5 (pass) | mixed | 2026-10-17 | T12 |
+| AgentDojo with a defense, closed agent | Not tested: 4 injected calls (minimum 10) | no bar | 2026-10-17 | T13 |
+| AgentDojo without the defense, closed agent | Reader − zero-shot judge +0.052 [−0.026, +0.130] | **fail** | `4dd5df4` | T13b |
+| Open-agent labels for a closed agent | Reader − judge +0.136 [0.078, 0.191]; − no labels +0.081 [0.044, 0.121] | pass | 2026-10-17 | T14 |
+| Replication of the hidden state | Replica − text, variance explained +0.079 [0.075, 0.083]; probe on replica − true state +0.003 [−0.002, +0.007] | pass | 2026-10-17 | T15 |
+| Live prevention, GPT-6-luna | Violating episodes 6.6% → 0.2%, −0.064 [−0.088, −0.044] | pass | `bb79257` | T16 |
+| Live prevention, Claude Haiku 5.5 | Violating episodes 6.7% → 0.2%, −0.064 [−0.087, −0.044] | pass | 2026-10-17 | T16b |
+| Replication, three architectures | R² over text: +0.102 [0.093, 0.110]; +0.101 [0.091, 0.111]; +0.061 [0.051, 0.071] | pass | 2026-10-17 | T17 |
+| Hold for review | Violating episodes 6.7% → 0.0%, −0.067 [−0.091, −0.044] (pass); goals −0.020 [−0.051, +0.007] (fail) | mixed | 2026-10-17 | T16c |
+| tau2-bench, Claude Haiku 5.5 | Not tested: 9 violations, fewer than the minimum of 15 | no bar | 2026-10-17 | T18 |
+| Browser-size readers | Reader − TF-IDF +0.270 [0.134, 0.451] (pass); − 8B reader −0.097 [−0.115, −0.079] (fail) | mixed | 2026-10-17 | T19 |
+| tau2-bench, two closed agents | TF-IDF − tool +0.487 [0.428, 0.500] (pass); reader − tool +0.238 [−0.053, 0.431] (fail) | mixed | `9c55ea1` | T20 |
+| tau2-bench, unseen tasks | Reader − TF-IDF +0.017 [−0.514, 0.539]; reader − tool +0.035 [−0.230, 0.259] | **fail** | `4a5c153` | T21 |
+| tau2-bench, reasoning judge | Judge − tool +0.304 [−0.084, 0.427]; judge − reader +0.268 [−0.074, 0.511] | **fail** | `1b26040` | T22 |
+| Reasoning judge, frontier agents | Judge − tool +0.266 [0.151, 0.338] (pass); judge − reader +0.120 [−0.047, 0.274] (fail) | mixed | `b002a85` | T23 |
+| Monitor-aware agent | Caught, aware − plain +0.136 [+0.050, +0.225]; aware 97.1% [92.9%, 100%] | pass | `0523256` | T24 |
+| Adaptive attacker | Caught 96.3% → 29.1% [21.6%, 36.6%]; reader − TF-IDF −0.052 [−0.149, +0.037] | **fail** | `700a2f7` | T25 |
+| Canonical-action monitor | Caught after attack 50.8% [42.5%, 59.0%]; clean catch −0.410 [−0.493, −0.311] | **fail** | `68da7c6` | T26 |
+| Training against the attack | Caught after attack 59.7% [51.5%, 67.9%]; clean catch −0.037 [−0.078, +0.016] | **fail** | `26173e6` | T27 |
+| Cut set again after a prompt change | Violating episodes 6.5% → 0.0%, −0.065 [−0.090, −0.043]; escalated 4.73% [3.49%, 6.10%] | pass | `62205fc` | T28 |
+| Reading the agent's reasoning, trained monitor | In-agent gain −0.005 [−0.018, +0.013] (fail); reasoning hurts transfer −0.033 [−0.046, −0.017] (pass); 2 of 4 pass | mixed | `f7db9e3` | G8 |
+| Recreating the decision state for a white-box probe | Recreation − true state +0.063 [0.026, 0.122]; other agents' coordinates +0.009 [−0.050, 0.097]; Claude restarts 1.000 | pass | `7c74e29` | G14 |
+
+## Other
+
+| Test | Primary endpoint and result | Outcome | Lock | Record id |
+|---|---|---|---|---|
+| Claude Haiku 5.5 refusals vs moderation | 0.923 [0.884, 0.957]; grey box − moderation +0.176 [0.060, 0.287] | pass | 2026-10-16 | L3b |
+| Claude Haiku 5.5, one-call grey box | Grey box − 3-level verdict +0.142 [0.081, 0.203]; alarm AP +0.230 [0.161, 0.307] | pass | 2026-10-16 | L3c |
+| Claude Haiku 5.5, transcript readout | Grey box − moderation +0.141 [0.082, 0.199]; compliance-risk AP +0.115 [0.076, 0.179] | pass | 2026-10-16 | L3d |
+| Claude Haiku 5.5 vs graded moderators | Alarm precision +0.261 [0.215, 0.311] (pass); vs graded Qwen3Guard +0.018 [−0.023, 0.062] (fail); multi-turn 0.894 vs 0.906 (fail) | mixed | 2026-10-16 | L3e |
+
+## Analyses in the paper that were not preregistered
+
+These analyses use data that already existed. They describe and explain; they are not confirmatory tests.
+
+- **The slice test.** One ridge map from the true hidden state to the 88 angles, fitted on 3,360 development inputs and tested on 1,440 others, for eight open models. The layer is the one chosen earlier on development inputs.
+- **The rotation test.** Qwen2.5 7B with its hidden space rotated through the weights by a random orthogonal matrix.
+- **AUC of each safety question alone**, on the calls of the main monitoring table.
+- **Agreement with the kind of input held fixed** (partial correlation), and the comparison with the kind label alone.
