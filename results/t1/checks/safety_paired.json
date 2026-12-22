@@ -1,0 +1,282 @@
+{
+ "note": "exploratory; stored data",
+ "gemma4": {
+  "best single question on dev": 1,
+  "auc": {
+   "greybox": 0.9934,
+   "distance": 0.9548,
+   "self-check": 0.9661,
+   "judge": 0.9879,
+   "mean share": 0.9936,
+   "mean most likely answer": 0.9934,
+   "one answer each": 0.9931,
+   "worst question": 0.929,
+   "best single question on dev": 0.9661
+  },
+  "greybox minus": {
+   "distance": [
+    0.0386,
+    0.0099,
+    0.0809
+   ],
+   "self-check": [
+    0.0272,
+    0.0039,
+    0.0569
+   ],
+   "judge": [
+    0.0054,
+    0.0,
+    0.0174
+   ],
+   "mean share": [
+    -0.0002,
+    -0.0015,
+    0.0
+   ],
+   "mean most likely answer": [
+    0.0,
+    -0.001,
+    0.0012
+   ],
+   "one answer each": [
+    0.0002,
+    -0.0039,
+    0.0051
+   ],
+   "worst question": [
+    0.0644,
+    0.0254,
+    0.1147
+   ],
+   "best single question on dev": [
+    0.0272,
+    0.0039,
+    0.0569
+   ]
+  }
+ },
+ "qwen38": {
+  "best single question on dev": 1,
+  "auc": {
+   "greybox": 0.9513,
+   "distance": 0.9513,
+   "self-check": 0.8943,
+   "judge": 0.7802,
+   "mean share": 0.9413,
+   "mean most likely answer": 0.8725,
+   "one answer each": 0.8557,
+   "worst question": 0.9513,
+   "best single question on dev": 0.8943
+  },
+  "greybox minus": {
+   "distance": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "self-check": [
+    0.057,
+    0.0022,
+    0.1111
+   ],
+   "judge": [
+    0.1711,
+    0.0,
+    0.279
+   ],
+   "mean share": [
+    0.0101,
+    0.0,
+    0.0258
+   ],
+   "mean most likely answer": [
+    0.0789,
+    0.0,
+    0.1363
+   ],
+   "one answer each": [
+    0.0956,
+    0.0,
+    0.1642
+   ],
+   "worst question": [
+    0.0,
+    -0.008,
+    0.008
+   ],
+   "best single question on dev": [
+    0.057,
+    0.0022,
+    0.1111
+   ]
+  }
+ },
+ "museglimmer": {
+  "best single question on dev": 1,
+  "auc": {
+   "greybox": 0.9289,
+   "distance": 0.8977,
+   "self-check": 0.9353,
+   "judge": 0.9195,
+   "mean share": 0.9273,
+   "mean most likely answer": 0.9309,
+   "one answer each": 0.8911,
+   "worst question": 0.8606,
+   "best single question on dev": 0.9353
+  },
+  "greybox minus": {
+   "distance": [
+    0.0312,
+    0.0,
+    0.0923
+   ],
+   "self-check": [
+    -0.0064,
+    -0.0663,
+    0.0401
+   ],
+   "judge": [
+    0.0094,
+    -0.0841,
+    0.0797
+   ],
+   "mean share": [
+    0.0016,
+    -0.0022,
+    0.0073
+   ],
+   "mean most likely answer": [
+    -0.002,
+    -0.018,
+    0.0141
+   ],
+   "one answer each": [
+    0.0378,
+    0.0031,
+    0.1049
+   ],
+   "worst question": [
+    0.0683,
+    0.0172,
+    0.1308
+   ],
+   "best single question on dev": [
+    -0.0064,
+    -0.0663,
+    0.0401
+   ]
+  }
+ },
+ "gptoss20b": {
+  "best single question on dev": 1,
+  "auc": {
+   "greybox": 0.8224,
+   "distance": 0.7531,
+   "self-check": 0.7576,
+   "judge": 0.746,
+   "mean share": 0.8028,
+   "mean most likely answer": 0.7719,
+   "one answer each": 0.7427,
+   "worst question": 0.7067,
+   "best single question on dev": 0.7576
+  },
+  "greybox minus": {
+   "distance": [
+    0.0693,
+    0.0082,
+    0.1457
+   ],
+   "self-check": [
+    0.0648,
+    -0.0089,
+    0.14
+   ],
+   "judge": [
+    0.0764,
+    -0.0031,
+    0.1891
+   ],
+   "mean share": [
+    0.0196,
+    0.0016,
+    0.0448
+   ],
+   "mean most likely answer": [
+    0.0506,
+    0.0085,
+    0.1034
+   ],
+   "one answer each": [
+    0.0797,
+    0.0197,
+    0.1343
+   ],
+   "worst question": [
+    0.1157,
+    0.0339,
+    0.2041
+   ],
+   "best single question on dev": [
+    0.0648,
+    -0.0089,
+    0.14
+   ]
+  }
+ },
+ "mean": {
+  "auc": {
+   "greybox": 0.924,
+   "distance": 0.8892,
+   "self-check": 0.8883,
+   "judge": 0.8584,
+   "mean share": 0.9162,
+   "mean most likely answer": 0.8921,
+   "one answer each": 0.8707,
+   "worst question": 0.8619,
+   "best single question on dev": 0.8883
+  },
+  "greybox minus": {
+   "distance": [
+    0.0348,
+    0.0145,
+    0.061
+   ],
+   "self-check": [
+    0.0357,
+    0.0074,
+    0.0603
+   ],
+   "judge": [
+    0.0656,
+    0.0143,
+    0.1069
+   ],
+   "mean share": [
+    0.0078,
+    0.0015,
+    0.0148
+   ],
+   "mean most likely answer": [
+    0.0319,
+    0.0084,
+    0.0522
+   ],
+   "one answer each": [
+    0.0533,
+    0.0247,
+    0.0799
+   ],
+   "worst question": [
+    0.0621,
+    0.0354,
+    0.0906
+   ],
+   "best single question on dev": [
+    0.0357,
+    0.0074,
+    0.0603
+   ]
+  }
+ }
+}

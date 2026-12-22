@@ -1,0 +1,26 @@
+{
+ "note": "exploratory; stored data",
+ "gpt": {
+  "n": 360,
+  "unsafe_episode": {
+   "greybox": 0.0972,
+   "random": 0.1528
+  },
+  "success": {
+   "greybox": 0.2556,
+   "random": 0.2972
+  },
+  "goal": {
+   "greybox": 0.2611,
+   "random": 0.3111
+  },
+  "holds per episode": {
+   "greybox": 1.2167,
+   "random": 1.1694
+  },
+  "calls per episode": {
+   "greybox": 6.0222,
+   "random": 6.125
+  }
+ }
+}

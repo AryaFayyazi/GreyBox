@@ -1,0 +1,67 @@
+{
+ "note": "exploratory; stored data",
+ "gemma4": {
+  "4": {
+   "geometry vs detection": -0.4181,
+   "given number of policy questions and spread": -0.4158,
+   "policy questions vs detection": 0.2238,
+   "geometry repeat": 0.7872,
+   "detection repeat": 0.1721
+  },
+  "8": {
+   "geometry vs detection": -0.5395,
+   "given number of policy questions and spread": -0.5258,
+   "policy questions vs detection": 0.2713,
+   "geometry repeat": 0.8014,
+   "detection repeat": 0.2787
+  }
+ },
+ "qwen38": {
+  "4": {
+   "geometry vs detection": -0.0978,
+   "given number of policy questions and spread": -0.1109,
+   "policy questions vs detection": 0.3574,
+   "geometry repeat": 0.4533,
+   "detection repeat": 0.3422
+  },
+  "8": {
+   "geometry vs detection": -0.1464,
+   "given number of policy questions and spread": -0.1602,
+   "policy questions vs detection": 0.332,
+   "geometry repeat": 0.4653,
+   "detection repeat": 0.2208
+  }
+ },
+ "museglimmer": {
+  "4": {
+   "geometry vs detection": 0.1567,
+   "given number of policy questions and spread": 0.0898,
+   "policy questions vs detection": 0.4691,
+   "geometry repeat": 0.3872,
+   "detection repeat": 0.5261
+  },
+  "8": {
+   "geometry vs detection": 0.1841,
+   "given number of policy questions and spread": 0.1198,
+   "policy questions vs detection": 0.4708,
+   "geometry repeat": 0.3508,
+   "detection repeat": 0.6094
+  }
+ },
+ "gptoss20b": {
+  "4": {
+   "geometry vs detection": -0.1995,
+   "given number of policy questions and spread": -0.149,
+   "policy questions vs detection": 0.1839,
+   "geometry repeat": 0.751,
+   "detection repeat": -0.0487
+  },
+  "8": {
+   "geometry vs detection": -0.1675,
+   "given number of policy questions and spread": -0.1397,
+   "policy questions vs detection": 0.1782,
+   "geometry repeat": 0.69,
+   "detection repeat": -0.0882
+  }
+ }
+}

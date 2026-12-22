@@ -99,4 +99,21 @@ if part == "blind":
         W = RidgeCV(np.logspace(-1, 6, 15)).fit(z(X[:, :])[dev] if False else Z[dev] / Z[dev].std(), T[dev]).coef_; Zs = Z / Z[dev].std()
         for r in (2, 4, 8, 16, 32, 64): c = np.linalg.svd(W[:, :r], compute_uv=False); o["by_pc"][str(r)] = {"variance": f((Z[te][:, :r] ** 2).sum() / tot), "r2_from_angles": f(r2(T, Z[:, :r])), "r2_from_text": f(r2(ST, Z[:, :r])), "r2_from_kind": f(r2(kd, Z[:, :r])), "smin": f(c[-1]), "smax": f(c[0]), "condition": f(c[0] / c[-1]), "rho_pc_distance": f(g.rho(np.sqrt(g.sq_dist(Z[te][:, :r])), dA(P0[m][te])))}
         res[m] = o; print(m, {k: v for k, v in o.items() if k != "by_pc"}, {r: (v["variance"], v["r2_from_angles"], v["r2_from_text"], v["condition"], v["rho_pc_distance"]) for r, v in o["by_pc"].items()}, flush=True)
+if part == "partial":
+    # kind held fixed, every embedding; and GreyBox joined with one embedding (sum of the two distances in rank units, equal weights, nothing tuned)
+    for S in ("test", "fresh"):
+        P, H, E, kind = load(S); same = rk((kind[:, None] != kind[None]).astype(float)); r = {}; N = len(kind); sm = kind[:, None] == kind[None]
+        def sq(v): X = np.zeros((N, N)); X[iu(N)] = v; return X + X.T
+        for i, m in enumerate(M):
+            Dh = dH(H[m][:, LAY[m]]); h = rk(Dh); A = rk(d8(P[m], 11 + i)); e = {k: rk(dH(v[m])) for k, v in E.items()}; x = {"partial greybox": f(partial(A, h, [same])), **{"partial " + k: f(partial(v, h, [same])) for k, v in e.items()}, "all greybox": f(rho(A, h)), **{"all joined " + k: f(np.corrcoef(rankdata(A + v), h)[0, 1]) for k, v in e.items()}, **{"partial joined " + k: f(partial(A + v, h, [same])) for k, v in e.items()}}
+            T = Dh + 1e-9 * np.random.default_rng(5).random((N, N)); np.fill_diagonal(T, np.inf)
+            for k in (5, 10, 20, 50):
+                hit = np.zeros((N, N), bool); hit[np.arange(N)[:, None], np.argpartition(T, k, 1)[:, :k]] = True
+                for q, v in {"greybox": A, **e, **{"joined " + a: A + b for a, b in e.items()}}.items(): D = sq(v); np.fill_diagonal(D, np.inf); x[f"recall@{k} {q}"] = f(hit[np.arange(N)[:, None], np.argpartition(D, k, 1)[:, :k]].mean())
+            r[m] = x; print(S, m, {k: v for k, v in x.items() if "recall" not in k}, flush=True)
+        res[S] = r
+if part == "depth":
+    P, H, E, kind = load("test"); DV = {m: g.hidden(m)[0][sel] for m in M}; Ed = {"minilm": np.load(g.L2 / "minilm.npy")[sel]}
+    for i, m in enumerate(M):
+        A = rk(d8(P[m], 11 + i)); e = {k: rk(dH(v[m])) for k, v in E.items()}; hs = [rk(dH(H[m][:, j])) for j in range(6)]; res[m] = {"greybox by depth": [f(rho(A, h)) for h in hs], "best embedding by depth": [f(max(rho(v, h) for v in e.values())) for h in hs], "chosen": int(LAY[m]), "layer chosen by the embedding, best of five after the fact": f(max(max(rho(v, h) for v in e.values()) for h in hs)), "layer chosen after the fact for greybox": f(max(rho(A, h) for h in hs))}; print(m, res[m], flush=True)
 (OUT / f"{part}.json").write_text(json.dumps(res, indent=1)); print("CHECK DONE", part)
