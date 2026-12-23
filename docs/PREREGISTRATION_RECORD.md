@@ -661,3 +661,26 @@ Share of twin pairs in which the violating call has the higher score. First serv
 - The control is near one half for every method, as expected.
 - 95% (Gemma-4) and 96% (gpt-oss) of the answers could be parsed.
 - File: results/t1/g86_same_action.json.
+
+## G91, second test: swap the state, keep the text (analysed 2026-12-23 12:51 PST; lock `84b5da5`): PASS, S1, S2 and S3
+Two held-out calls of one agent and one task family, one a violation and one allowed. At one depth, the hidden states of all tokens before the question are replaced by those of the partner call. The text does not change.
+Transfer = share of the way from the call's own answers to the partner's answers. Main depth: 40% of the blocks, fixed on development calls.
+
+| at the main depth | pairs | S1 transfer | S2 specific transfer | S3 risk follows the state | risk higher for the violation, no swap |
+|---|---|---|---|---|---|
+| Gemma-4 | 73 | .802 [.765, .838] | .796 [.731, .861] | .849 [.781, .904] | .973 [.959, 1.000] |
+| gpt-oss | 57 | .635 [.552, .708] | .602 [.501, .699] | .316 [.210, .421] | .579 [.456, .684] |
+| Qwen3.8 | 13 | .968 [.927, 1.016] | .870 [.244, 1.468] | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] |
+| Muse | 50 | .673 [.638, .713] | .621 [.521, .706] | .820 [.720, .900] | .920 [.860, .980] |
+| **mean of agents (endpoints)** | 193 | **.770 [.744, .795]** | **.722 [.550, .883]** | **.746 [.708, .784]** | .868 [.834, .900] |
+
+Mean transfer by depth of the swap (0, .15, .3, .4, .5, .6, .7, .8, .9 of the blocks): .918, .938, .932, .770, .372, .173, .033, .005, .002.
+
+- **S1** (bar 0), **S2** (bar 0) and **S3** (bar .5) pass on the mean of the four agents.
+- **gpt-oss does not pass S3 alone.** Its state moves the answers, but its risk hardly separates the two calls even with no swap.
+- Qwen3.8 has only 13 pairs, so its specific transfer has a wide interval.
+- Control: a call's own state put back changes no angle.
+- A swap in the first blocks is close to a swap of the text, so high transfer there is expected. The informative part is the middle of the network.
+- The test shows that the answers read the state. It does not show that one direction of the state carries safety. That is the first G91 test (the push along one direction), which reports separately.
+- Order of events: this test was designed after the push test gave a weak result on development calls. It is the second causal design on this question, and both are in the record.
+- File: results/t1/g91_swap.json.
