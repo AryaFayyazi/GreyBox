@@ -1,0 +1,18 @@
+{
+ "gemma4": {
+  "place": "call",
+  "dose": 2.0
+ },
+ "gptoss20b": {
+  "place": "call",
+  "dose": 2.0
+ },
+ "qwen38": {
+  "place": "call",
+  "dose": 4.0
+ },
+ "museglimmer": {
+  "place": "call",
+  "dose": 2.0
+ }
+}
