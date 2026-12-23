@@ -33,3 +33,17 @@ This test asks that wider question. We designed it after we saw the weak develop
 ## What a pass can and cannot show
 A pass shows that the answers are read from the state of the call at that depth, and not only from the text. It does not show that one direction carries safety, and it does not show that hidden states of closed models behave the same.
 Qwen3.8 has few held-out pairs (13), so its own interval will be wide.
+
+## Step 1 result and lock (2026-12-23 12:15 PST; before any held-out pair is read)
+Development, 40 pairs per agent (job 5949). File: results/t1/g91_swap_DEV.json.
+
+| share of the network | 0 | .15 | .3 | .4 | .5 | .6 | .7 | .8 | .9 |
+|---|---|---|---|---|---|---|---|---|---|
+| transfer, mean of four agents | .92 | .93 | .92 | **.75** | .36 | .18 | .03 | .01 | .00 |
+| specific transfer | .89 | .93 | .90 | **.75** | .40 | .19 | .03 | .00 | .00 |
+| risk follows the state | .81 | .78 | .76 | **.70** | .38 | .30 | .18 | .18 | .18 |
+
+- **Main depth: share .4**, by the rule of step 1 (the deepest depth with a mean transfer of at least .5). Transfer per agent there: Gemma-4 .81, Qwen3.8 .95, Muse-Glimmer .64, gpt-oss .60.
+- The own state put back changed no answer in any agent.
+- The risk of gpt-oss without written reasoning does not separate the two calls of a pair, also without a swap (.53). So this agent adds only noise to S3.
+- The held-out pairs are now read once: slurm/g91swap.sh with STAGE=test. Bars S1, S2 and S3 at share .4 as above.
