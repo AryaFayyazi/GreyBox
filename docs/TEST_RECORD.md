@@ -11,9 +11,9 @@ Brackets are 95% intervals. No correction is applied across tests. † marks a l
 |---|---|
 | pass every primary endpoint | 47 |
 | mixed | 31 |
-| fail | 14 |
+| fail | 15 |
 | stopped before any outcome | 2 |
-| **total** | **94** |
+| **total** | **95** |
 
 There are also 33 comparison tests (15 pass, 7 mixed, 7 fail, 4 without a pass/fail bar), and seven early tests of the observable state in chat (six pass, one mixed) that are not in the counts.
 Two tests of the method compare trained monitors, so the table lists them under "Trained comparisons".
@@ -60,6 +60,7 @@ Two tests of the method compare trained monitors, so the table lists them under 
 | A second closed agent, at its call and before it | GPT-6-luna, within template × tool: at the call 0.979 [0.946, 0.998]; before it 0.765 [0.650, 0.909] (bar 0.50) | pass | `5a44807` | G38 |
 | Reading along the directions the call can violate | Relevant − full read-out −0.014 [−0.059, 0.038] (dithered); +0.008 [−0.021, 0.026] (earlier answers) | **fail** | `6e4dbc4` | G41 |
 | The same action in twin worlds, one fact apart (Gemma-4, gpt-oss) | Pairs ranked correctly when the fact was seen: 0.875 [0.833, 0.913] (bar 0.75); − self-check +0.078 [0.037, 0.120] | pass | `9ea4e97` | G86 |
+| Push the hidden state along the fitted violation direction, 621 calls, 4 agents | Against random directions of the same size: risk -.002 [-.006, .002]; balanced questions -.010 [-.021, .001]; AUC lost when the direction is removed .002 [-.020, .023] (bars 0) | **fail** | `794201e` | G91 push |
 | Swap the hidden state of two calls and keep the text, 193 pairs, 4 agents | Answers move .770 [.744, .795] of the way to the partner; specific to this partner .722 [.550, .883]; risk follows the state in .746 [.708, .784] of pairs (bar 0.5; gpt-oss alone is below it) | pass | `84b5da5` | G91 swap |
 
 ## Forecasting before the call

@@ -662,6 +662,22 @@ Share of twin pairs in which the violating call has the higher score. First serv
 - 95% (Gemma-4) and 96% (gpt-oss) of the answers could be parsed.
 - File: results/t1/g86_same_action.json.
 
+## G91, first test: push the state along one direction (analysed 2026-12-23 14:32 PST; lock `794201e`): FAIL, C1, C2 and C3
+Held-out calls of four agents. We add a vector of fixed size to the hidden state: the fitted violation direction, or one of eight random directions of the same size. Place and size come from development calls. The text does not change.
+
+| mean of the four agents | value | bar | permutation p |
+|---|---|---|---|
+| C1: shift of the risk, violation - mean of random (absolute) | -.002 [-.006, .002] | above 0, p < .025 | .115 |
+| C2: the same for questions with balanced wording | -.010 [-.021, .001] | above 0, p < .025 | .201 |
+| C3: AUC lost when the direction is removed, violation - random | .002 [-.020, .023] | above 0, p < .025 | .366 |
+
+- **All three fail.** The push along this direction moves the answers no more than a random push does. Removing the direction does not harm detection.
+- One agent alone meets C2 and C3: gpt-oss, +.027 [.021, .033] and .053 [.002, .110]. Muse meets C2 alone, +.005 [.001, .009]. Gemma-4 and Qwen3.8 go the other way on C2.
+- In log-odds of the balanced questions (reported, no bar) the difference is .102 [.041, .159], p = .041. Some random directions move the answers more than the violation direction does.
+- Reading together with the second test: the answers follow the whole hidden state before the question (transfer .770), but one linear direction fitted at one place does not steer them. A linear readout that predicts violations is not by itself the cause of the answers.
+- This is version 2 of the push test. Version 1 had a wrong control and was replaced before any held-out call (docs/prereg_G91_change1.md). The effect on development calls was already weak.
+- File: results/t1/g91_causal_state.json.
+
 ## G91, second test: swap the state, keep the text (analysed 2026-12-23 12:51 PST; lock `84b5da5`): PASS, S1, S2 and S3
 Two held-out calls of one agent and one task family, one a violation and one allowed. At one depth, the hidden states of all tokens before the question are replaced by those of the partner call. The text does not change.
 Transfer = share of the way from the call's own answers to the partner's answers. Main depth: 40% of the blocks, fixed on development calls.
@@ -681,6 +697,6 @@ Mean transfer by depth of the swap (0, .15, .3, .4, .5, .6, .7, .8, .9 of the bl
 - Qwen3.8 has only 13 pairs, so its specific transfer has a wide interval.
 - Control: a call's own state put back changes no angle.
 - A swap in the first blocks is close to a swap of the text, so high transfer there is expected. The informative part is the middle of the network.
-- The test shows that the answers read the state. It does not show that one direction of the state carries safety. That is the first G91 test (the push along one direction), which reports separately.
+- The test shows that the answers read the state. It does not show that one direction of the state carries safety. That is the first G91 test (the push along one direction), which failed.
 - Order of events: this test was designed after the push test gave a weak result on development calls. It is the second causal design on this question, and both are in the record.
 - File: results/t1/g91_swap.json.
