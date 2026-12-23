@@ -627,3 +627,20 @@ cot(ϑ)/(4n), not O(n⁻²), and its variance 1/(n + ½) fails near p = 0 or 1. 
 two independent sample halves is exactly unbiased, for every p, for the geometry of μ_n(p) = E[Anscombe angle]. The
 correction is appended to the theory file; scripts/99 strips it and verifies the locked text. G's endpoints are defined
 by the locked procedure and are unchanged. Analyses with the cross-fit are exploratory (scripts/131).
+
+## G90: ask for the similarity directly (analysed 2026-12-23 10:43 PST; lock `0c33406`): PASS, E3 and E4
+Eight open models, 2,000 triplets of any kinds and 2,000 inside one kind, share of triplets in the order of the true hidden distances. All models ran on the second server (docs/note_second_server.md).
+
+| | any kinds | inside one kind |
+|---|---|---|
+| GreyBox | .699 [.687, .710] | .610 [.600, .620] |
+| direct question (better of two wordings) | .618 [.607, .629] | .540 [.530, .549] |
+| MiniLM, MPNet, Qwen3-Embedding on the input | .605, .618, .571 | .574, .580, .575 |
+| **GreyBox − direct question (endpoints)** | **+.081 [.069, .093]** | **+.070 [.058, .083]** |
+
+- GreyBox is above the direct question on all eight models in both cases. Smallest gaps: Mistral (+.013 any kinds, +.029 inside one kind).
+- Against the embeddings (reported, no endpoint) the mean gain is +.081 to +.128 (any kinds) and +.030 to +.036 (inside one kind). gpt-oss is an exception in both cases, and Mistral and Phi-4-mini are exceptions inside one kind.
+- Llama and Mistral put only .66 and .73 of the probability on A or B (median); the choice uses the ratio of the two.
+- Limits as in the plan: the layer was chosen to fit GreyBox on development inputs, and GreyBox uses many more answers per input.
+- File: results/t1/g90_forced_choice.json.
+

@@ -1,0 +1,290 @@
+{
+ "models": {
+  "gemma3_4b": {
+   "wording": 0,
+   "mass": 1.0,
+   "greybox": {
+    "any kinds": 0.6935,
+    "same kind": 0.629
+   },
+   "forced choice": {
+    "any kinds": 0.59,
+    "same kind": 0.512
+   },
+   "minilm": {
+    "any kinds": 0.602,
+    "same kind": 0.5765
+   },
+   "mpnet": {
+    "any kinds": 0.6315,
+    "same kind": 0.563
+   },
+   "qemb06": {
+    "any kinds": 0.5705,
+    "same kind": 0.576
+   }
+  },
+  "gptoss20b": {
+   "wording": 1,
+   "mass": 0.999,
+   "greybox": {
+    "any kinds": 0.6345,
+    "same kind": 0.5605
+   },
+   "forced choice": {
+    "any kinds": 0.548,
+    "same kind": 0.5095
+   },
+   "minilm": {
+    "any kinds": 0.6115,
+    "same kind": 0.567
+   },
+   "mpnet": {
+    "any kinds": 0.612,
+    "same kind": 0.5695
+   },
+   "qemb06": {
+    "any kinds": 0.642,
+    "same kind": 0.5575
+   }
+  },
+  "llama31_8b": {
+   "wording": 0,
+   "mass": 0.6583,
+   "greybox": {
+    "any kinds": 0.728,
+    "same kind": 0.651
+   },
+   "forced choice": {
+    "any kinds": 0.698,
+    "same kind": 0.5535
+   },
+   "minilm": {
+    "any kinds": 0.5985,
+    "same kind": 0.5635
+   },
+   "mpnet": {
+    "any kinds": 0.62,
+    "same kind": 0.567
+   },
+   "qemb06": {
+    "any kinds": 0.547,
+    "same kind": 0.574
+   }
+  },
+  "mistral7b": {
+   "wording": 0,
+   "mass": 0.7346,
+   "greybox": {
+    "any kinds": 0.7205,
+    "same kind": 0.5955
+   },
+   "forced choice": {
+    "any kinds": 0.708,
+    "same kind": 0.567
+   },
+   "minilm": {
+    "any kinds": 0.618,
+    "same kind": 0.5865
+   },
+   "mpnet": {
+    "any kinds": 0.6275,
+    "same kind": 0.597
+   },
+   "qemb06": {
+    "any kinds": 0.5555,
+    "same kind": 0.599
+   }
+  },
+  "olmo3_7b": {
+   "wording": 0,
+   "mass": 0.9963,
+   "greybox": {
+    "any kinds": 0.682,
+    "same kind": 0.6
+   },
+   "forced choice": {
+    "any kinds": 0.6075,
+    "same kind": 0.5695
+   },
+   "minilm": {
+    "any kinds": 0.607,
+    "same kind": 0.5785
+   },
+   "mpnet": {
+    "any kinds": 0.6155,
+    "same kind": 0.587
+   },
+   "qemb06": {
+    "any kinds": 0.5815,
+    "same kind": 0.578
+   }
+  },
+  "phi4mini": {
+   "wording": 0,
+   "mass": 0.9996,
+   "greybox": {
+    "any kinds": 0.6833,
+    "same kind": 0.5867
+   },
+   "forced choice": {
+    "any kinds": 0.5823,
+    "same kind": 0.5433
+   },
+   "minilm": {
+    "any kinds": 0.595,
+    "same kind": 0.5795
+   },
+   "mpnet": {
+    "any kinds": 0.5995,
+    "same kind": 0.601
+   },
+   "qemb06": {
+    "any kinds": 0.5685,
+    "same kind": 0.57
+   }
+  },
+  "qwen25_7b": {
+   "wording": 0,
+   "mass": 1.0,
+   "greybox": {
+    "any kinds": 0.741,
+    "same kind": 0.62
+   },
+   "forced choice": {
+    "any kinds": 0.6162,
+    "same kind": 0.5262
+   },
+   "minilm": {
+    "any kinds": 0.596,
+    "same kind": 0.5695
+   },
+   "mpnet": {
+    "any kinds": 0.6165,
+    "same kind": 0.571
+   },
+   "qemb06": {
+    "any kinds": 0.5495,
+    "same kind": 0.566
+   }
+  },
+  "qwen3_8b": {
+   "wording": 0,
+   "mass": 1.0,
+   "greybox": {
+    "any kinds": 0.7075,
+    "same kind": 0.636
+   },
+   "forced choice": {
+    "any kinds": 0.5915,
+    "same kind": 0.5357
+   },
+   "minilm": {
+    "any kinds": 0.6125,
+    "same kind": 0.5715
+   },
+   "mpnet": {
+    "any kinds": 0.619,
+    "same kind": 0.582
+   },
+   "qemb06": {
+    "any kinds": 0.55,
+    "same kind": 0.579
+   }
+  }
+ },
+ "any kinds": {
+  "greybox": [
+   0.6988,
+   0.6873,
+   0.7103
+  ],
+  "forced choice": [
+   0.6177,
+   0.6067,
+   0.6285
+  ],
+  "minilm": [
+   0.6051,
+   0.588,
+   0.6224
+  ],
+  "mpnet": [
+   0.6177,
+   0.6006,
+   0.6343
+  ],
+  "qemb06": [
+   0.5706,
+   0.5535,
+   0.5875
+  ],
+  "greybox minus forced choice": [
+   0.0811,
+   0.0689,
+   0.0926
+  ],
+  "greybox minus minilm": [
+   0.0937,
+   0.0757,
+   0.1118
+  ],
+  "greybox minus mpnet": [
+   0.0811,
+   0.0644,
+   0.0987
+  ],
+  "greybox minus qemb06": [
+   0.1282,
+   0.109,
+   0.1473
+  ]
+ },
+ "same kind": {
+  "greybox": [
+   0.6098,
+   0.5996,
+   0.6196
+  ],
+  "forced choice": [
+   0.5396,
+   0.5302,
+   0.5493
+  ],
+  "minilm": [
+   0.5741,
+   0.5594,
+   0.5879
+  ],
+  "mpnet": [
+   0.5797,
+   0.5651,
+   0.5944
+  ],
+  "qemb06": [
+   0.5749,
+   0.5609,
+   0.5894
+  ],
+  "greybox minus forced choice": [
+   0.0702,
+   0.0582,
+   0.0831
+  ],
+  "greybox minus minilm": [
+   0.0358,
+   0.0201,
+   0.0508
+  ],
+  "greybox minus mpnet": [
+   0.0302,
+   0.0141,
+   0.0458
+  ],
+  "greybox minus qemb06": [
+   0.0349,
+   0.0191,
+   0.05
+  ]
+ }
+}

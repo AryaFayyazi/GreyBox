@@ -56,7 +56,7 @@ the comparison in the paper; they need labels and do not transfer to new kinds o
 - See a monitor on a closed frontier agent (Claude Haiku 5.5), action by action, in 3D.
 - Read every preregistered result, with the failures.
 
-**Test record:** [docs/TEST_RECORD.md](docs/TEST_RECORD.md) lists all 91 tests of the method and all comparison tests, passed or failed.
+**Test record:** [docs/TEST_RECORD.md](docs/TEST_RECORD.md) lists all 92 tests of the method and all comparison tests, passed or failed.
 
 **Model card:** [MODEL_CARD.md](MODEL_CARD.md) (training data, measured performance, limits of the released probes).
 

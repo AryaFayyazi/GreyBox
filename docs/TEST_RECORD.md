@@ -9,11 +9,11 @@ Brackets are 95% intervals. No correction is applied across tests. † marks a l
 
 | Tests of the method | Count |
 |---|---|
-| pass every primary endpoint | 44 |
+| pass every primary endpoint | 45 |
 | mixed | 31 |
 | fail | 14 |
 | stopped before any outcome | 2 |
-| **total** | **91** |
+| **total** | **92** |
 
 There are also 33 comparison tests (15 pass, 7 mixed, 7 fail, 4 without a pass/fail bar), and seven early tests of the observable state in chat (six pass, one mixed) that are not in the counts.
 Two tests of the method compare trained monitors, so the table lists them under "Trained comparisons".
@@ -36,6 +36,7 @@ Two tests of the method compare trained monitors, so the table lists them under 
 | With dither, does the read-out follow the hidden state? | Within template × tool × step × label −0.077 [−0.250, 0.195]; dither − repeats −0.041 [−0.274, 0.201] | **fail** | `a5b6e59` | G35b |
 | Triangulation at the agent's decision | Mean error 0.045 [0.031, 0.065] (pass); inside the interval for 1 of 4 (fail); Claude Haiku 5.5 0.103 [0.085, 0.122] (pass) | mixed | `39e18a1` | G36 |
 | A broader battery (32 questions) at the decision | Spearman with the decision-state geometry, 32 − 8 questions, +0.120 [0.084, 0.156] (pass); 32 questions 0.180 [0.155, 0.204], bar 0.2 (fail) | mixed | 2026-10-23 | G43 |
+| Asking directly which of two inputs is closer to a third, 4,000 triplets, 8 open models | GreyBox − direct question: any kinds +0.081 [0.069, 0.093]; inside one kind +0.070 [0.058, 0.083] | pass | `0c33406` | G90 |
 
 ## Monitoring at the call
 
