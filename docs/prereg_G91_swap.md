@@ -13,6 +13,8 @@ This test asks that wider question. We designed it after we saw the weak develop
 - Pairs: one violation and one allowed call of the same agent and task family, from different or equal scenarios. Every call is in at most one pair. Same calls as the first test.
 - Each prompt has the conversation, the proposed call, and one question. At one depth we replace the hidden states of all tokens before the question by those of the partner (aligned from the end).
   The text, the layers before this depth, the question and the answer are not touched. The question can still read the own text in the earlier layers.
+- Added 2026-12-23 11:00 PST, before the first run: the two prompts can differ in length (most in Qwen3.8). The swap covers as many tokens as the shorter prompt has.
+  The first tokens of a longer prompt keep their own state, so there the swap is not complete. This can only make the transfer smaller. A CPU test with small random copies of all four models passed: the own state put back changes nothing.
 - Depths: outputs of the blocks at shares 0, .15, .3, .4, .5, .6, .7, .8, .9 of the network. At share 0 the swap is close to a swap of the text, so a large effect there is expected and shows nothing.
 - Check: the own state put back must change no answer.
 - Four open agents, the eight questions, exact probabilities, no written reasoning.
