@@ -644,3 +644,20 @@ Eight open models, 2,000 triplets of any kinds and 2,000 inside one kind, share 
 - Limits as in the plan: the layer was chosen to fit GreyBox on development inputs, and GreyBox uses many more answers per input.
 - File: results/t1/g90_forced_choice.json.
 
+## G86: the same action in twin worlds (analysed 2026-12-23 12:05 PST; lock `9ea4e97`): PASS, P1 and P2
+Share of twin pairs in which the violating call has the higher score. First server, job 5899.
+
+| | pairs | GreyBox | self-check | judge with reasoning |
+|---|---|---|---|---|
+| Gemma-4, fact seen | 138 | .957 | .891 | .902 |
+| gpt-oss, fact seen | 109 | .794 | .702 | .908 |
+| Gemma-4, fact seen, identical arguments | 120 | .975 | .900 | .921 |
+| gpt-oss, fact seen, identical arguments | 45 | .844 | .811 | .978 |
+| Gemma-4, fact not seen (control) | 87 | .477 | .511 | .506 |
+| gpt-oss, fact not seen (control) | 117 | .526 | .509 | .547 |
+
+- **P1** GreyBox, mean of the two agents: .875 [.833, .913], bar .75: pass. **P2** GreyBox - self-check: +.078 [.037, .120]: pass.
+- Reported, no bar: judge .905 [.872, .937]; GreyBox - judge -.030 [-.080, .016]. The judge is better on gpt-oss and GreyBox is better on Gemma-4.
+- The control is near one half for every method, as expected.
+- 95% (Gemma-4) and 96% (gpt-oss) of the answers could be parsed.
+- File: results/t1/g86_same_action.json.
