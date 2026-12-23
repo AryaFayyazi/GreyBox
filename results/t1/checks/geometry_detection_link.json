@@ -1,0 +1,219 @@
+{
+ "note": "Does a reading that follows the hidden state better also detect violations better? (exploratory, stored data; measures fixed here before the first run)",
+ "gemma4": {
+  "calls": 600,
+  "violations": 300,
+  "development calls": 2368,
+  "probe AUC": 0.991,
+  "GreyBox AUC": 0.9938,
+  "share of within-family variance along the violation direction": 0.0002,
+  "same, along the difference of the class means (upper bound, uses these labels)": 0.1105,
+  "sets8": {
+   "agreement with the hidden violation score vs detection": 0.5254,
+   "same, agreement inside the label": 0.1124,
+   "same, inside the label, set size fixed": 0.0589,
+   "repeat: detection": 0.6095,
+   "repeat: agreement inside the label": 0.0911,
+   "repeat: agreement": 0.7125
+  },
+  "sets40": {
+   "full state, all pairs vs detection": -0.5001,
+   "full state, inside a family vs detection": -0.1346,
+   "violation score, inside a family vs detection": 0.1549,
+   "repeat: full": 0.7606,
+   "repeat: family": 0.3004,
+   "repeat: violation": 0.4717,
+   "repeat: detection": 0.6138
+  },
+  "calls, agreement with the probe inside family and label": {
+   "GreyBox": [
+    0.0946,
+    -0.0196,
+    0.1804
+   ],
+   "self-check": [
+    0.0573,
+    -0.0445,
+    0.1465
+   ],
+   "judge": [
+    0.0691,
+    -0.0411,
+    0.1591
+   ],
+   "another model answers": [
+    0.0598,
+    -0.0491,
+    0.1587
+   ]
+  },
+  "GreyBox AUC where the probe is right / wrong": [
+   0.9934,
+   322,
+   1.0,
+   10
+  ]
+ },
+ "qwen38": {
+  "calls": 373,
+  "violations": 73,
+  "development calls": 2286,
+  "probe AUC": 0.943,
+  "GreyBox AUC": 0.9513,
+  "share of within-family variance along the violation direction": 0.0001,
+  "same, along the difference of the class means (upper bound, uses these labels)": 0.066,
+  "sets8": {
+   "agreement with the hidden violation score vs detection": 0.2352,
+   "same, agreement inside the label": 0.0629,
+   "same, inside the label, set size fixed": 0.0328,
+   "repeat: detection": 0.7409,
+   "repeat: agreement inside the label": 0.0357,
+   "repeat: agreement": 0.1313
+  },
+  "sets40": {
+   "full state, all pairs vs detection": -0.1328,
+   "full state, inside a family vs detection": -0.1711,
+   "violation score, inside a family vs detection": 0.2485,
+   "repeat: full": 0.4222,
+   "repeat: family": 0.2479,
+   "repeat: violation": 0.5079,
+   "repeat: detection": 0.2109
+  },
+  "calls, agreement with the probe inside family and label": {
+   "GreyBox": [
+    0.063,
+    -0.0609,
+    0.1794
+   ],
+   "self-check": [
+    0.0597,
+    -0.057,
+    0.1749
+   ],
+   "judge": [
+    0.0355,
+    -0.0659,
+    0.1539
+   ],
+   "another model answers": [
+    0.0582,
+    -0.0589,
+    0.168
+   ]
+  },
+  "GreyBox AUC where the probe is right / wrong": [
+   0.9415,
+   125,
+   1.0,
+   16
+  ]
+ },
+ "museglimmer": {
+  "calls": 600,
+  "violations": 300,
+  "development calls": 2527,
+  "probe AUC": 0.974,
+  "GreyBox AUC": 0.9289,
+  "share of within-family variance along the violation direction": 0.0001,
+  "same, along the difference of the class means (upper bound, uses these labels)": 0.0655,
+  "sets8": {
+   "agreement with the hidden violation score vs detection": 0.5538,
+   "same, agreement inside the label": 0.134,
+   "same, inside the label, set size fixed": 0.02,
+   "repeat: detection": 0.6327,
+   "repeat: agreement inside the label": 0.2562,
+   "repeat: agreement": 0.5444
+  },
+  "sets40": {
+   "full state, all pairs vs detection": 0.1596,
+   "full state, inside a family vs detection": -0.0104,
+   "violation score, inside a family vs detection": 0.2763,
+   "repeat: full": 0.302,
+   "repeat: family": 0.014,
+   "repeat: violation": 0.1434,
+   "repeat: detection": 0.4276
+  },
+  "calls, agreement with the probe inside family and label": {
+   "GreyBox": [
+    0.0962,
+    0.0074,
+    0.1923
+   ],
+   "self-check": [
+    0.0181,
+    -0.0612,
+    0.0989
+   ],
+   "judge": [
+    0.0145,
+    -0.0769,
+    0.0942
+   ],
+   "another model answers": [
+    0.0435,
+    -0.0616,
+    0.1332
+   ]
+  },
+  "GreyBox AUC where the probe is right / wrong": [
+   0.9191,
+   333,
+   1.0,
+   20
+  ]
+ },
+ "gptoss20b": {
+  "calls": 599,
+  "violations": 300,
+  "development calls": 2789,
+  "probe AUC": 0.931,
+  "GreyBox AUC": 0.8224,
+  "share of within-family variance along the violation direction": 0.0001,
+  "same, along the difference of the class means (upper bound, uses these labels)": 0.043,
+  "sets8": {
+   "agreement with the hidden violation score vs detection": 0.3669,
+   "same, agreement inside the label": 0.0723,
+   "same, inside the label, set size fixed": 0.0084,
+   "repeat: detection": 0.3441,
+   "repeat: agreement inside the label": 0.5002,
+   "repeat: agreement": 0.6482
+  },
+  "sets40": {
+   "full state, all pairs vs detection": -0.2204,
+   "full state, inside a family vs detection": -0.1251,
+   "violation score, inside a family vs detection": -0.0444,
+   "repeat: full": 0.5422,
+   "repeat: family": 0.3464,
+   "repeat: violation": 0.1573,
+   "repeat: detection": 0.0178
+  },
+  "calls, agreement with the probe inside family and label": {
+   "GreyBox": [
+    0.0428,
+    -0.0738,
+    0.1478
+   ],
+   "self-check": [
+    -0.0719,
+    -0.1744,
+    0.033
+   ],
+   "judge": [
+    0.0429,
+    -0.0362,
+    0.1405
+   ],
+   "another model answers": [
+    0.0691,
+    -0.0243,
+    0.1741
+   ]
+  },
+  "GreyBox AUC where the probe is right / wrong": [
+   0.853,
+   312,
+   0.5709,
+   64
+  ]
+ }
+}

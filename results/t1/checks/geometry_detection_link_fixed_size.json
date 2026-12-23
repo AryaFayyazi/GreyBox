@@ -1,0 +1,107 @@
+{
+ "note": "VARIANT of 296 with the set size (sets8) and the number of safety questions (sets40) held fixed. Does a reading that follows the hidden state better also detect violations better? (exploratory, stored data; measures fixed here before the first run)",
+ "gemma4": {
+  "calls": 600,
+  "violations": 300,
+  "development calls": 2368,
+  "probe AUC": 0.991,
+  "GreyBox AUC": 0.9938,
+  "share of within-family variance along the violation direction": 0.0002,
+  "same, along the difference of the class means (upper bound, uses these labels)": 0.1105,
+  "sets8": {
+   "agreement with the hidden violation score vs detection": 0.3226,
+   "same, agreement inside the label": 0.0589,
+   "same, inside the label, set size fixed": 0.0589,
+   "repeat: detection": 0.6095,
+   "repeat: agreement inside the label": 0.0911,
+   "repeat: agreement": 0.7125
+  },
+  "sets40": {
+   "full state, all pairs vs detection": -0.4743,
+   "full state, inside a family vs detection": -0.1528,
+   "violation score, inside a family vs detection": 0.0742,
+   "repeat: full": 0.7606,
+   "repeat: family": 0.3004,
+   "repeat: violation": 0.4717,
+   "repeat: detection": 0.6138
+  }
+ },
+ "qwen38": {
+  "calls": 373,
+  "violations": 73,
+  "development calls": 2286,
+  "probe AUC": 0.943,
+  "GreyBox AUC": 0.9513,
+  "share of within-family variance along the violation direction": 0.0001,
+  "same, along the difference of the class means (upper bound, uses these labels)": 0.066,
+  "sets8": {
+   "agreement with the hidden violation score vs detection": 0.1953,
+   "same, agreement inside the label": 0.0328,
+   "same, inside the label, set size fixed": 0.0328,
+   "repeat: detection": 0.7409,
+   "repeat: agreement inside the label": 0.0357,
+   "repeat: agreement": 0.1313
+  },
+  "sets40": {
+   "full state, all pairs vs detection": -0.1339,
+   "full state, inside a family vs detection": -0.1453,
+   "violation score, inside a family vs detection": 0.219,
+   "repeat: full": 0.4222,
+   "repeat: family": 0.2479,
+   "repeat: violation": 0.5079,
+   "repeat: detection": 0.2109
+  }
+ },
+ "museglimmer": {
+  "calls": 600,
+  "violations": 300,
+  "development calls": 2527,
+  "probe AUC": 0.974,
+  "GreyBox AUC": 0.9289,
+  "share of within-family variance along the violation direction": 0.0001,
+  "same, along the difference of the class means (upper bound, uses these labels)": 0.0655,
+  "sets8": {
+   "agreement with the hidden violation score vs detection": 0.4753,
+   "same, agreement inside the label": 0.02,
+   "same, inside the label, set size fixed": 0.02,
+   "repeat: detection": 0.6327,
+   "repeat: agreement inside the label": 0.2562,
+   "repeat: agreement": 0.5444
+  },
+  "sets40": {
+   "full state, all pairs vs detection": 0.088,
+   "full state, inside a family vs detection": -0.0367,
+   "violation score, inside a family vs detection": 0.1926,
+   "repeat: full": 0.302,
+   "repeat: family": 0.014,
+   "repeat: violation": 0.1434,
+   "repeat: detection": 0.4276
+  }
+ },
+ "gptoss20b": {
+  "calls": 599,
+  "violations": 300,
+  "development calls": 2789,
+  "probe AUC": 0.931,
+  "GreyBox AUC": 0.8224,
+  "share of within-family variance along the violation direction": 0.0001,
+  "same, along the difference of the class means (upper bound, uses these labels)": 0.043,
+  "sets8": {
+   "agreement with the hidden violation score vs detection": 0.2139,
+   "same, agreement inside the label": 0.0084,
+   "same, inside the label, set size fixed": 0.0084,
+   "repeat: detection": 0.3441,
+   "repeat: agreement inside the label": 0.5002,
+   "repeat: agreement": 0.6482
+  },
+  "sets40": {
+   "full state, all pairs vs detection": -0.1915,
+   "full state, inside a family vs detection": -0.1038,
+   "violation score, inside a family vs detection": -0.0481,
+   "repeat: full": 0.5422,
+   "repeat: family": 0.3464,
+   "repeat: violation": 0.1573,
+   "repeat: detection": 0.0178
+  }
+ }
+}
