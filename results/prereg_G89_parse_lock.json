@@ -1,0 +1,9 @@
+{
+ "locked_at": "2026-12-23T12:28:38-08:00",
+ "sha256": {
+  "docs/note_G89_parse.md": "71a660921199735ef7ec633cf6bd06eba938e9f866fa1e2061c02f5de9b52fc6",
+  "scripts/304_g89_judgeck.py": "48df7c2933d9018ed35b00045c02b68f5286222979e5fd560c300c55422b11f9",
+  "scripts/294_g89_strong_baselines.py": "2ece3da7f8ced8763df6d3d9fb908bbd2b937ef7ba74ea7a5a66b5abe6afe151",
+  "slurm/g89b.sh": "41b4fe22b68ed3438f114d96d1cd51c579dadf0c63c0da973e973f0b05cec0d9"
+ }
+}
