@@ -662,6 +662,24 @@ Share of twin pairs in which the violating call has the higher score. First serv
 - 95% (Gemma-4) and 96% (gpt-oss) of the answers could be parsed.
 - File: results/t1/g86_same_action.json.
 
+## G87: the inputs stay fixed and the model changes (analysed 2026-12-23 14:35 PST; lock `5dfc223`): PASS, E1, E2 and E3
+1,440 test inputs, 11 altered models with a median yes/no mass of at least .5 (fine-tunes, a base model, weight edits). Partial correlation of the distances of a reading and the hidden distances of the altered model; fixed: the original model, two embeddings of the input text, the pair of kinds.
+
+| endpoint | development | test | bar |
+|---|---|---|---|
+| E1 mean tracking of GreyBox, 8 answers | .044 [.033, .053] | **.048 [.040, .056]** | above 0 |
+| E2 own states minus states of the other altered models of the same original | .039 [.028, .051] | **.039 [.030, .048]** | above 0 |
+| E3 GreyBox with the embedded replies held fixed | .044 [.033, .053] | **.047 [.038, .055]** | above 0 |
+
+Reported, no bar:
+- **Against the replies:** GreyBox minus replies +.001 [-.010, .013] (mpnet), +.042 [.028, .056] (Qwen3-Embedding). If the better embedder is chosen for each model after the fact, the replies lead by .008 [-.005, .020]. So with 8 answers GreyBox does not beat the replies. With exact probabilities it does (+.031 [.018, .045] on mpnet).
+- **Negative control:** the input text has .009 [.004, .014]. It is not exactly zero: a little of the text still passes the controls. E1 is about five times larger.
+- **More answers:** 2, 4, 8, 16, 32 answers give .019, .031, .048, .057, .065; exact probabilities .078.
+- **Models that GreyBox does not follow:** llama_code -.005 [-.035, .024], olmo3_sft .010 [-.010, .031]. Two more have intervals that include zero: llama_uncensored .025 [-.005, .054], qwen25_abl_random .012 [-.012, .035].
+- **Six models with a low yes/no mass, apart:** llama_base .046, llama_r1 .104, qwen25_math .273, qwen25_r1 .190, qwen3_base .035, mistral_base .180.
+- The measure was corrected after the first development result (docs/prereg_G87_step2.md). The first measure let the input text in.
+- File: results/t1/g87_step2.json.
+
 ## G91, first test: push the state along one direction (analysed 2026-12-23 14:32 PST; lock `794201e`): FAIL, C1, C2 and C3
 Held-out calls of four agents. We add a vector of fixed size to the hidden state: the fitted violation direction, or one of eight random directions of the same size. Place and size come from development calls. The text does not change.
 
