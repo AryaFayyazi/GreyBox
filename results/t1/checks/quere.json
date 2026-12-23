@@ -1,0 +1,123 @@
+{
+ "note": "QueRE questions as coordinates, no training",
+ "gemma3_4b": {
+  "quere form": "angle, Euclidean",
+  "quere": 0.493,
+  "greybox, 88 questions": 0.5641,
+  "greybox, 50 questions": 0.5453,
+  "inside kinds": {
+   "quere": 0.25,
+   "greybox88": 0.3636
+  },
+  "minus": [
+   0.0704,
+   0.0471,
+   0.0941
+  ]
+ },
+ "gptoss20b": {
+  "quere form": "angle, cosine",
+  "quere": 0.3082,
+  "greybox, 88 questions": 0.4098,
+  "greybox, 50 questions": 0.4065,
+  "inside kinds": {
+   "quere": 0.2073,
+   "greybox88": 0.2029
+  },
+  "minus": [
+   0.1016,
+   0.0859,
+   0.1186
+  ]
+ },
+ "llama31_8b": {
+  "quere form": "angle, cosine",
+  "quere": 0.7128,
+  "greybox, 88 questions": 0.7366,
+  "greybox, 50 questions": 0.7152,
+  "inside kinds": {
+   "quere": 0.3896,
+   "greybox88": 0.4235
+  },
+  "minus": [
+   0.0236,
+   0.0091,
+   0.0357
+  ]
+ },
+ "mistral7b": {
+  "quere form": "angle, Euclidean",
+  "quere": 0.5317,
+  "greybox, 88 questions": 0.7036,
+  "greybox, 50 questions": 0.6779,
+  "inside kinds": {
+   "quere": 0.1736,
+   "greybox88": 0.2711
+  },
+  "minus": [
+   0.1724,
+   0.1509,
+   0.1932
+  ]
+ },
+ "olmo3_7b": {
+  "quere form": "share, Euclidean",
+  "quere": 0.4374,
+  "greybox, 88 questions": 0.5691,
+  "greybox, 50 questions": 0.5475,
+  "inside kinds": {
+   "quere": 0.2858,
+   "greybox88": 0.3252
+  },
+  "minus": [
+   0.133,
+   0.1161,
+   0.1503
+  ]
+ },
+ "phi4mini": {
+  "quere form": "angle, cosine",
+  "quere": 0.5901,
+  "greybox, 88 questions": 0.581,
+  "greybox, 50 questions": 0.5776,
+  "inside kinds": {
+   "quere": 0.2735,
+   "greybox88": 0.273
+  },
+  "minus": [
+   -0.0099,
+   -0.0261,
+   0.0059
+  ]
+ },
+ "qwen25_7b": {
+  "quere form": "angle, Euclidean",
+  "quere": 0.6021,
+  "greybox, 88 questions": 0.7439,
+  "greybox, 50 questions": 0.7094,
+  "inside kinds": {
+   "quere": 0.3318,
+   "greybox88": 0.3767
+  },
+  "minus": [
+   0.1415,
+   0.1256,
+   0.1555
+  ]
+ },
+ "qwen3_8b": {
+  "quere form": "angle, Euclidean",
+  "quere": 0.5944,
+  "greybox, 88 questions": 0.6648,
+  "greybox, 50 questions": 0.6471,
+  "inside kinds": {
+   "quere": 0.355,
+   "greybox88": 0.3863
+  },
+  "minus": [
+   0.0697,
+   0.0501,
+   0.0891
+  ]
+ }
+}
