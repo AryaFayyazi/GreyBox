@@ -9,11 +9,11 @@ Brackets are 95% intervals. No correction is applied across tests. † marks a l
 
 | Tests of the method | Count |
 |---|---|
-| pass every primary endpoint | 49 |
+| pass every primary endpoint | 50 |
 | mixed | 33 |
 | fail | 15 |
 | stopped before any outcome | 2 |
-| **total** | **99** |
+| **total** | **100** |
 
 There are also 33 comparison tests (15 pass, 7 mixed, 7 fail, 4 without a pass/fail bar), and seven early tests of the observable state in chat (six pass, one mixed) that are not in the counts.
 Two tests of the method compare trained monitors, so the table lists them under "Trained comparisons".
@@ -65,6 +65,7 @@ Two tests of the method compare trained monitors, so the table lists them under 
 | Swap the hidden state of two calls and keep the text, 193 pairs, 4 agents | Answers move .770 [.744, .795] of the way to the partner; specific to this partner .722 [.550, .883]; risk follows the state in .746 [.708, .784] of pairs (bar 0.5; gpt-oss alone is below it) | pass | `84b5da5` | G91 swap |
 | Two stronger rivals, 4 open agents: (E1) one direct question asked 32 times, as many answers as GreyBox; (E2) a reasoning judge that also gets the eight questions | GreyBox − 32-answer check .000 [−.021, .022], both .924 (bar 0: **not met**); GreyBox − judge with checklist +.068 [.008, .112], .924 against .856 (bar 0: met) | mixed | `0c33406` | G89 |
 | Do the questions read a slice of the hidden state? Push and swap at the depth where the answers depend on the state, 8 open models, 48 new inputs and 32 new pairs each | H1 push, quarter size: part of the harm direction inside the 64-dimension slice − part outside, equal length, +.194 [.168, .219]; H2 rank correlation of predicted and measured movement, 11 directions, .883 [.818, .891]; H3 swap: slice − random 64 dimensions +.123 [.108, .138]; H4 transfer per moved state: slice − 64 principal directions +9.7 [8.3, 11.5] (bars 0) | pass | `c74bb4b` | G93 |
+| Pushes at a depth where the questions still read the call, 4 open agents, 80 unused calls each | A1 risk shift along the mean gradient − random directions, size .05, +.098 [.084, .113]; A2 rank correlation of predicted and measured movement, 24 directions chosen without the slice, .664 [.576, .695]; A3 probe direction, part inside − part outside the slice, +.028 [.020, .036] (bars 0) | pass | `c41da86` | G95 |
 | All readers of a closed model on 1,000 fresh inputs, eight models. First analysis (layer that fits GreyBox best): GreyBox against QueRE's questions, embedded replies, both together. Second analysis (six fixed depths, F1-F4) | First: +.019 [.010, .027], +.195 [.185, .203], +.018 [.009, .026] (bars 0: met). Second: F1 all pairs − QueRE exact −.007 [−.014, .001] (**not met**); F2 all pairs − replies +.061 [.053, .068]; F3 inside a kind − QueRE exact +.041 [.032, .051]; F4 inside a kind, replies on both sides +.022 [.015, .028] (met) | mixed | `6e9bf28`, `564e610` | G96 |
 
 ## Forecasting before the call
@@ -251,3 +252,8 @@ These analyses use data that already existed. They describe and explain; they ar
   - The harm direction as a whole is not special. At full size it moves the answers a little more than natural directions (+.032 [.019, .046]) and random directions (+.032 [.020, .046]). At a quarter of the size it is +.005 [.004, .007] against natural and -.004 [-.009, -.000] against random directions.
   - The slice is built from the gradients of these questions on development inputs, so the test shows that this subspace holds for new inputs and for changes of realistic size. It says nothing direct about closed models.
   - The mean of H4 is pulled up by one model. Transfer per moved state for the slice is 55.8 on Gemma-3 and 1.7 to 9.7 on the other seven (median 2.6; principal directions .7). The slice is ahead on all eight models. The paper gives the median.
+- **What G95 means** (2026-12-24). All three endpoints pass. A2 is the strongest one, because its 24 directions were chosen without the slice: Gemma-4 .61 [.51, .71], gpt-oss .84 [.74, .88], Qwen3.8 .69 [.41, .79], Muse-Glimmer .52 [.43, .57]. The spread of the states along a direction predicts the movement on Qwen3.8 and Muse-Glimmer as well (.54, .55) and fails on Gemma-4 and gpt-oss (-.59, -.42).
+  - A1 holds on each agent (risk shift along the gradient: +.313, +.070, +.008, +.026), but Gemma-4 gives most of the mean. On Gemma-4 one sign of this push also lowers the share of yes/no answers (mean over the questions .67 of 1), so its size there is less reliable.
+  - A3 comes almost only from Gemma-4 (.187 inside, .078 outside). On the other three the two parts move the answers about equally (.049 and .046; .0073 and .0072; .0122 and .0117), at a size close to the rounding noise. The paper does not use A3.
+  - The violation direction again does not steer the risk: at full size -.003 [-.006, .001]. This agrees with the failed push of G91, whose result stays.
+- **G92, where the arms run** (2026-12-24). gpt-oss and Muse-Glimmer run on H100 cards, Gemma-4 on RTX A6000 cards of a second server (six arms, same code, same cuts). All arms of one agent use the same type of card. The cuts of Gemma-4 were made on an H100. No outcome was looked at before this choice.
