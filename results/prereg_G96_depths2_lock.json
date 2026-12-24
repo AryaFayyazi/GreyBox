@@ -1,0 +1,7 @@
+{
+ "locked_at": "2026-12-23T20:49:57-08:00",
+ "sha256": {
+  "docs/note_G96_depths.md": "2607e3ec9ed4daacc7c5ade21e2977dc714fdf0af8c04889a5e8abc713ba6f9c",
+  "scripts/319_g96_fair_depths.py": "aad2aa53567207b48eeb3aeaafaf8795a5b0098e0e8463ac4c403e00b474bd77"
+ }
+}

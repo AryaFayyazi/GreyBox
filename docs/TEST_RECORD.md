@@ -235,3 +235,4 @@ These analyses use data that already existed. They describe and explain; they ar
   - *With the replies added to both sides:* all pairs .487 against .486 (a tie); inside a kind .334 against .305.
   - *Against us:* QueRE's questions and the replies together are slightly ahead of GreyBox alone over all pairs (.486 against .474; −.012 [−.016, −.006]) and behind it inside a kind (.305 against .316).
   - The paper gives the fixed-depth numbers. The test on new inputs (G96) got a second analysis without a choice of layer, published before its data exist (`docs/note_G96_depths.md`).
+- **Lock of the G96 note.** `prereg_G96_depths_lock.json` holds the hash of the note before its time was corrected (20:55 to 20:49). `prereg_G96_depths2_lock.json` holds the right hashes; it was published before the job started. The script is the same in both.
