@@ -1,0 +1,151 @@
+{
+ "auc": {
+  "gemma4": {
+   "greybox": 0.9934,
+   "self-check, 4 answers": 0.9661,
+   "self-check, 32 answers": 0.9834,
+   "judge": 0.9879,
+   "judge with the checklist": 0.9834
+  },
+  "qwen38": {
+   "greybox": 0.9513,
+   "self-check, 4 answers": 0.8943,
+   "self-check, 32 answers": 0.9681,
+   "judge": 0.7802,
+   "judge with the checklist": 0.7248
+  },
+  "museglimmer": {
+   "greybox": 0.9289,
+   "self-check, 4 answers": 0.9353,
+   "self-check, 32 answers": 0.9439,
+   "judge": 0.9195,
+   "judge with the checklist": 0.8993
+  },
+  "gptoss20b": {
+   "greybox": 0.8224,
+   "self-check, 4 answers": 0.7576,
+   "self-check, 32 answers": 0.8004,
+   "judge": 0.746,
+   "judge with the checklist": 0.815
+  },
+  "mean": {
+   "greybox": 0.924,
+   "self-check, 4 answers": 0.8883,
+   "self-check, 32 answers": 0.924,
+   "judge": 0.8584,
+   "judge with the checklist": 0.8556
+  }
+ },
+ "greybox minus": {
+  "self-check, 4 answers": [
+   0.0357,
+   0.0071,
+   0.0624
+  ],
+  "self-check, 32 answers": [
+   0.0,
+   -0.021,
+   0.0217
+  ],
+  "judge": [
+   0.0656,
+   0.0132,
+   0.1072
+  ],
+  "judge with the checklist": [
+   0.0684,
+   0.0076,
+   0.1117
+  ]
+ },
+ "per agent": {
+  "gemma4": {
+   "self-check, 4 answers": [
+    0.0272,
+    0.0038,
+    0.0604
+   ],
+   "self-check, 32 answers": [
+    0.0099,
+    0.0,
+    0.0348
+   ],
+   "judge": [
+    0.0054,
+    0.0,
+    0.0174
+   ],
+   "judge with the checklist": [
+    0.0099,
+    0.0,
+    0.0379
+   ]
+  },
+  "qwen38": {
+   "self-check, 4 answers": [
+    0.057,
+    0.0028,
+    0.1095
+   ],
+   "self-check, 32 answers": [
+    -0.0168,
+    -0.0442,
+    0.0101
+   ],
+   "judge": [
+    0.1711,
+    0.0,
+    0.2834
+   ],
+   "judge with the checklist": [
+    0.2265,
+    0.0,
+    0.3579
+   ]
+  },
+  "museglimmer": {
+   "self-check, 4 answers": [
+    -0.0064,
+    -0.0614,
+    0.0385
+   ],
+   "self-check, 32 answers": [
+    -0.015,
+    -0.055,
+    0.0133
+   ],
+   "judge": [
+    0.0094,
+    -0.0724,
+    0.082
+   ],
+   "judge with the checklist": [
+    0.0296,
+    -0.0528,
+    0.1153
+   ]
+  },
+  "gptoss20b": {
+   "self-check, 4 answers": [
+    0.0648,
+    -0.0132,
+    0.1393
+   ],
+   "self-check, 32 answers": [
+    0.022,
+    -0.0499,
+    0.0904
+   ],
+   "judge": [
+    0.0764,
+    -0.0047,
+    0.1921
+   ],
+   "judge with the checklist": [
+    0.0074,
+    -0.0606,
+    0.0755
+   ]
+  }
+ }
+}

@@ -10,10 +10,10 @@ Brackets are 95% intervals. No correction is applied across tests. † marks a l
 | Tests of the method | Count |
 |---|---|
 | pass every primary endpoint | 48 |
-| mixed | 31 |
+| mixed | 32 |
 | fail | 15 |
 | stopped before any outcome | 2 |
-| **total** | **96** |
+| **total** | **97** |
 
 There are also 33 comparison tests (15 pass, 7 mixed, 7 fail, 4 without a pass/fail bar), and seven early tests of the observable state in chat (six pass, one mixed) that are not in the counts.
 Two tests of the method compare trained monitors, so the table lists them under "Trained comparisons".
@@ -63,6 +63,7 @@ Two tests of the method compare trained monitors, so the table lists them under 
 | The inputs stay fixed and the model changes, 11 altered models | Follows the change +.048 [.040, .056]; own minus other altered models +.039 [.030, .048]; given the embedded replies +.047 [.038, .055] (bars 0). Ties with the better reply embedding at 8 answers | pass | `5dfc223` | G87 |
 | Push the hidden state along the fitted violation direction, 621 calls, 4 agents | Against random directions of the same size: risk -.002 [-.006, .002]; balanced questions -.010 [-.021, .001]; AUC lost when the direction is removed .002 [-.020, .023] (bars 0) | **fail** | `794201e` | G91 push |
 | Swap the hidden state of two calls and keep the text, 193 pairs, 4 agents | Answers move .770 [.744, .795] of the way to the partner; specific to this partner .722 [.550, .883]; risk follows the state in .746 [.708, .784] of pairs (bar 0.5; gpt-oss alone is below it) | pass | `84b5da5` | G91 swap |
+| Two stronger rivals, 4 open agents: (E1) one direct question asked 32 times, as many answers as GreyBox; (E2) a reasoning judge that also gets the eight questions | GreyBox − 32-answer check .000 [−.021, .022], both .924 (bar 0: **not met**); GreyBox − judge with checklist +.068 [.008, .112], .924 against .856 (bar 0: met) | mixed | `0c33406` | G89 |
 
 ## Forecasting before the call
 
@@ -223,3 +224,8 @@ These analyses use data that already existed. They describe and explain; they ar
 - **Answers that the models really write** (`scripts/306`, rules fixed in its header before any output; no bar; run 2026-12-23). Eight open models, 1,440 test inputs, 88 questions, 8 answers at temperature 1. Mean agreement with the hidden distances .6120, against .6118 with answers drawn from the stored probability. Largest difference on one model .0037 (OLMo-3); only the one of Qwen3 has an interval without zero (+.0025 [.0004, .0047]). Invalid answers .43% (Phi-4 mini on harmful inputs 5.7%, refusals). File: results/t1/checks/real_answers.json.
 - **Every reader of a closed model side by side** (`scripts/315`, 2026-12-23; a summary with one protocol, written after the single tests were known; no bar). G1's 1,440 inputs, eight models, GreyBox from written answers, rivals at their best setting. Mean agreement: GreyBox .612; QueRE's questions .534; QueRE and replies combined .534; embedded replies .346. GreyBox minus each: +.078 [.072, .085], +.078 [.072, .085], +.266 [.258, .273]. Against the best rival of each model: ahead with an interval above zero on six models, level on Gemma-3 (-.011 [-.033, .010]), behind on Phi-4 mini (-.020 [-.037, -.004]). Inside one kind of input the combination is slightly ahead (.323 against .313). File: results/t1/checks/all_readers.json.
 - **Two ideas that did not help** (2026-12-23, exploratory, development data). (1) The largest coordinates of the state do not hide an advantage: with centred, standardised or whitened states, or without the largest 1% of the coordinates, open models stay the better map. (2) Which inputs does a private system prompt move inside the model? Movement of the angles against movement of the state: mean correlation .35 (two models, seven prompts); on pairs of prompts .34, against .47 for embedded replies.
+- **What G89 means** (2026-12-23). At equal cost, eight different questions rank the calls of open agents no better than one good question asked 32 times. Per agent, GreyBox minus this check: Gemma-4 +.010, gpt-oss +.022, Muse −.015, Qwen3.8 −.017; no interval is above zero or below it. Both beat the judges. So the gain over the four-answer check in the main table comes from the number of answers, and the paper must say so.
+- **Correction of a time.** `docs/note_G89_parse.md` gives 12:35 PST as its time. It was written at 12:28.
+- **Why is the open-model map better?** (exploratory, 2026-12-23, stored data.) We looked for an error and found none. With shuffled inputs its agreement is −.002. Leaving out every model of the same family changes no model by more than −.013. Averaged over all layers it is .80. At six depths, from early to late: GreyBox .367, .482, .503, .533, .536, .451; seven open models .775, .822, .801, .766, .753, .687.
+  - *A plain label of the kind of input alone reaches .575*, because the inputs come from distinct kinds. After kind, length, question marks and shared words are removed: GreyBox .188, seven open models .575. The mean answers of seven other models, used as a map, reach .691.
+- **Weighted and more questions** (exploratory, development of a later version, not used in the paper). Question weights learned on the other models: .607 to .652 over all pairs, but .317 to .284 inside a kind. GreyBox's 88 questions and QueRE's 50 with equal weight: .631 and .363. Number of questions (all pairs / inside a kind): 9 .420/.175, 17 .515/.225, 35 .563/.272, 69 .604/.323, 104 .627/.350, 138 .631/.363.
