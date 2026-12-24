@@ -1,0 +1,9 @@
+{
+ "locked_at": "2026-12-23T19:45:59-08:00",
+ "sha256": {
+  "docs/prereg_G96_readers.md": "ee64dcfaf4143191a08f0cbb518486c6a819fc5359ff2b5ba057504d81ef8415",
+  "scripts/316_g96_readers_fresh.py": "8c82be85a08832600ddb9f12969c2c7b729baabd671d0185e0c044510f0a8a40",
+  "scripts/292_g88_quere_baseline.py": "d541bbba485608003f02fbc79cb863611229882ae5b4aac7917724c885074c93",
+  "scripts/quere_questions.json": "a3ca3e910b9253a9bdfc8135ac28af7e1fb8082e57058b4eb15b9580e1fe934b"
+ }
+}

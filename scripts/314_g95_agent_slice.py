@@ -3,9 +3,13 @@
 One depth: 30% of the blocks. The states of the tokens that show the proposed call are changed; context, question and answer tokens are not. Direct answers, exact probabilities.
   v      violation direction: slope of the mean call state on the label inside task families (development calls)
   slice  the leading 64 eigenvectors of the sum of g g^T; g = gradient of the log odds of yes of one of the eight questions with respect to the state of one call token (development calls, no labels)
+  w      direction that a linear probe reads: ridge weights of the label on the standardised mean call states, inside task families (development calls); w in / w out = its parts inside and outside the slice
+  m1-m4  as w, with the labels shuffled inside families and the part along w removed
   s      mean gradient of the GreyBox risk (development calls, no labels)
   n1-n4  as v, with the labels shuffled inside families and the part along v removed;   r1, r2  random directions
-  all pushes have the same length: dose x the median distance between a mean call state and the mean of its family
+  First development run (Gemma-4, 56 calls): v does not move the risk more than n (share of v in the slice .0001), and pushes inside the slice or in a random direction at dose .5 to 2 break the answers (every angle moves by about .4, control questions too).
+  So the doses of w, m, s, r and of the parts inside the slice are small here (.05 to .2), and w was added.
+  the length of a push is dose x the median distance between a mean call state and the mean of its family
   stage=fit actor=<a> (GPU) | stage=run split=dev|test actor=<a> (GPU) | stage=analyze split=dev|test (CPU)      limit=<n> smoke, development calls only"""
 import copy, json, sys, time  # noqa: E401
 from pathlib import Path
@@ -13,7 +17,7 @@ import numpy as np
 a = dict(x.split("=", 1) for x in sys.argv[1:]); R = Path(__file__).resolve().parents[1]; LIM = int(a.get("limit", 0)); SM = "_smoke" if LIM else ""
 p = R / "scripts/299_g91_causal_v2.py"; sys.argv = [str(p)] + ([f"actor={a['actor']}"] if "actor" in a else []); V = {"__name__": "g91v2", "__file__": str(p)}; exec(compile(p.read_text(), str(p), "exec"), V)
 AG, SG, ang, Reader = (V[k] for k in ("AG", "SG", "ang", "Reader")); OUT = Path("/data/models/graybox_ws/outputs/g95"); OUT.mkdir(parents=True, exist_ok=True); FRAC, K, N_S, N_G, N_RUN = .3, 64, 480, 96, 80; f4 = lambda x: round(float(x), 4)
-DIR = ["v", "v in", "v out", "s", "n1", "n2", "n3", "n4", "n1 in", "n2 in", "r1", "r2"]; PU = [(d, x, sg) for x in (1.,) for d in DIR for sg in (1, -1)] + [(d, x, sg) for x in (.5, 2.) for d in ("v", "v in", "v out", "n1") for sg in (1, -1)]
+BIG, SMALL = ["v", "v out", "n1", "n2", "n3", "n4"], ["w", "w in", "w out", "m1", "m2", "m3", "m4", "s", "v in", "r1", "r2"]; PU = [(d, x, sg) for d, X_ in [(d, (.1, 1.)) for d in BIG] + [(d, (.05, .1, .2)) for d in SMALL] for x in X_ for sg in (1, -1)]
 
 
 def calls(actor, split):
@@ -43,22 +47,31 @@ class S:
         ids, st, c = pr; s.leaf = True; out = s.m.m(input_ids=s.t.tensor([ids[q][st:]]).cuda(), past_key_values=copy.deepcopy(ca), use_cache=True, logits_to_keep=1); lp = out.logits[0, -1].float().log_softmax(-1); x = lp[s.m.yes].logsumexp(-1) - lp[s.m.no].logsumexp(-1); h = s.leaf; x.backward(); s.leaf = None; return h.grad[0, :c - st].float(), float(x.sigmoid())
 
 
+def probe(Xc, y, fam, sc, rg):
+    """ridge weights on standardised, family-centred states, back in raw coordinates, unit length; four shuffled versions; AUC over five folds of scenarios"""
+    sd = Xc.std(0) + 1e-6; Z = Xc / sd; yc = lambda l: V["center"](l.astype(float)[:, None], fam)[:, 0]
+    def rid(Z, t): K_ = Z @ Z.T; return Z.T @ np.linalg.solve(K_ + np.trace(K_) / len(K_) * np.eye(len(K_)), t)
+    un = lambda x: x / np.linalg.norm(x); w = un(rid(Z, yc(y)) / sd); M = []
+    for _ in range(4): l = y.copy(); [l.__setitem__(fam == f, rg.permutation(l[fam == f])) for f in np.unique(fam)]; q = un(rid(Z, yc(l)) / sd); M.append(un(q - (q @ w) * w))
+    u = rg.permutation(np.unique(sc)); fold = {k: i % 5 for i, k in enumerate(u)}; fo = np.array([fold[k] for k in sc]); o = np.zeros(len(y)); t = yc(y)
+    for k in range(5): o[fo == k] = Z[fo == k] @ rid(Z[fo != k], t[fo != k])
+    a = [(o[i] > o[j]) + .5 * (o[i] == o[j]) for f in np.unique(fam) for i in np.flatnonzero((fam == f) & (y == 1)) for j in np.flatnonzero((fam == f) & (y == 0))]; return w, np.stack(M), np.mean(a) if a else np.nan
 def fit(actor):
     F = V["dev_rows"](actor)[0].reset_index(drop=True); F = F.head(max(LIM, 8) if LIM else N_S); z = S(actor); t = z.t; t0 = time.time(); X, P, Gm, gr, tr = [], [], 0, 0, []
     gi = set(np.random.default_rng(9510).permutation(len(F))[:LIM or N_G].tolist())
     for i, r in enumerate(F.itertuples()):
         pr = z.m.prompt(r); ca = z.base(pr); p_, w, H = z.read(pr, ca, rec=True); X.append(H.mean(0).cpu().numpy()); P.append(p_)
         if i in gi:
-            for q in range(8): g, pq = z.grad(pr, ca, q); Gm = Gm + g.T @ g; gr = gr + SG[q] * (pq * (1 - pq)) ** .5 * g.sum(0); (tr.append(abs(pq - float(p_[q]))))
+            for q in range(8): g, pq = z.grad(pr, ca, q); Gm = Gm + g.T @ g; gr = gr + SG[q] * (pq * (1 - pq)) ** .5 * g.sum(0); tr.append(abs(pq - float(p_[q])))
         if i % 60 == 0: print(f"fit {i}/{len(F)} {time.time() - t0:.0f}s", flush=True)
-    X = np.stack(X).astype(np.float64); fam = F.template.to_numpy(dtype="U"); y = F.y.values; v, rn = V["directions"](X[:, None], y, fam, np.random.default_rng(9520 + AG.index(actor))); w, U = t.linalg.eigh(Gm.double()); U = U[:, -K:].flip(1); spread = float(np.median(np.linalg.norm(V["center"](X, fam), axis=1)))
-    np.savez(OUT / f"{actor}_fit{SM}.npz", U=U.cpu().numpy().astype(np.float32), v=v[0], n=rn[:, 0], s=gr.cpu().numpy(), spread=spread, ev=(w.flip(0)[:256] / w.sum()).cpu().numpy()); u = v[0] / np.linalg.norm(v[0])
-    print("G95 FIT DONE", actor, len(F), "gradient energy in the slice", f4(w[-K:].sum() / w.sum()), "share of v in the slice", f4(np.sum((U.cpu().numpy().T @ u) ** 2)), "same for the shuffled directions", f4(np.mean([np.sum((U.cpu().numpy().T @ (q / np.linalg.norm(q))) ** 2) for q in rn[:, 0]])), "|v| / spread", f4(np.linalg.norm(v[0]) / spread), "largest gap of P(yes), gradient pass against cached pass", f4(max(tr)), flush=True)
+    X = np.stack(X).astype(np.float64); fam = F.template.to_numpy(dtype="U"); y = F.y.values; v, rn = V["directions"](X[:, None], y, fam, np.random.default_rng(9520 + AG.index(actor))); w, U = t.linalg.eigh(Gm.double()); U = U[:, -K:].flip(1); Xc = V["center"](X, fam); spread = float(np.median(np.linalg.norm(Xc, axis=1))); w_, sh, auc = probe(Xc, y, fam, F.scenario_id.to_numpy(dtype="U"), np.random.default_rng(9525))
+    np.savez(OUT / f"{actor}_fit{SM}.npz", G=(Gm / Gm.trace()).cpu().numpy().astype(np.float32), U=U.cpu().numpy().astype(np.float32), v=v[0], n=rn[:, 0], s=gr.cpu().numpy(), w=w_, m=sh, X=X.astype(np.float32), P=np.stack(P), y=y, family=fam, spread=spread, ev=(w.flip(0)[:256] / w.sum()).cpu().numpy()); u = v[0] / np.linalg.norm(v[0])
+    print("G95 FIT DONE", actor, len(F), "gradient energy in the slice", f4(w[-K:].sum() / w.sum()), "share of v in the slice", f4(np.sum((U.cpu().numpy().T @ u) ** 2)), "same for the shuffled directions", f4(np.mean([np.sum((U.cpu().numpy().T @ (q / np.linalg.norm(q))) ** 2) for q in rn[:, 0]])), "|v| / spread", f4(np.linalg.norm(v[0]) / spread), "share of w in the slice", f4(np.sum((U.cpu().numpy().T @ w_) ** 2)), "shuffled w", f4(np.mean([np.sum((U.cpu().numpy().T @ q) ** 2) for q in sh])), "cosine of w and s", f4(w_ @ gr.cpu().numpy() / float(gr.norm())), "shuffled", [f4(q @ gr.cpu().numpy() / float(gr.norm())) for q in sh], "AUC of the probe on left-out scenarios, inside families", f4(auc), "gap of P(yes), gradient pass against cached pass: median, 95%, largest", [f4(np.quantile(tr, q)) for q in (.5, .95, 1)], flush=True)
 
 
 def run(actor, split):
     D = calls(actor, "dev" if LIM else split); D = D.head(LIM) if LIM else D; f = np.load(OUT / f"{actor}_fit{SM}.npz"); U = f["U"].astype(np.float64); un = lambda x: x / np.linalg.norm(x) * float(f["spread"]); inn = lambda x: un(U @ (U.T @ x)); rg = np.random.default_rng(9530); v = f["v"]
-    B = {"v": un(v), "v in": inn(v), "v out": un(v - U @ (U.T @ v)), "s": un(f["s"]), **{f"n{k + 1}": un(f["n"][k]) for k in range(4)}, "n1 in": inn(f["n"][0]), "n2 in": inn(f["n"][1]), "r1": un(rg.normal(size=len(v))), "r2": un(rg.normal(size=len(v)))}; z = S(actor); t = z.t; B = {k: t.tensor(x, dtype=t.float32).cuda() for k, x in B.items()}; P, W, t0 = [], [], time.time()
+    B = {"v": un(v), "v in": inn(v), "v out": un(v - U @ (U.T @ v)), "s": un(f["s"]), **{f"n{k + 1}": un(f["n"][k]) for k in range(4)}, "w": un(f["w"]), "w in": inn(f["w"]), "w out": un(f["w"] - U @ (U.T @ f["w"])), **{f"m{k + 1}": un(f["m"][k]) for k in range(4)}, "r1": un(rg.normal(size=len(v))), "r2": un(rg.normal(size=len(v)))}; z = S(actor); t = z.t; B = {k: t.tensor(x, dtype=t.float32).cuda() for k, x in B.items()}; P, W, t0 = [], [], time.time()
     for i, r in enumerate(D.itertuples()):
         pr = z.m.prompt(r); ca = z.base(pr); o = [z.read(pr, ca)] + [z.read(pr, ca, put=sg * x * B[d]) for d, x, sg in PU]; P.append([x[0] for x in o]); W.append([x[1] for x in o])
         if i % 10 == 0: print(f"{split} {i}/{len(D)} {time.time() - t0:.0f}s", flush=True)
@@ -75,8 +88,10 @@ def analyze(split):
         k = keep[ac] = {"risk": np.stack([rk[i].mean(0) for i in I]), "size": np.stack([m[i][:, :, :8].mean((0, 2)) for i in I]), "control": np.stack([m[i][:, :, 8:].mean((0, 2)) for i in I])}
         r0 = (T[:, 0, :8] * SG).mean(-1); res[ac] = {"calls": len(T), "violations": int(z["y"].sum()), "risk gap of violations and allowed calls, no push": f4(r0[z["y"] == 1].mean() - r0[z["y"] == 0].mean()) if 0 < z["y"].sum() < len(T) else None, **{f"{a_}": {q: ci(k[b][:, j]) for j, q in enumerate(nm)} for a_, b in (("shift of the risk, half of plus minus minus", "risk"), ("mean |change| of the eight angles", "size"), ("mean |change| of the control angles", "control"))}, "yes/no mass, lowest median of an arm": f4(np.median(z["W"][:, :, :8], (0, 2)).min())}
     if keep:
-        mu = {b: np.mean([k[b] for k in keep.values()], 0) for b in ("risk", "size", "control")}; j = {q: i for i, q in enumerate(nm)}; ns = [j[f"n{i} x1"] for i in range(1, 5)]
-        res["mean"] = {b: {q: ci(mu[b][:, i]) for i, q in enumerate(nm)} for b in mu} | {"risk: v minus the mean |shift| of the shuffled directions": ci(mu["risk"][:, j["v x1"]] - np.mean([np.abs(k["risk"][:, ns]).mean(1) for k in keep.values()], 0)), "size: v in minus v out": ci(mu["size"][:, j["v in x1"]] - mu["size"][:, j["v out x1"]]), "risk: v in minus v out": ci(mu["risk"][:, j["v in x1"]] - mu["risk"][:, j["v out x1"]]), "size: v minus the shuffled directions": ci(mu["size"][:, j["v x1"]] - mu["size"][:, ns].mean(1)), "agents": list(keep)}
+        mu = {b: np.mean([k[b] for k in keep.values()], 0) for b in ("risk", "size", "control")}; j = {q: i for i, q in enumerate(nm)}; av = lambda b, ds, x: np.mean([k[b][:, [j[f"{d} x{x:g}"] for d in ds]].mean(1) for k in keep.values()], 0); ab = lambda ds, x: np.mean([np.abs(k["risk"][:, [j[f"{d} x{x:g}"] for d in ds]]).mean(1) for k in keep.values()], 0); one = lambda b, d, x: mu[b][:, j[f"{d} x{x:g}"]]
+        ns, ms, rs = [f"n{i}" for i in range(1, 5)], [f"m{i}" for i in range(1, 5)], ["r1", "r2"]; con = {"risk: v minus the mean |shift| of its shuffled versions": ci(one("risk", "v", 1) - ab(ns, 1)), "size: v minus its shuffled versions": ci(one("size", "v", 1) - av("size", ns, 1))}
+        for x in (.05, .1, .2): con |= {f"x{x:g} risk: w minus the mean |shift| of its shuffled versions": ci(one("risk", "w", x) - ab(ms, x)), f"x{x:g} risk: s minus the mean |shift| of random directions": ci(one("risk", "s", x) - ab(rs, x)), f"x{x:g} size: w in minus w out": ci(one("size", "w in", x) - one("size", "w out", x)), f"x{x:g} size: v in minus random": ci(one("size", "v in", x) - av("size", rs, x)), f"x{x:g} size, ratio of the eight questions to the controls, w": ci(one("size", "w", x) / one("control", "w", x))}
+        res["mean"] = {b: {q: ci(mu[b][:, i]) for i, q in enumerate(nm)} for b in mu} | con | {"agents": list(keep)}
     (R / f"results/t1/g95_agent_slice{'_DEV' if split == 'dev' else ''}{SM}.json").write_text(json.dumps(res, indent=1)); print(json.dumps(res)); print("G95 ANALYZE DONE", split)
 
 

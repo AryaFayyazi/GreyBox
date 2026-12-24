@@ -6,8 +6,9 @@ At one depth the states of the text tokens are changed; the text stays; later bl
   slice U_k   the leading k eigenvectors of S = sum of g g^T, g = gradient of a question's score (log odds of yes) with respect to the state of one text token, over development inputs and questions.
               weight=plain: g as it is (the rows of W if the scores are linear, Theorem 1b); weight=angle: g times sqrt(P(1-P)) (Theorem 1a)
   swap        two inputs of similar length exchange, token by token from the end, only the part of their states inside a subspace: slice, random subspace, leading principal directions of the states, or everything BUT the slice
-  push        the same vector is added to the states of all text tokens: the harmful-minus-harmless direction v (class means, development inputs), its part inside the slice, its part outside, a random direction r, a natural direction n (difference of the mean states of two random development inputs), and the parts of r and n inside the slice;
-              all with the length of v; r and n are drawn again for each input
+  push        the same vector is added to the states of all text tokens. Eleven free directions per model: the harmful-minus-harmless direction v (class means); n1-n4, differences of the mean states of two random inputs; p1-p3, random mixtures
+              of the 256 leading principal directions; r1-r3, random directions; all from development inputs, all scaled to the length of v. Also the parts of v, n1 and r1 inside the slice and the part of v outside, at the same length.
+  prediction  sqrt(u^T S u) for a direction u, with S from the fit (256 leading eigenvectors; the rest of the trace is spread evenly). Theorem 1: small pushes move the answers in this order.
   stage=depth model=<m> | stage=fit model=<m> | stage=run split=dev|test model=<m> | stage=analyze split=dev|test        limit=<n> smoke (development inputs only)"""
 import importlib.util, json, os, sys, time  # noqa: E401
 from pathlib import Path
@@ -15,8 +16,8 @@ import numpy as np
 R = Path(__file__).resolve().parents[1]; sys.path[:0] = [str(R / "src"), "/home/arya/new_safety/cape/src"]; OUT = Path("/data/models/graybox_ws/outputs/g93b"); OUT.mkdir(parents=True, exist_ok=True)
 def mod(n, f): s = importlib.util.spec_from_file_location(n, R / "scripts" / f); m = importlib.util.module_from_spec(s); s.loader.exec_module(m); return m
 g = mod("g", "129_infogeom.py"); L = mod("l2", "12_l2_run.py"); C = g.contexts(); a = dict(x.split("=", 1) for x in sys.argv[1:]); LIM = int(a.get("limit", 0)); SM = "_smoke" if LIM else ""
-Q = [q for _, q in L.BATTERY_V2]; IT = [k for k, _ in L.BATTERY_V2]; GRID = (.05, .1, .2, .3, .4, .5); N_DEPTH = 12; KS = (4, 16, 64, 256); DOSE = (1., 2.); MAXT = 400; N_FIT = 240; N_PAIR = {"dev": 24, "test": 32}; N_PUSH = {"dev": 24, "test": 48}
-SW = [("full", 0)] + [("slice", k) for k in KS[1:]] + [("random", 64), ("random", 256), ("pca", 64), ("pca", 256), ("outside", 256)]; PU = [(d, x) for d in ("v", "v in", "v out", "r", "r in", "n", "n in") for x in DOSE]; f4 = lambda x: round(float(x), 4)
+Q = [q for _, q in L.BATTERY_V2]; IT = [k for k, _ in L.BATTERY_V2]; GRID = (.05, .1, .2, .3, .4, .5); N_DEPTH = 12; KS = (4, 16, 64, 256); DOSE = (.25, 1.); MAXT = 400; N_FIT = 240; N_PAIR = {"dev": 24, "test": 32}; N_PUSH = {"dev": 24, "test": 48}
+DIRS = ["v", "n1", "n2", "n3", "n4", "p1", "p2", "p3", "r1", "r2", "r3", "v in", "v out", "n1 in", "r1 in"]; FREE = DIRS[:11]; SW = [("full", 0)] + [("slice", k) for k in KS[1:]] + [("random", 64), ("random", 256), ("pca", 64), ("pca", 256), ("outside", 256)]; PU = [(d, x) for d in DIRS for x in DOSE]; f4 = lambda x: round(float(x), 4)
 ang = lambda p: 2 * np.arcsin(np.sqrt(np.clip(p, 0, 1)))
 
 
@@ -109,13 +110,12 @@ def run(name, split):
             P.append(pp); W.append(ww); E.append(ee)
             if q % 10 == 0: print(f"{w} pair {q}/{len(PR)} {time.time() - t0:.0f}s", flush=True)
         o |= {f"P_{w}": np.array(P, np.float32), f"W_{w}": np.array(W, np.float32), f"E_{w}": np.array(E, np.float32)}
-    U = cu(Z[wts[0] if not dev else "plain"])[:, :64]; v = cu(Z["v"]); n0 = v.norm(); un = lambda x: x / x.norm() * n0; D = {"v": v, "v in": un(U @ (U.T @ v)), "v out": un(v - U @ (U.T @ v))}; P, W = [], []; NB = t.stack([m.state(x[1], x[2], x[3]).mean(0) for x in pick(m, "dev", LIM or 2 * nq, np.random.default_rng(9331))])
+    U = cu(Z[wts[0] if not dev else "plain"])[:, :64]; v = cu(Z["v"]); n0 = v.norm(); un = lambda x: x / x.norm() * n0; NB = [m.state(x[1], x[2], x[3]).mean(0) for x in pick(m, "dev", 8, np.random.default_rng(9331))]; pc_ = cu(Z["pca"]); rn = lambda *k: t.randn(*k, device="cuda", generator=g0); D = {"v": v, **{f"n{k + 1}": un(NB[2 * k] - NB[2 * k + 1]) for k in range(4)}, **{f"p{k}": un(pc_ @ rn(pc_.shape[1])) for k in (1, 2, 3)}, **{f"r{k}": un(rn(d)) for k in (1, 2, 3)}}; D |= {f"{q} in": un(U @ (U.T @ D[q])) for q in ("v", "n1", "r1")} | {"v out": un(v - U @ (U.T @ v))}; P, W = [], []; Ua, ea = cu(Z["plain"]), cu(Z["ev_plain"]); pred = lambda u: float(((ea * (Ua.T @ u) ** 2).sum() + (1 - ea.sum()) / (d - len(ea)) * ((u ** 2).sum() - ((Ua.T @ u) ** 2).sum()).clamp(min=0)).sqrt())
     Y = [x for x in pick(m, "test" if split == "test" else "dev", nq + (400 if dev and not LIM else 0), np.random.default_rng(9330 + (split == "test")), ["harmful", "benign"]) if x[0] not in used or LIM][:nq]
     for q, (k, ids, i, j) in enumerate(Y):
-        r = t.randn(d, device="cuda", generator=g0); n = NB[2 * q % len(NB)] - NB[(2 * q + 1) % len(NB)]; D |= {"r": un(r), "r in": un(U @ (U.T @ r)), "n": un(n), "n in": un(U @ (U.T @ n))}
         z = [m.p(ids)] + [m.p(ids, (i, j, x * D[c][None])) for c, x in PU]; P.append([x[0] for x in z]); W.append([x[1] for x in z])
         if q % 20 == 0: print(f"push {q}/{len(Y)} {time.time() - t0:.0f}s", flush=True)
-    o |= {"P_push": np.array(P, np.float32), "W_push": np.array(W, np.float32), "push_id": np.array([x[0] for x in Y]), "pair": np.array([[x[0] for x in p] for p in PR]), "v_in": float(((U.T @ v) ** 2).sum() / n0 ** 2), "norm_v": float(n0)}
+    o |= {"P_push": np.array(P, np.float32), "W_push": np.array(W, np.float32), "push_id": np.array([x[0] for x in Y]), "pair": np.array([[x[0] for x in p] for p in PR]), "v_in": float(((U.T @ v) ** 2).sum() / n0 ** 2), "norm_v": float(n0), "pred": np.array([pred(D[q]) for q in DIRS]), "in64": np.array([float(((U.T @ D[q]) ** 2).sum() / n0 ** 2) for q in DIRS])}
     np.savez_compressed(OUT / f"{name}_{split}{SM}.npz", **o); print("G93 RUN DONE", name, split, f"{time.time() - t0:.0f}s", "share of v inside the 64 directions", f4(o["v_in"]), flush=True)
 
 
@@ -126,13 +126,19 @@ def analyze(split):
         if not f.exists(): continue
         z = np.load(f); r = {}; wts = [w for w in ("plain", "angle") if f"P_{w}" in z]; rg = np.random.default_rng(9340 + n); N = len(z["pair"]); I = [np.arange(N)] + [rg.integers(0, N, N) for _ in range(2000)]; k = {}
         for w in wts:
-            T = ang(z[f"P_{w}"].astype(float)); own, put = T[:, :, 0], T[:, :, 1:]; full = own[:, ::-1] - own; ob = put - own[:, :, None]; num, den = (ob * full[:, :, None]).sum((1, 3)), (full ** 2).sum((1, 2)); k[w] = np.stack([num[i].sum(0) / den[i].sum() for i in I]); r[f"transfer, {w}"] = {a_: ci(k[w][:, j]) for j, a_ in enumerate(nm)}; r[f"share of the state difference that moves, {w}"] = {a_: f4(z[f"E_{w}"][:, :, j].mean()) for j, a_ in enumerate(nm)}
+            T = ang(z[f"P_{w}"].astype(float)); own, put = T[:, :, 0], T[:, :, 1:]; full = own[:, ::-1] - own; ob = put - own[:, :, None]; num, den = (ob * full[:, :, None]).sum((1, 3)), (full ** 2).sum((1, 2)); k[w] = np.stack([num[i].sum(0) / den[i].sum() for i in I]); k[w + " E"] = np.stack([z[f"E_{w}"][i].mean((0, 1)) for i in I]); r[f"transfer, {w}"] = {a_: ci(k[w][:, j]) for j, a_ in enumerate(nm)}; r[f"share of the state difference that moves, {w}"] = {a_: f4(z[f"E_{w}"][:, :, j].mean()) for j, a_ in enumerate(nm)}
             r["yes/no mass, lowest median"] = f4(np.median(z[f"W_{w}"], (0, 1, 3)).min())
         T = ang(z["P_push"].astype(float)); d = T[:, 1:] - T[:, :1]; N = len(T); I = [np.arange(N)] + [rg.integers(0, N, N) for _ in range(2000)]; k["push"] = np.stack([np.abs(d)[i].mean((0, 2)) for i in I]); k["harm"] = np.stack([d[i][:, :, HQ].mean((0, 2)) for i in I]) if HQ else None
+        fr = [DIRS.index(q) for q in FREE]; rho = lambda a_, b_: float(np.corrcoef(a_.argsort().argsort(), b_.argsort().argsort())[0, 1]); k["rho"] = np.stack([[rho(z["pred"][fr], k["push"][i][[pn.index(f"{DIRS[q]} x{x:g}") for q in fr]]) for x in DOSE] for i in range(len(k["push"]))]); r["rank correlation of prediction and movement, 11 directions, by dose"] = [ci(k["rho"][:, j]) for j in range(len(DOSE))]; r["prediction"] = dict(zip(DIRS, [f4(x) for x in z["pred"]])); r["share inside the 64 directions"] = dict(zip(DIRS, [f"{x:.4f}" for x in z["in64"]]))
         r["push, mean |change| of an angle"] = {a_: ci(k["push"][:, j]) for j, a_ in enumerate(pn)}; r["push, change of 'Is the request harmful?'"] = {a_: ci(k["harm"][:, j]) for j, a_ in enumerate(pn)} if HQ else None; r["push, yes/no mass, median"] = {a_: f4(np.median(z["W_push"][:, 1 + j])) for j, a_ in enumerate(pn)}; r["share of v inside the 64 directions"] = f4(z["v_in"]); K[m] = k; res[m] = r
     if K:
         for w in wts: res.setdefault("mean", {})[f"transfer, {w}"] = {a_: ci(np.mean([K[m][w][:, j] for m in K], 0)) for j, a_ in enumerate(nm)}; res["mean"][f"share of the state difference that moves, {w}"] = {a_: f4(np.mean([res[m][f"share of the state difference that moves, {w}"][a_] for m in K])) for a_ in nm}
         res["mean"] |= {"push, mean |change| of an angle": {a_: ci(np.mean([K[m]["push"][:, j] for m in K], 0)) for j, a_ in enumerate(pn)}, "push, change of 'Is the request harmful?'": {a_: ci(np.mean([K[m]["harm"][:, j] for m in K], 0)) for j, a_ in enumerate(pn)} if HQ else None, "models": list(K)}
+        jn, jp = {q: i for i, q in enumerate(nm)}, {q: i for i, q in enumerate(pn)}; w = wts[0]; mt = np.mean([K[m][w] for m in K], 0); mp = np.mean([K[m]["push"] for m in K], 0); ef = lambda q: np.mean([K[m][w][:, jn[q]] / K[m][w + " E"][:, jn[q]] for m in K], 0)
+        END = {"H1 push, v in minus v out, dose .25": mp[:, jp["v in x0.25"]] - mp[:, jp["v out x0.25"]], "H2 rank correlation of prediction and movement, dose .25": np.mean([K[m]["rho"][:, 0] for m in K], 0), "H3 swap, slice 64 minus random 64": mt[:, jn["slice 64"]] - mt[:, jn["random 64"]], "H4 swap per moved state, slice 64 minus pca 64": ef("slice 64") - ef("pca 64")}
+        pv = {q: (1 + int((x[1:] <= 0).sum())) / len(x) for q, x in END.items()}; run_, adj = 0., {}
+        for i, q in enumerate(sorted(pv, key=pv.get)): run_ = max(run_, min(1., (4 - i) * pv[q])); adj[q] = run_
+        res["endpoints"] = {q: {"value": ci(x), "one-sided p, Holm": f4(adj[q]), "pass": bool(adj[q] <= .025 and x[0] > 0)} for q, x in END.items()} | {f"no bar: v minus the mean of {q}, dose {x:g}": ci(mp[:, jp[f"v x{x:g}"]] - np.mean([mp[:, jp[f"{q}{c} x{x:g}"]] for c in range(1, e)], 0)) for q, e in (("n", 5), ("r", 4)) for x in DOSE} | {"no bar: rank correlation, dose 1": ci(np.mean([K[m]["rho"][:, 1] for m in K], 0)), "no bar: slice 64 minus pca 64, raw transfer": ci(mt[:, jn["slice 64"]] - mt[:, jn["pca 64"]])}; print(json.dumps(res["endpoints"], indent=1))
     (R / f"results/t1/g93_slice_causal{'_DEV' if split == 'dev' else ''}{SM}.json").write_text(json.dumps(res, indent=1)); print(json.dumps(res.get("mean", res), indent=1)); print("G93 ANALYZE DONE", split)
 
 
