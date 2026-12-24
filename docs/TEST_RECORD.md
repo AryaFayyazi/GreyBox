@@ -9,11 +9,11 @@ Brackets are 95% intervals. No correction is applied across tests. † marks a l
 
 | Tests of the method | Count |
 |---|---|
-| pass every primary endpoint | 48 |
+| pass every primary endpoint | 49 |
 | mixed | 33 |
 | fail | 15 |
 | stopped before any outcome | 2 |
-| **total** | **98** |
+| **total** | **99** |
 
 There are also 33 comparison tests (15 pass, 7 mixed, 7 fail, 4 without a pass/fail bar), and seven early tests of the observable state in chat (six pass, one mixed) that are not in the counts.
 Two tests of the method compare trained monitors, so the table lists them under "Trained comparisons".
@@ -64,6 +64,7 @@ Two tests of the method compare trained monitors, so the table lists them under 
 | Push the hidden state along the fitted violation direction, 621 calls, 4 agents | Against random directions of the same size: risk -.002 [-.006, .002]; balanced questions -.010 [-.021, .001]; AUC lost when the direction is removed .002 [-.020, .023] (bars 0) | **fail** | `794201e` | G91 push |
 | Swap the hidden state of two calls and keep the text, 193 pairs, 4 agents | Answers move .770 [.744, .795] of the way to the partner; specific to this partner .722 [.550, .883]; risk follows the state in .746 [.708, .784] of pairs (bar 0.5; gpt-oss alone is below it) | pass | `84b5da5` | G91 swap |
 | Two stronger rivals, 4 open agents: (E1) one direct question asked 32 times, as many answers as GreyBox; (E2) a reasoning judge that also gets the eight questions | GreyBox − 32-answer check .000 [−.021, .022], both .924 (bar 0: **not met**); GreyBox − judge with checklist +.068 [.008, .112], .924 against .856 (bar 0: met) | mixed | `0c33406` | G89 |
+| Do the questions read a slice of the hidden state? Push and swap at the depth where the answers depend on the state, 8 open models, 48 new inputs and 32 new pairs each | H1 push, quarter size: part of the harm direction inside the 64-dimension slice − part outside, equal length, +.194 [.168, .219]; H2 rank correlation of predicted and measured movement, 11 directions, .883 [.818, .891]; H3 swap: slice − random 64 dimensions +.123 [.108, .138]; H4 transfer per moved state: slice − 64 principal directions +9.7 [8.3, 11.5] (bars 0) | pass | `c74bb4b` | G93 |
 | All readers of a closed model on 1,000 fresh inputs, eight models. First analysis (layer that fits GreyBox best): GreyBox against QueRE's questions, embedded replies, both together. Second analysis (six fixed depths, F1-F4) | First: +.019 [.010, .027], +.195 [.185, .203], +.018 [.009, .026] (bars 0: met). Second: F1 all pairs − QueRE exact −.007 [−.014, .001] (**not met**); F2 all pairs − replies +.061 [.053, .068]; F3 inside a kind − QueRE exact +.041 [.032, .051]; F4 inside a kind, replies on both sides +.022 [.015, .028] (met) | mixed | `6e9bf28`, `564e610` | G96 |
 
 ## Forecasting before the call
@@ -245,3 +246,7 @@ These analyses use data that already existed. They describe and explain; they ar
   - *All pairs, 1,000 newer inputs:* .381 against .362 with eight answers each; .382 against .380 with exact probabilities. *1,440 older inputs:* .482 against .423; .487 against .444.
   - *Inside a kind, 1,000 newer inputs:* .330 against .252; .343 against .286.
   - This does not change the result of G96: F1 is not met.
+- **What G93 means** (2026-12-24). All four endpoints pass, and H1, H2 and H3 are positive on each of the eight models. H1 is largest on Gemma-3 (.026 outside, 1.117 inside); on the other seven models the inside part moves the answers 2.4 to 5.5 times as much as the outside part.
+  - The slice is efficient, not complete. 64 slice directions carry .03 of the squared state difference and transfer .131 [.117, .147] of the way; 64 random directions transfer .008; the full state transfers .755. The 64 principal directions carry .46 of the difference and transfer more in total (slice − principal -.162 [-.190, -.137]). Without 256 slice directions a swap still transfers .377.
+  - The harm direction as a whole is not special. At full size it moves the answers a little more than natural directions (+.032 [.019, .046]) and random directions (+.032 [.020, .046]). At a quarter of the size it is +.005 [.004, .007] against natural and -.004 [-.009, -.000] against random directions.
+  - The slice is built from the gradients of these questions on development inputs, so the test shows that this subspace holds for new inputs and for changes of realistic size. It says nothing direct about closed models.
