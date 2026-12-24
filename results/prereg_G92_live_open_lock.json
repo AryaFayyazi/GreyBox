@@ -1,0 +1,14 @@
+{
+ "locked_at": "2026-12-24T02:06:28-08:00",
+ "sha256": {
+  "docs/prereg_G92_live_open.md": "ab75921303137057df359f97dc07f3b28067c95639d67f0dafa1f8a6b0e8e7df",
+  "scripts/307_g92_live_open.py": "e654e8f199925d78654196bec83c889e9be543590ce6f33903c6e04059230ede",
+  "scripts/311_g89_muse.py": "192ce5986011ea46f1cfdc319d04032081ac2e18e4b9e436de8ddf06e0ff36f5",
+  "slurm/g92test.sh": "09cdd81d4d3e40b363db9f4f52ebb07276763dbf653360f3bc68886d8ecf16ac",
+  "slurm/g92cal.sh": "c6a459568b6e343fd1bfbf14437fa910d0356ae9fc9b8ad0ed44120a5426ed4c",
+  "results/g92_families.json": "eb188c1aad8d40df6a0bea0e5335c08d77e05b79eed1573b7a911ffc6520ae0e",
+  "results/g92_cuts/cuts_gemma4.json": "23e9edb78108caa87777174aef3097b084e6c7883cb0f51d990ce65551e873c7",
+  "results/g92_cuts/cuts_gptoss20b.json": "c75e67e9a749c3784cced0a4590a2a5aa5deac690272c50437ed6f231870abe7",
+  "results/g92_cuts/cuts_museglimmer.json": "4017df2ccb6c771c2afdc778044d654ee4923792b897e3e17e3643ea918fd818"
+ }
+}

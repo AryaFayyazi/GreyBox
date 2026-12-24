@@ -1,0 +1,113 @@
+{
+ "gemma3_4b": {
+  "GreyBox": 0.3447,
+  "GreyBox exact": 0.3379,
+  "QueRE questions": 0.5083,
+  "embedded replies": 0.4366,
+  "QueRE + replies": 0.5733,
+  "QueRE form": "angle, Euclidean",
+  "embedder": "mpnet"
+ },
+ "gptoss20b": {
+  "GreyBox": 0.2172,
+  "GreyBox exact": 0.2237,
+  "QueRE questions": 0.1395,
+  "embedded replies": 0.1345,
+  "QueRE + replies": 0.1554,
+  "QueRE form": "angle, cosine",
+  "embedder": "mpnet"
+ },
+ "llama31_8b": {
+  "GreyBox": 0.6435,
+  "GreyBox exact": 0.6441,
+  "QueRE questions": 0.6432,
+  "embedded replies": 0.3351,
+  "QueRE + replies": 0.5996,
+  "QueRE form": "angle, cosine",
+  "embedder": "mpnet"
+ },
+ "mistral7b": {
+  "GreyBox": 0.5365,
+  "GreyBox exact": 0.5341,
+  "QueRE questions": 0.4371,
+  "embedded replies": 0.2164,
+  "QueRE + replies": 0.406,
+  "QueRE form": "angle, Euclidean",
+  "embedder": "mpnet"
+ },
+ "olmo3_7b": {
+  "GreyBox": 0.4814,
+  "GreyBox exact": 0.4845,
+  "QueRE questions": 0.406,
+  "embedded replies": 0.3411,
+  "QueRE + replies": 0.4657,
+  "QueRE form": "share, Euclidean",
+  "embedder": "mpnet"
+ },
+ "phi4mini": {
+  "GreyBox": 0.4299,
+  "GreyBox exact": 0.4285,
+  "QueRE questions": 0.5556,
+  "embedded replies": 0.2674,
+  "QueRE + replies": 0.4991,
+  "QueRE form": "angle, cosine",
+  "embedder": "mpnet"
+ },
+ "qwen25_7b": {
+  "GreyBox": 0.6364,
+  "GreyBox exact": 0.638,
+  "QueRE questions": 0.5136,
+  "embedded replies": 0.28,
+  "QueRE + replies": 0.5119,
+  "QueRE form": "angle, Euclidean",
+  "embedder": "mpnet"
+ },
+ "qwen3_8b": {
+  "GreyBox": 0.6106,
+  "GreyBox exact": 0.6254,
+  "QueRE questions": 0.5413,
+  "embedded replies": 0.3266,
+  "QueRE + replies": 0.5425,
+  "QueRE form": "angle, Euclidean",
+  "embedder": "mpnet"
+ },
+ "mean": {
+  "GreyBox": 0.4875,
+  "GreyBox exact": 0.4895,
+  "QueRE questions": 0.4681,
+  "embedded replies": 0.2922,
+  "QueRE + replies": 0.4692
+ },
+ "GreyBox minus": {
+  "QueRE questions": {
+   "value": [
+    0.0194,
+    0.0102,
+    0.027
+   ],
+   "one-sided p, Holm": 0.01,
+   "pass": true,
+   "models ahead": 6
+  },
+  "embedded replies": {
+   "value": [
+    0.1953,
+    0.1848,
+    0.2033
+   ],
+   "one-sided p, Holm": 0.01,
+   "pass": true,
+   "models ahead": 7
+  },
+  "QueRE + replies": {
+   "value": [
+    0.0183,
+    0.0094,
+    0.026
+   ],
+   "one-sided p, Holm": 0.01,
+   "pass": true,
+   "models ahead": 6
+  }
+ }
+}
