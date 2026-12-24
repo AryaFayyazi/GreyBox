@@ -241,3 +241,7 @@ These analyses use data that already existed. They describe and explain; they ar
   - *Against us:* with the replies on both sides, QueRE's questions lead over all pairs (.430 against .415). Per model over all pairs, GreyBox is behind the exact QueRE questions on Gemma-3 (.253 against .415), Phi-4 and Qwen3, and ahead on five.
 - **G92, a fault found on development runs** (2026-12-24, before the lock). The geometry gate on gpt-oss held no more unsafe calls than random holds, because 56% of its holds went to requests for permission. These calls are now exempt in every arm (`docs/prereg_G92_live_open.md`).
 - **G95, a fault found on development calls** (2026-12-23, plan not locked yet). Weak pushes on gpt-oss and Muse-Glimmer measured only the rounding noise of 16-bit arithmetic. The test will use half differences of opposite pushes and a push size per agent chosen on development calls.
+- **Equal tuning of GreyBox and QueRE** (`scripts/321`, 2026-12-24, exploratory, both input sets already used). In G96 and in `scripts/318`, QueRE chose the best of four distance forms on development inputs, and GreyBox had one fixed form. If both choose by the same rule (mean over eight models and six depths, GreyBox against QueRE):
+  - *All pairs, 1,000 newer inputs:* .381 against .362 with eight answers each; .382 against .380 with exact probabilities. *1,440 older inputs:* .482 against .423; .487 against .444.
+  - *Inside a kind, 1,000 newer inputs:* .330 against .252; .343 against .286.
+  - This does not change the result of G96: F1 is not met.

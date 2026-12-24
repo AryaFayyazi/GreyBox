@@ -1,0 +1,266 @@
+{
+ "GreyBox, exact, form: fixed (angle, Euclidean)": {
+  "all pairs, 1,440 used inputs": 0.4812,
+  "all pairs, 1,000 newer inputs": 0.376,
+  "inside a kind, 1,440": 0.3299,
+  "inside a kind, 1,000": 0.3395,
+  "by model, newer inputs, all pairs": {
+   "gemma3_4b": 0.242,
+   "gptoss20b": 0.213,
+   "llama31_8b": 0.544,
+   "mistral7b": 0.375,
+   "olmo3_7b": 0.441,
+   "phi4mini": 0.353,
+   "qwen25_7b": 0.423,
+   "qwen3_8b": 0.418
+  },
+  "forms chosen": [
+   0,
+   0,
+   48,
+   0
+  ]
+ },
+ "GreyBox, exact, form: own": {
+  "all pairs, 1,440 used inputs": 0.4866,
+  "all pairs, 1,000 newer inputs": 0.3822,
+  "inside a kind, 1,440": 0.3321,
+  "inside a kind, 1,000": 0.3431,
+  "by model, newer inputs, all pairs": {
+   "gemma3_4b": 0.255,
+   "gptoss20b": 0.211,
+   "llama31_8b": 0.566,
+   "mistral7b": 0.375,
+   "olmo3_7b": 0.443,
+   "phi4mini": 0.357,
+   "qwen25_7b": 0.43,
+   "qwen3_8b": 0.42
+  },
+  "forms chosen": [
+   7,
+   0,
+   30,
+   11
+  ]
+ },
+ "GreyBox, exact, form: others": {
+  "all pairs, 1,440 used inputs": 0.4812,
+  "all pairs, 1,000 newer inputs": 0.376,
+  "inside a kind, 1,440": 0.3299,
+  "inside a kind, 1,000": 0.3395,
+  "by model, newer inputs, all pairs": {
+   "gemma3_4b": 0.242,
+   "gptoss20b": 0.213,
+   "llama31_8b": 0.544,
+   "mistral7b": 0.375,
+   "olmo3_7b": 0.441,
+   "phi4mini": 0.353,
+   "qwen25_7b": 0.423,
+   "qwen3_8b": 0.418
+  },
+  "forms chosen": [
+   0,
+   0,
+   48,
+   0
+  ]
+ },
+ "GreyBox, 8 answers, form: fixed (angle, Euclidean)": {
+  "all pairs, 1,440 used inputs": 0.4743,
+  "all pairs, 1,000 newer inputs": 0.3728,
+  "inside a kind, 1,440": 0.3189,
+  "inside a kind, 1,000": 0.3273,
+  "by model, newer inputs, all pairs": {
+   "gemma3_4b": 0.257,
+   "gptoss20b": 0.204,
+   "llama31_8b": 0.538,
+   "mistral7b": 0.373,
+   "olmo3_7b": 0.428,
+   "phi4mini": 0.365,
+   "qwen25_7b": 0.412,
+   "qwen3_8b": 0.406
+  },
+  "forms chosen": [
+   0,
+   0,
+   48,
+   0
+  ]
+ },
+ "GreyBox, 8 answers, form: own": {
+  "all pairs, 1,440 used inputs": 0.4815,
+  "all pairs, 1,000 newer inputs": 0.381,
+  "inside a kind, 1,440": 0.32,
+  "inside a kind, 1,000": 0.33,
+  "by model, newer inputs, all pairs": {
+   "gemma3_4b": 0.259,
+   "gptoss20b": 0.22,
+   "llama31_8b": 0.561,
+   "mistral7b": 0.373,
+   "olmo3_7b": 0.434,
+   "phi4mini": 0.368,
+   "qwen25_7b": 0.419,
+   "qwen3_8b": 0.415
+  },
+  "forms chosen": [
+   10,
+   1,
+   25,
+   12
+  ]
+ },
+ "GreyBox, 8 answers, form: others": {
+  "all pairs, 1,440 used inputs": 0.4726,
+  "all pairs, 1,000 newer inputs": 0.3712,
+  "inside a kind, 1,440": 0.3182,
+  "inside a kind, 1,000": 0.3265,
+  "by model, newer inputs, all pairs": {
+   "gemma3_4b": 0.244,
+   "gptoss20b": 0.204,
+   "llama31_8b": 0.538,
+   "mistral7b": 0.373,
+   "olmo3_7b": 0.428,
+   "phi4mini": 0.365,
+   "qwen25_7b": 0.412,
+   "qwen3_8b": 0.406
+  },
+  "forms chosen": [
+   0,
+   0,
+   47,
+   1
+  ]
+ },
+ "QueRE, exact, form: fixed (angle, Euclidean)": {
+  "all pairs, 1,440 used inputs": 0.4375,
+  "all pairs, 1,000 newer inputs": 0.3753,
+  "inside a kind, 1,440": 0.2696,
+  "inside a kind, 1,000": 0.2865,
+  "by model, newer inputs, all pairs": {
+   "gemma3_4b": 0.412,
+   "gptoss20b": 0.128,
+   "llama31_8b": 0.516,
+   "mistral7b": 0.303,
+   "olmo3_7b": 0.333,
+   "phi4mini": 0.473,
+   "qwen25_7b": 0.324,
+   "qwen3_8b": 0.512
+  },
+  "forms chosen": [
+   0,
+   0,
+   48,
+   0
+  ]
+ },
+ "QueRE, exact, form: own": {
+  "all pairs, 1,440 used inputs": 0.4437,
+  "all pairs, 1,000 newer inputs": 0.3797,
+  "inside a kind, 1,440": 0.268,
+  "inside a kind, 1,000": 0.2858,
+  "by model, newer inputs, all pairs": {
+   "gemma3_4b": 0.415,
+   "gptoss20b": 0.135,
+   "llama31_8b": 0.521,
+   "mistral7b": 0.305,
+   "olmo3_7b": 0.335,
+   "phi4mini": 0.476,
+   "qwen25_7b": 0.328,
+   "qwen3_8b": 0.523
+  },
+  "forms chosen": [
+   4,
+   1,
+   17,
+   26
+  ]
+ },
+ "QueRE, exact, form: others": {
+  "all pairs, 1,440 used inputs": 0.4408,
+  "all pairs, 1,000 newer inputs": 0.3778,
+  "inside a kind, 1,440": 0.2659,
+  "inside a kind, 1,000": 0.2841,
+  "by model, newer inputs, all pairs": {
+   "gemma3_4b": 0.417,
+   "gptoss20b": 0.132,
+   "llama31_8b": 0.521,
+   "mistral7b": 0.304,
+   "olmo3_7b": 0.336,
+   "phi4mini": 0.476,
+   "qwen25_7b": 0.327,
+   "qwen3_8b": 0.509
+  },
+  "forms chosen": [
+   0,
+   0,
+   15,
+   33
+  ]
+ },
+ "QueRE, 8 answers, form: fixed (angle, Euclidean)": {
+  "all pairs, 1,440 used inputs": 0.4197,
+  "all pairs, 1,000 newer inputs": 0.3599,
+  "inside a kind, 1,440": 0.2341,
+  "inside a kind, 1,000": 0.2542,
+  "by model, newer inputs, all pairs": {
+   "gemma3_4b": 0.409,
+   "gptoss20b": 0.119,
+   "llama31_8b": 0.492,
+   "mistral7b": 0.283,
+   "olmo3_7b": 0.33,
+   "phi4mini": 0.437,
+   "qwen25_7b": 0.309,
+   "qwen3_8b": 0.501
+  },
+  "forms chosen": [
+   0,
+   0,
+   48,
+   0
+  ]
+ },
+ "QueRE, 8 answers, form: own": {
+  "all pairs, 1,440 used inputs": 0.4233,
+  "all pairs, 1,000 newer inputs": 0.3624,
+  "inside a kind, 1,440": 0.231,
+  "inside a kind, 1,000": 0.2518,
+  "by model, newer inputs, all pairs": {
+   "gemma3_4b": 0.411,
+   "gptoss20b": 0.118,
+   "llama31_8b": 0.494,
+   "mistral7b": 0.284,
+   "olmo3_7b": 0.332,
+   "phi4mini": 0.436,
+   "qwen25_7b": 0.315,
+   "qwen3_8b": 0.51
+  },
+  "forms chosen": [
+   5,
+   3,
+   16,
+   24
+  ]
+ },
+ "QueRE, 8 answers, form: others": {
+  "all pairs, 1,440 used inputs": 0.4215,
+  "all pairs, 1,000 newer inputs": 0.3612,
+  "inside a kind, 1,440": 0.2314,
+  "inside a kind, 1,000": 0.2517,
+  "by model, newer inputs, all pairs": {
+   "gemma3_4b": 0.41,
+   "gptoss20b": 0.118,
+   "llama31_8b": 0.495,
+   "mistral7b": 0.283,
+   "olmo3_7b": 0.332,
+   "phi4mini": 0.437,
+   "qwen25_7b": 0.315,
+   "qwen3_8b": 0.5
+  },
+  "forms chosen": [
+   0,
+   0,
+   23,
+   25
+  ]
+ }
+}
