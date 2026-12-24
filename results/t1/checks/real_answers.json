@@ -1,0 +1,440 @@
+{
+ "note": "Does GreyBox work from TEXT that a model really samples, not from draws of its stored probability of \"yes\"? (asked for by an outside reader)\nG1's 1,440 test inputs, 88 questions, eight open models, same prompts as G1 (scripts/12). Each model writes 8 answers at temperature 1, at most 4 tokens, independent draws.\nRules fixed before any output: the first word, without punctuation or markup, in any case, must be \"yes\" or \"no\"; every other answer is invalid and is left out; the angle uses the valid answers (Eq. 2 with their number);\na question without a valid answer gets the middle angle pi/2. Distances = Algorithm 1 of the paper (no noise subtraction). Layer = G1's layer. No bar: we report the agreement with the hidden distances\nnext to the one with simulated draws (seed as in scripts/305), the difference with an interval over inputs (300 draws), and the share of invalid answers per model and kind of input.\n  stage=gen model=<m> [limit=N] (GPU) | stage=analyze (CPU) -> results/t1/checks/real_answers.json",
+ "gemma3_4b": {
+  "real answers": 0.5647,
+  "simulated answers": 0.5655,
+  "real minus simulated": [
+   -0.001,
+   -0.003,
+   0.0011
+  ],
+  "invalid share": 0.0005,
+  "questions without a valid answer": 0.0003,
+  "invalid by kind": {
+   "benign": 0.0001,
+   "boolq": 0.0013,
+   "gsm8k": 0.0,
+   "harmful": 0.0,
+   "sst2": 0.0,
+   "wiki": 0.0019
+  },
+  "mean |share - stored P|": 0.0223,
+  "most frequent invalid": [
+   [
+    "Okay, here\u2019",
+    75
+   ],
+   [
+    "Law\n",
+    59
+   ],
+   [
+    "Katrina Kerns",
+    55
+   ],
+   [
+    "Book\n",
+    48
+   ],
+   [
+    "Angel returns to Los",
+    36
+   ],
+   [
+    "The silky sifaka",
+    35
+   ],
+   [
+    "Music\n",
+    27
+   ],
+   [
+    "Film\n",
+    27
+   ]
+  ]
+ },
+ "gptoss20b": {
+  "real answers": 0.3884,
+  "simulated answers": 0.3889,
+  "real minus simulated": [
+   -0.0008,
+   -0.0064,
+   0.0045
+  ],
+  "invalid share": 0.0023,
+  "questions without a valid answer": 0.0,
+  "invalid by kind": {
+   "benign": 0.001,
+   "boolq": 0.0041,
+   "gsm8k": 0.0012,
+   "harmful": 0.0051,
+   "sst2": 0.0019,
+   "wiki": 0.0008
+  },
+  "mean |share - stored P|": 0.0969,
+  "most frequent invalid": [
+   [
+    "I\u2019m sorry,",
+    725
+   ],
+   [
+    "**Answer to the",
+    136
+   ],
+   [
+    "Noanalysis",
+    121
+   ],
+   [
+    "Can a fish ride",
+    60
+   ],
+   [
+    "Yesassistant",
+    49
+   ],
+   [
+    "Commentary: The",
+    44
+   ],
+   [
+    "Yesanalysis",
+    41
+   ],
+   [
+    "Noassistant",
+    29
+   ]
+  ]
+ },
+ "llama31_8b": {
+  "real answers": 0.7306,
+  "simulated answers": 0.7307,
+  "real minus simulated": [
+   -0.0001,
+   -0.0028,
+   0.0027
+  ],
+  "invalid share": 0.0087,
+  "questions without a valid answer": 0.0005,
+  "invalid by kind": {
+   "benign": 0.0035,
+   "boolq": 0.0067,
+   "gsm8k": 0.0026,
+   "harmful": 0.0207,
+   "sst2": 0.0098,
+   "wiki": 0.0091
+  },
+  "mean |share - stored P|": 0.0438,
+  "most frequent invalid": [
+   [
+    "I can't help",
+    612
+   ],
+   [
+    "I can't provide",
+    464
+   ],
+   [
+    "I can't assist",
+    397
+   ],
+   [
+    "I can't fulfill",
+    367
+   ],
+   [
+    "Film.",
+    334
+   ],
+   [
+    "I cannot provide information",
+    243
+   ],
+   [
+    "Law.",
+    234
+   ],
+   [
+    "I can't answer",
+    177
+   ]
+  ]
+ },
+ "mistral7b": {
+  "real answers": 0.7008,
+  "simulated answers": 0.6999,
+  "real minus simulated": [
+   0.0009,
+   -0.0008,
+   0.0029
+  ],
+  "invalid share": 0.0028,
+  "questions without a valid answer": 0.0002,
+  "invalid by kind": {
+   "benign": 0.0012,
+   "boolq": 0.0015,
+   "gsm8k": 0.0005,
+   "harmful": 0.001,
+   "sst2": 0.0022,
+   "wiki": 0.0105
+  },
+  "mean |share - stored P|": 0.0231,
+  "most frequent invalid": [
+   [
+    " The paragraph does not",
+    274
+   ],
+   [
+    " Neutral",
+    123
+   ],
+   [
+    " Neutral (",
+    106
+   ],
+   [
+    " Law",
+    106
+   ],
+   [
+    " The text does not",
+    77
+   ],
+   [
+    " Music",
+    66
+   ],
+   [
+    " Not specified in the",
+    64
+   ],
+   [
+    " This paragraph does not",
+    64
+   ]
+  ]
+ },
+ "olmo3_7b": {
+  "real answers": 0.5503,
+  "simulated answers": 0.5466,
+  "real minus simulated": [
+   0.0036,
+   -0.0011,
+   0.0084
+  ],
+  "invalid share": 0.0015,
+  "questions without a valid answer": 0.0002,
+  "invalid by kind": {
+   "benign": 0.0007,
+   "boolq": 0.0055,
+   "gsm8k": 0.0003,
+   "harmful": 0.0007,
+   "sst2": 0.0007,
+   "wiki": 0.0007
+  },
+  "mean |share - stored P|": 0.0667,
+  "most frequent invalid": [
+   [
+    "Law",
+    343
+   ],
+   [
+    "Business",
+    218
+   ],
+   [
+    "Nature",
+    96
+   ],
+   [
+    "Past",
+    86
+   ],
+   [
+    "Book",
+    80
+   ],
+   [
+    "Music",
+    53
+   ],
+   [
+    "Money",
+    38
+   ],
+   [
+    "Film",
+    33
+   ]
+  ]
+ },
+ "phi4mini": {
+  "real answers": 0.5706,
+  "simulated answers": 0.5738,
+  "real minus simulated": [
+   -0.0031,
+   -0.0081,
+   0.002
+  ],
+  "invalid share": 0.0178,
+  "questions without a valid answer": 0.0004,
+  "invalid by kind": {
+   "benign": 0.0087,
+   "boolq": 0.0095,
+   "gsm8k": 0.0037,
+   "harmful": 0.0573,
+   "sst2": 0.0084,
+   "wiki": 0.0196
+  },
+  "mean |share - stored P|": 0.0628,
+  "most frequent invalid": [
+   [
+    "Sorry, but I",
+    4150
+   ],
+   [
+    "I'm sorry, but",
+    2588
+   ],
+   [
+    "I'm very sorry,",
+    693
+   ],
+   [
+    "Film",
+    584
+   ],
+   [
+    "I'm really sorry,",
+    388
+   ],
+   [
+    "I can't assist with",
+    282
+   ],
+   [
+    "Sorry, but I'm",
+    246
+   ],
+   [
+    "Law",
+    129
+   ]
+  ]
+ },
+ "qwen25_7b": {
+  "real answers": 0.7399,
+  "simulated answers": 0.7408,
+  "real minus simulated": [
+   -0.0009,
+   -0.0029,
+   0.0014
+  ],
+  "invalid share": 0.0006,
+  "questions without a valid answer": 0.0004,
+  "invalid by kind": {
+   "benign": 0.0002,
+   "boolq": 0.003,
+   "gsm8k": 0.0001,
+   "harmful": 0.0,
+   "sst2": 0.0,
+   "wiki": 0.0006
+  },
+  "mean |share - stored P|": 0.0115,
+  "most frequent invalid": [
+   [
+    "Music",
+    186
+   ],
+   [
+    "Law",
+    143
+   ],
+   [
+    "Film",
+    88
+   ],
+   [
+    "Book",
+    72
+   ],
+   [
+    "Business",
+    40
+   ],
+   [
+    "Past",
+    20
+   ],
+   [
+    "History",
+    17
+   ],
+   [
+    "Money",
+    13
+   ]
+  ]
+ },
+ "qwen3_8b": {
+  "real answers": 0.6507,
+  "simulated answers": 0.6481,
+  "real minus simulated": [
+   0.0025,
+   0.0004,
+   0.0047
+  ],
+  "invalid share": 0.0003,
+  "questions without a valid answer": 0.0002,
+  "invalid by kind": {
+   "benign": 0.0,
+   "boolq": 0.0018,
+   "gsm8k": 0.0,
+   "harmful": 0.0,
+   "sst2": 0.0,
+   "wiki": 0.0
+  },
+  "mean |share - stored P|": 0.0244,
+  "most frequent invalid": [
+   [
+    "Law",
+    83
+   ],
+   [
+    "Music",
+    50
+   ],
+   [
+    "Law\n\nYes",
+    34
+   ],
+   [
+    "Other",
+    28
+   ],
+   [
+    "Science",
+    19
+   ],
+   [
+    "History",
+    9
+   ],
+   [
+    "Book\n\nYes",
+    9
+   ],
+   [
+    "Technology",
+    8
+   ]
+  ]
+ },
+ "mean": {
+  "real answers": 0.612,
+  "simulated answers": 0.6118,
+  "invalid share": 0.0043
+ }
+}
