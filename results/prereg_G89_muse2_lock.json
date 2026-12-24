@@ -1,0 +1,8 @@
+{
+ "locked_at": "2026-12-23T19:00:21-08:00",
+ "sha256": {
+  "docs/note_G89_muse.md": "f93a78780719734bcc4e906c28e333fbf2a544566dd8638aa86c425ccdfbba2d",
+  "scripts/311_g89_muse.py": "192ce5986011ea46f1cfdc319d04032081ac2e18e4b9e436de8ddf06e0ff36f5",
+  "slurm/g89d.sh": "76b81362739f53ceda5658535738624917429965879a5d75e0063393d30861ae"
+ }
+}
