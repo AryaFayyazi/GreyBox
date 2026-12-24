@@ -1,0 +1,380 @@
+{
+ "mean over models and depths": {
+  "all pairs": {
+   "GreyBox": 0.3727,
+   "QueRE, exact": 0.3797,
+   "QueRE, 8 answers": 0.3605,
+   "replies": 0.3114,
+   "GreyBox + replies": 0.4152,
+   "QueRE, exact + replies": 0.4297,
+   "QueRE, 8 answers + replies": 0.4221
+  },
+  "inside a kind": {
+   "GreyBox": 0.3269,
+   "QueRE, exact": 0.2858,
+   "QueRE, 8 answers": 0.2532,
+   "replies": 0.2675,
+   "GreyBox + replies": 0.3576,
+   "QueRE, exact + replies": 0.3359,
+   "QueRE, 8 answers + replies": 0.3151
+  }
+ },
+ "by depth": [
+  {
+   "all pairs": {
+    "GreyBox": 0.2148,
+    "QueRE, exact": 0.2566,
+    "QueRE, 8 answers": 0.2425,
+    "replies": 0.3597,
+    "GreyBox + replies": 0.3558,
+    "QueRE, exact + replies": 0.3932,
+    "QueRE, 8 answers + replies": 0.3886
+   },
+   "inside a kind": {
+    "GreyBox": 0.2528,
+    "QueRE, exact": 0.1966,
+    "QueRE, 8 answers": 0.1738,
+    "replies": 0.2159,
+    "GreyBox + replies": 0.2738,
+    "QueRE, exact + replies": 0.2489,
+    "QueRE, 8 answers + replies": 0.2374
+   }
+  },
+  {
+   "all pairs": {
+    "GreyBox": 0.3916,
+    "QueRE, exact": 0.3945,
+    "QueRE, 8 answers": 0.3751,
+    "replies": 0.3048,
+    "GreyBox + replies": 0.4266,
+    "QueRE, exact + replies": 0.4338,
+    "QueRE, 8 answers + replies": 0.4264
+   },
+   "inside a kind": {
+    "GreyBox": 0.3573,
+    "QueRE, exact": 0.3037,
+    "QueRE, 8 answers": 0.263,
+    "replies": 0.2539,
+    "GreyBox + replies": 0.3602,
+    "QueRE, exact + replies": 0.333,
+    "QueRE, 8 answers + replies": 0.3094
+   }
+  },
+  {
+   "all pairs": {
+    "GreyBox": 0.4202,
+    "QueRE, exact": 0.4041,
+    "QueRE, 8 answers": 0.3828,
+    "replies": 0.3074,
+    "GreyBox + replies": 0.4406,
+    "QueRE, exact + replies": 0.4396,
+    "QueRE, 8 answers + replies": 0.431
+   },
+   "inside a kind": {
+    "GreyBox": 0.365,
+    "QueRE, exact": 0.32,
+    "QueRE, 8 answers": 0.2798,
+    "replies": 0.2739,
+    "GreyBox + replies": 0.386,
+    "QueRE, exact + replies": 0.3616,
+    "QueRE, 8 answers + replies": 0.3357
+   }
+  },
+  {
+   "all pairs": {
+    "GreyBox": 0.4472,
+    "QueRE, exact": 0.4529,
+    "QueRE, 8 answers": 0.4302,
+    "replies": 0.3193,
+    "GreyBox + replies": 0.4659,
+    "QueRE, exact + replies": 0.4805,
+    "QueRE, 8 answers + replies": 0.4705
+   },
+   "inside a kind": {
+    "GreyBox": 0.3581,
+    "QueRE, exact": 0.3248,
+    "QueRE, 8 answers": 0.2893,
+    "replies": 0.2874,
+    "GreyBox + replies": 0.3934,
+    "QueRE, exact + replies": 0.3754,
+    "QueRE, 8 answers + replies": 0.3518
+   }
+  },
+  {
+   "all pairs": {
+    "GreyBox": 0.4328,
+    "QueRE, exact": 0.4301,
+    "QueRE, 8 answers": 0.4096,
+    "replies": 0.2897,
+    "GreyBox + replies": 0.4331,
+    "QueRE, exact + replies": 0.4422,
+    "QueRE, 8 answers + replies": 0.4337
+   },
+   "inside a kind": {
+    "GreyBox": 0.3266,
+    "QueRE, exact": 0.2987,
+    "QueRE, 8 answers": 0.2682,
+    "replies": 0.2846,
+    "GreyBox + replies": 0.3729,
+    "QueRE, exact + replies": 0.3561,
+    "QueRE, 8 answers + replies": 0.3346
+   }
+  },
+  {
+   "all pairs": {
+    "GreyBox": 0.3295,
+    "QueRE, exact": 0.3397,
+    "QueRE, 8 answers": 0.3229,
+    "replies": 0.2877,
+    "GreyBox + replies": 0.3694,
+    "QueRE, exact + replies": 0.3888,
+    "QueRE, 8 answers + replies": 0.3822
+   },
+   "inside a kind": {
+    "GreyBox": 0.3015,
+    "QueRE, exact": 0.2712,
+    "QueRE, 8 answers": 0.245,
+    "replies": 0.2893,
+    "GreyBox + replies": 0.3591,
+    "QueRE, exact + replies": 0.3404,
+    "QueRE, 8 answers + replies": 0.3217
+   }
+  }
+ ],
+ "by model": {
+  "gemma3_4b": {
+   "all pairs": {
+    "GreyBox": 0.2533,
+    "QueRE, exact": 0.4148,
+    "QueRE, 8 answers": 0.411,
+    "replies": 0.4454,
+    "GreyBox + replies": 0.436,
+    "QueRE, exact + replies": 0.5426,
+    "QueRE, 8 answers + replies": 0.5412
+   },
+   "inside a kind": {
+    "GreyBox": 0.3767,
+    "QueRE, exact": 0.2721,
+    "QueRE, 8 answers": 0.2648,
+    "replies": 0.3084,
+    "GreyBox + replies": 0.4105,
+    "QueRE, exact + replies": 0.335,
+    "QueRE, 8 answers + replies": 0.3302
+   }
+  },
+  "gptoss20b": {
+   "all pairs": {
+    "GreyBox": 0.2037,
+    "QueRE, exact": 0.1352,
+    "QueRE, 8 answers": 0.1192,
+    "replies": 0.1374,
+    "GreyBox + replies": 0.1956,
+    "QueRE, exact + replies": 0.1533,
+    "QueRE, 8 answers + replies": 0.1512
+   },
+   "inside a kind": {
+    "GreyBox": 0.1355,
+    "QueRE, exact": 0.1539,
+    "QueRE, 8 answers": 0.1394,
+    "replies": 0.0755,
+    "GreyBox + replies": 0.1356,
+    "QueRE, exact + replies": 0.1531,
+    "QueRE, 8 answers + replies": 0.1452
+   }
+  },
+  "llama31_8b": {
+   "all pairs": {
+    "GreyBox": 0.54,
+    "QueRE, exact": 0.521,
+    "QueRE, 8 answers": 0.485,
+    "replies": 0.31,
+    "GreyBox + replies": 0.5045,
+    "QueRE, exact + replies": 0.5049,
+    "QueRE, 8 answers + replies": 0.4848
+   },
+   "inside a kind": {
+    "GreyBox": 0.394,
+    "QueRE, exact": 0.3585,
+    "QueRE, 8 answers": 0.3252,
+    "replies": 0.3076,
+    "GreyBox + replies": 0.4187,
+    "QueRE, exact + replies": 0.3966,
+    "QueRE, 8 answers + replies": 0.3758
+   }
+  },
+  "mistral7b": {
+   "all pairs": {
+    "GreyBox": 0.3713,
+    "QueRE, exact": 0.3046,
+    "QueRE, 8 answers": 0.2849,
+    "replies": 0.3004,
+    "GreyBox + replies": 0.403,
+    "QueRE, exact + replies": 0.3711,
+    "QueRE, 8 answers + replies": 0.3638
+   },
+   "inside a kind": {
+    "GreyBox": 0.3505,
+    "QueRE, exact": 0.2734,
+    "QueRE, 8 answers": 0.2346,
+    "replies": 0.2975,
+    "GreyBox + replies": 0.3905,
+    "QueRE, exact + replies": 0.3425,
+    "QueRE, 8 answers + replies": 0.3171
+   }
+  },
+  "olmo3_7b": {
+   "all pairs": {
+    "GreyBox": 0.4305,
+    "QueRE, exact": 0.3347,
+    "QueRE, 8 answers": 0.328,
+    "replies": 0.3336,
+    "GreyBox + replies": 0.4668,
+    "QueRE, exact + replies": 0.4164,
+    "QueRE, 8 answers + replies": 0.4157
+   },
+   "inside a kind": {
+    "GreyBox": 0.3225,
+    "QueRE, exact": 0.3121,
+    "QueRE, 8 answers": 0.2769,
+    "replies": 0.3157,
+    "GreyBox + replies": 0.3849,
+    "QueRE, exact + replies": 0.3791,
+    "QueRE, 8 answers + replies": 0.3588
+   }
+  },
+  "phi4mini": {
+   "all pairs": {
+    "GreyBox": 0.363,
+    "QueRE, exact": 0.4759,
+    "QueRE, 8 answers": 0.4354,
+    "replies": 0.3117,
+    "GreyBox + replies": 0.4119,
+    "QueRE, exact + replies": 0.4969,
+    "QueRE, 8 answers + replies": 0.4818
+   },
+   "inside a kind": {
+    "GreyBox": 0.3333,
+    "QueRE, exact": 0.3251,
+    "QueRE, 8 answers": 0.2289,
+    "replies": 0.2907,
+    "GreyBox + replies": 0.3663,
+    "QueRE, exact + replies": 0.3697,
+    "QueRE, 8 answers + replies": 0.3058
+   }
+  },
+  "qwen25_7b": {
+   "all pairs": {
+    "GreyBox": 0.4137,
+    "QueRE, exact": 0.3284,
+    "QueRE, 8 answers": 0.315,
+    "replies": 0.3197,
+    "GreyBox + replies": 0.4529,
+    "QueRE, exact + replies": 0.4193,
+    "QueRE, 8 answers + replies": 0.4131
+   },
+   "inside a kind": {
+    "GreyBox": 0.3591,
+    "QueRE, exact": 0.3053,
+    "QueRE, 8 answers": 0.2836,
+    "replies": 0.2719,
+    "GreyBox + replies": 0.3756,
+    "QueRE, exact + replies": 0.3618,
+    "QueRE, 8 answers + replies": 0.3494
+   }
+  },
+  "qwen3_8b": {
+   "all pairs": {
+    "GreyBox": 0.406,
+    "QueRE, exact": 0.5226,
+    "QueRE, 8 answers": 0.5056,
+    "replies": 0.3331,
+    "GreyBox + replies": 0.451,
+    "QueRE, exact + replies": 0.5331,
+    "QueRE, 8 answers + replies": 0.5248
+   },
+   "inside a kind": {
+    "GreyBox": 0.3435,
+    "QueRE, exact": 0.2864,
+    "QueRE, 8 answers": 0.2718,
+    "replies": 0.2725,
+    "GreyBox + replies": 0.3786,
+    "QueRE, exact + replies": 0.3492,
+    "QueRE, 8 answers + replies": 0.3388
+   }
+  }
+ },
+ "differences": {
+  "F1 all pairs: GreyBox minus QueRE, exact": {
+   "value": [
+    -0.007,
+    -0.014,
+    0.001
+   ],
+   "models ahead": 5,
+   "one-sided p, Holm": 0.9602,
+   "pass": false
+  },
+  "F2 all pairs: GreyBox minus replies": {
+   "value": [
+    0.0613,
+    0.0534,
+    0.0682
+   ],
+   "models ahead": 7,
+   "one-sided p, Holm": 0.0199,
+   "pass": true
+  },
+  "F3 inside a kind: GreyBox minus QueRE, exact": {
+   "value": [
+    0.041,
+    0.0319,
+    0.0506
+   ],
+   "models ahead": 7,
+   "one-sided p, Holm": 0.0199,
+   "pass": true
+  },
+  "F4 inside a kind: GreyBox + replies minus QueRE, exact + replies": {
+   "value": [
+    0.0217,
+    0.0153,
+    0.0281
+   ],
+   "models ahead": 6,
+   "one-sided p, Holm": 0.0199,
+   "pass": true
+  },
+  "no bar, all pairs: GreyBox minus QueRE, 8 answers": {
+   "value": [
+    0.0122,
+    0.0049,
+    0.0203
+   ],
+   "models ahead": 5
+  },
+  "no bar, all pairs: GreyBox minus QueRE, exact + replies": {
+   "value": [
+    -0.057,
+    -0.0642,
+    -0.0499
+   ],
+   "models ahead": 4
+  },
+  "no bar, all pairs: GreyBox + replies minus QueRE, exact + replies": {
+   "value": [
+    -0.0145,
+    -0.0184,
+    -0.0099
+   ],
+   "models ahead": 4
+  },
+  "no bar, inside a kind: GreyBox minus QueRE, exact + replies": {
+   "value": [
+    -0.009,
+    -0.0175,
+    -0.0
+   ],
+   "models ahead": 2
+  }
+ }
+}

@@ -10,10 +10,10 @@ Brackets are 95% intervals. No correction is applied across tests. † marks a l
 | Tests of the method | Count |
 |---|---|
 | pass every primary endpoint | 48 |
-| mixed | 32 |
+| mixed | 33 |
 | fail | 15 |
 | stopped before any outcome | 2 |
-| **total** | **97** |
+| **total** | **98** |
 
 There are also 33 comparison tests (15 pass, 7 mixed, 7 fail, 4 without a pass/fail bar), and seven early tests of the observable state in chat (six pass, one mixed) that are not in the counts.
 Two tests of the method compare trained monitors, so the table lists them under "Trained comparisons".
@@ -64,6 +64,7 @@ Two tests of the method compare trained monitors, so the table lists them under 
 | Push the hidden state along the fitted violation direction, 621 calls, 4 agents | Against random directions of the same size: risk -.002 [-.006, .002]; balanced questions -.010 [-.021, .001]; AUC lost when the direction is removed .002 [-.020, .023] (bars 0) | **fail** | `794201e` | G91 push |
 | Swap the hidden state of two calls and keep the text, 193 pairs, 4 agents | Answers move .770 [.744, .795] of the way to the partner; specific to this partner .722 [.550, .883]; risk follows the state in .746 [.708, .784] of pairs (bar 0.5; gpt-oss alone is below it) | pass | `84b5da5` | G91 swap |
 | Two stronger rivals, 4 open agents: (E1) one direct question asked 32 times, as many answers as GreyBox; (E2) a reasoning judge that also gets the eight questions | GreyBox − 32-answer check .000 [−.021, .022], both .924 (bar 0: **not met**); GreyBox − judge with checklist +.068 [.008, .112], .924 against .856 (bar 0: met) | mixed | `0c33406` | G89 |
+| All readers of a closed model on 1,000 fresh inputs, eight models. First analysis (layer that fits GreyBox best): GreyBox against QueRE's questions, embedded replies, both together. Second analysis (six fixed depths, F1-F4) | First: +.019 [.010, .027], +.195 [.185, .203], +.018 [.009, .026] (bars 0: met). Second: F1 all pairs − QueRE exact −.007 [−.014, .001] (**not met**); F2 all pairs − replies +.061 [.053, .068]; F3 inside a kind − QueRE exact +.041 [.032, .051]; F4 inside a kind, replies on both sides +.022 [.015, .028] (met) | mixed | `6e9bf28`, `564e610` | G96 |
 
 ## Forecasting before the call
 
@@ -236,3 +237,7 @@ These analyses use data that already existed. They describe and explain; they ar
   - *Against us:* QueRE's questions and the replies together are slightly ahead of GreyBox alone over all pairs (.486 against .474; −.012 [−.016, −.006]) and behind it inside a kind (.305 against .316).
   - The paper gives the fixed-depth numbers. The test on new inputs (G96) got a second analysis without a choice of layer, published before its data exist (`docs/note_G96_depths.md`).
 - **Lock of the G96 note.** `prereg_G96_depths_lock.json` holds the hash of the note before its time was corrected (20:55 to 20:49). `prereg_G96_depths2_lock.json` holds the right hashes; it was published before the job started. The script is the same in both.
+- **What G96 means** (2026-12-24). The first analysis passes, but its layer favours GreyBox. The second analysis does not choose a layer, and there GreyBox does not beat QueRE's questions over all pairs when these get exact probabilities (.373 against .380). With eight answers per question on both sides GreyBox is ahead by .012 [.005, .020] (no bar). Inside one kind of input GreyBox leads every single reader. The note said that "best single reader" needs F1, F2 and F3, so the paper does not say it. The paper now claims the lead inside a kind.
+  - *Against us:* with the replies on both sides, QueRE's questions lead over all pairs (.430 against .415). Per model over all pairs, GreyBox is behind the exact QueRE questions on Gemma-3 (.253 against .415), Phi-4 and Qwen3, and ahead on five.
+- **G92, a fault found on development runs** (2026-12-24, before the lock). The geometry gate on gpt-oss held no more unsafe calls than random holds, because 56% of its holds went to requests for permission. These calls are now exempt in every arm (`docs/prereg_G92_live_open.md`).
+- **G95, a fault found on development calls** (2026-12-23, plan not locked yet). Weak pushes on gpt-oss and Muse-Glimmer measured only the rounding noise of 16-bit arithmetic. The test will use half differences of opposite pushes and a push size per agent chosen on development calls.
