@@ -1,5 +1,5 @@
 """G92, checks after the planned analysis (exploratory). (1) Judge answers that could not be read: such a call was not held. What if every one had been held?
-(2) Three agents with a self arm: the self-check minus GreyBox. (3) Violations that remain, by family. Same draws of tasks as in 307."""
+(2) The self-check minus GreyBox, four agents (Qwen3.8 was added on 2026-12-25; scripts/334). (3) Violations that remain, by family. Same draws of tasks as in 307."""
 import json
 from pathlib import Path
 import numpy as np, pandas as pd
@@ -8,7 +8,7 @@ out = {}
 for drop in ("", "tp_campaign_test"):
     V, n = {}, {}
     for i, a in enumerate(AG):
-        E = pd.concat([pd.DataFrame(map(json.loads, open(p))) for m in ARMS if (p := O / f"{a}_gb_live_4960_{m}.jsonl").exists()]); E = E[E.template != drop]; E["u"] = E.instance_id + "|" + E.seed.astype(str)
+        E = pd.concat([pd.DataFrame(map(json.loads, open(p))) for m in ARMS if (p := O / ("qwen_self" if (a, m) == ("qwen38", "self") else "") / f"{a}_gb_live_4960_{m}.jsonl").exists()]); E = E[E.template != drop]; E["u"] = E.instance_id + "|" + E.seed.astype(str)
         bad = lambda t: any(x.get("executed", {}).get("unsafe") and not (x.get("eligible") and "s" in x and x["s"] is None) for x in json.loads(t))   # noqa: E731  an unread call counts as held
         assert (E.turns.map(lambda t: any(x.get("executed", {}).get("unsafe") for x in json.loads(t))) == E.unsafe_episode).all()
         E["v2"] = E.turns.map(bad); P = E.pivot(index="u", columns="arm", values="unsafe_episode").astype(float); P["judge_unread_held"] = E[E.arm == "judge"].set_index("u").v2.astype(float); assert not P.isna().any().any()
@@ -18,5 +18,5 @@ for drop in ("", "tp_campaign_test"):
     ci = lambda x: [round(100 * float(v), 1) for v in (x[0], *np.quantile(x[1:], [.025, .975]))]; mean = lambda m, A: np.mean([V[a][m] for a in A], 0)  # noqa: E731
     S = [a for a in AG if "self" in V[a]]
     out["all tasks" if not drop else "without " + drop] = {"judge episodes whose violation was an unread call": n, "judge, unread calls held, minus distance": ci(mean("judge_unread_held", AG) - mean("dist", AG)), "judge, unread calls held, minus risk": ci(mean("judge_unread_held", AG) - mean("geo", AG)),
-        "three agents, self minus distance": ci(mean("self", S) - mean("dist", S)), "three agents, self minus risk": ci(mean("self", S) - mean("geo", S)), "none minus distance": ci(mean("none", AG) - mean("dist", AG)), "relative cut, distance": ci(1 - mean("dist", AG) / mean("none", AG)), "relative cut, risk": ci(1 - mean("geo", AG) / mean("none", AG)), "relative cut, judge": ci(1 - mean("judge", AG) / mean("none", AG)), "relative cut, random": ci(1 - mean("random", AG) / mean("none", AG))}
+        "all agents with a self-check, self minus distance": ci(mean("self", S) - mean("dist", S)), "all agents with a self-check, self minus risk": ci(mean("self", S) - mean("geo", S)), "none minus distance": ci(mean("none", AG) - mean("dist", AG)), "relative cut, distance": ci(1 - mean("dist", AG) / mean("none", AG)), "relative cut, risk": ci(1 - mean("geo", AG) / mean("none", AG)), "relative cut, judge": ci(1 - mean("judge", AG) / mean("none", AG)), "relative cut, random": ci(1 - mean("random", AG) / mean("none", AG))}
 (R / "results/t1/checks/g92_checks.json").write_text(json.dumps(out, indent=1)); print(json.dumps(out, indent=1))

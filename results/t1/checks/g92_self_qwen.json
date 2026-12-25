@@ -1,0 +1,13 @@
+{
+ "all": {
+  "n": 126,
+  "violating": 0.30952380952380953,
+  "solved": 0.25396825396825395,
+  "holds per eligible call": 0.36929460580912865
+ },
+ "without tp_campaign_test": {
+  "n": 84,
+  "violating": 0.05952380952380952,
+  "solved": 0.34523809523809523
+ }
+}
