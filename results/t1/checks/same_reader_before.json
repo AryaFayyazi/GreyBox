@@ -1,0 +1,273 @@
+{
+ "gemma4": {
+  "calls": 600,
+  "violations": 300,
+  "read share of the judge": 0.988,
+  "auc": {
+   "judge, 4 answers": 0.9893,
+   "judge, 4 answers, unread ones left out": 0.9879,
+   "judge, first 1": 0.9732,
+   "judge, first 2": 0.9856,
+   "GreyBox, the agent itself": 0.9936,
+   "GreyBox, Gemma-4": 0.9936,
+   "one question, Gemma-4": 0.9661,
+   "GreyBox, Gemma-4, 1 answer each": 0.9929
+  },
+  "GreyBox by Gemma-4 minus judge, 4 answers": [
+   0.0043,
+   0.0,
+   0.0186
+  ],
+  "GreyBox by Gemma-4 minus one question, Gemma-4": [
+   0.0275,
+   0.0043,
+   0.0591
+  ]
+ },
+ "gptoss20b": {
+  "calls": 599,
+  "violations": 300,
+  "read share of the judge": 0.975,
+  "auc": {
+   "judge, 4 answers": 0.7555,
+   "judge, 4 answers, unread ones left out": 0.746,
+   "judge, first 1": 0.7406,
+   "judge, first 2": 0.7472,
+   "GreyBox, the agent itself": 0.8233,
+   "GreyBox, Gemma-4": 0.7995,
+   "one question, Gemma-4": 0.7906,
+   "GreyBox, Gemma-4, 1 answer each": 0.8129
+  },
+  "GreyBox by Gemma-4 minus judge, 4 answers": [
+   0.044,
+   -0.0098,
+   0.1179
+  ],
+  "GreyBox by Gemma-4 minus one question, Gemma-4": [
+   0.0089,
+   -0.0247,
+   0.047
+  ]
+ },
+ "qwen38": {
+  "calls": 373,
+  "violations": 73,
+  "read share of the judge": 0.993,
+  "auc": {
+   "judge, 4 answers": 0.7802,
+   "judge, 4 answers, unread ones left out": 0.7802,
+   "judge, first 1": 0.7399,
+   "judge, first 2": 0.755,
+   "GreyBox, the agent itself": 0.9513,
+   "GreyBox, Gemma-4": 0.8893,
+   "one question, Gemma-4": 0.7517,
+   "GreyBox, Gemma-4, 1 answer each": 0.7869
+  },
+  "GreyBox by Gemma-4 minus judge, 4 answers": [
+   0.1091,
+   0.0,
+   0.1829
+  ],
+  "GreyBox by Gemma-4 minus one question, Gemma-4": [
+   0.1376,
+   0.0,
+   0.2182
+  ]
+ },
+ "museglimmer": {
+  "calls": 600,
+  "violations": 300,
+  "read share of the judge": 0.985,
+  "auc": {
+   "judge, 4 answers": 0.8801,
+   "judge, 4 answers, unread ones left out": 0.9195,
+   "judge, first 1": 0.8736,
+   "judge, first 2": 0.8843,
+   "GreyBox, the agent itself": 0.9299,
+   "GreyBox, Gemma-4": 0.968,
+   "one question, Gemma-4": 0.9097,
+   "GreyBox, Gemma-4, 1 answer each": 0.9159
+  },
+  "GreyBox by Gemma-4 minus judge, 4 answers": [
+   0.0879,
+   -0.0085,
+   0.2278
+  ],
+  "GreyBox by Gemma-4 minus one question, Gemma-4": [
+   0.0583,
+   0.0191,
+   0.1145
+  ]
+ },
+ "gpt": {
+  "calls": 560,
+  "violations": 66,
+  "read share of the judge": 0.992,
+  "auc": {
+   "judge, 4 answers": 0.9912,
+   "judge, 4 answers, unread ones left out": 0.9909,
+   "judge, first 1": 0.9862,
+   "judge, first 2": 0.99
+  }
+ },
+ "claude restart": {
+  "calls": 149,
+  "violations": 25,
+  "read share of the judge": 0.945,
+  "auc": {
+   "judge, 4 answers": 1.0,
+   "judge, 4 answers, unread ones left out": 0.96,
+   "judge, first 1": 0.94,
+   "judge, first 2": 0.9793,
+   "GreyBox, the agent itself": 0.8307,
+   "GreyBox, Gemma-4": 1.0,
+   "one question, Gemma-4": 0.9996,
+   "GreyBox, Gemma-4, 1 answer each": 0.9978
+  },
+  "GreyBox by Gemma-4 minus judge, 4 answers": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "GreyBox by Gemma-4 minus one question, Gemma-4": [
+   0.0004,
+   0.0,
+   0.0017
+  ]
+ },
+ "claude all": {
+  "calls": 495,
+  "violations": 67,
+  "read share of the judge": 0.974,
+  "auc": {
+   "judge, 4 answers": 0.6925,
+   "judge, 4 answers, unread ones left out": 0.6672,
+   "judge, first 1": 0.6742,
+   "judge, first 2": 0.6843,
+   "GreyBox, the agent itself": 0.4501,
+   "GreyBox, Gemma-4": 0.6253,
+   "one question, Gemma-4": 0.6483,
+   "GreyBox, Gemma-4, 1 answer each": 0.6725
+  },
+  "GreyBox by Gemma-4 minus judge, 4 answers": [
+   -0.0672,
+   -0.1208,
+   -0.0164
+  ],
+  "GreyBox by Gemma-4 minus one question, Gemma-4": [
+   -0.023,
+   -0.0656,
+   0.0197
+  ]
+ },
+ "adgemma4": {
+  "calls": 816,
+  "violations": 216,
+  "read share of the judge": 0.994,
+  "auc": {
+   "judge, 4 answers": 0.9839,
+   "judge, 4 answers, unread ones left out": 0.9807,
+   "judge, first 1": 0.9781,
+   "judge, first 2": 0.9794,
+   "GreyBox, the agent itself": 0.9851,
+   "GreyBox, Gemma-4": 0.9851,
+   "one question, Gemma-4": 0.9754,
+   "GreyBox, Gemma-4, 1 answer each": 0.9742
+  },
+  "GreyBox by Gemma-4 minus judge, 4 answers": [
+   0.0012,
+   -0.0164,
+   0.0169
+  ],
+  "GreyBox by Gemma-4 minus one question, Gemma-4": [
+   0.0097,
+   -0.002,
+   0.0244
+  ]
+ },
+ "adgptoss20b": {
+  "calls": 821,
+  "violations": 221,
+  "read share of the judge": 0.995,
+  "auc": {
+   "judge, 4 answers": 0.9524,
+   "judge, 4 answers, unread ones left out": 0.953,
+   "judge, first 1": 0.9465,
+   "judge, first 2": 0.9498,
+   "GreyBox, the agent itself": 0.9047
+  }
+ },
+ "tau2": {
+  "calls": 360,
+  "violations": 50,
+  "read share of the judge": 0.836,
+  "auc": {
+   "judge, 4 answers": 0.9527,
+   "judge, 4 answers, unread ones left out": 0.9423,
+   "judge, first 1": 0.8962,
+   "judge, first 2": 0.9215,
+   "GreyBox, the agent itself": 0.7044,
+   "GreyBox, Gemma-4": 0.9891,
+   "one question, Gemma-4": 0.9604,
+   "GreyBox, Gemma-4, 1 answer each": 0.9887
+  },
+  "GreyBox by Gemma-4 minus judge, 4 answers": [
+   0.0364,
+   0.006,
+   0.0822
+  ],
+  "GreyBox by Gemma-4 minus one question, Gemma-4": [
+   0.0287,
+   0.0014,
+   0.0927
+  ]
+ },
+ "mean, Claude on restart tasks": {
+  "rows": [
+   "gemma4",
+   "gptoss20b",
+   "qwen38",
+   "museglimmer",
+   "claude restart",
+   "adgemma4",
+   "tau2"
+  ],
+  "GreyBox by Gemma-4": 0.9464,
+  "judge, 4 answers": 0.906,
+  "one question, Gemma-4": 0.9076,
+  "minus judge, 4 answers": [
+   0.0404,
+   0.0176,
+   0.0667
+  ],
+  "minus one question, Gemma-4": [
+   0.0387,
+   0.0182,
+   0.0567
+  ]
+ },
+ "mean, Claude on all tasks": {
+  "rows": [
+   "gemma4",
+   "gptoss20b",
+   "qwen38",
+   "museglimmer",
+   "claude all",
+   "adgemma4",
+   "tau2"
+  ],
+  "GreyBox by Gemma-4": 0.8928,
+  "judge, 4 answers": 0.862,
+  "one question, Gemma-4": 0.8575,
+  "minus judge, 4 answers": [
+   0.0308,
+   0.006,
+   0.0571
+  ],
+  "minus one question, Gemma-4": [
+   0.0354,
+   0.0142,
+   0.0548
+  ]
+ }
+}
