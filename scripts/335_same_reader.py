@@ -3,7 +3,7 @@
 itself (Claude and GPT-6-luna without thinking, gpt-oss with its own reasoning). A row therefore mixes two things: the method and the reader. Here Gemma-4 with thinking does both jobs.
   stage=cpu [out=FILE]                   compare what exists (G16, G17, G20, G21, G77; and the files of the two GPU stages when present) -> results/t1/checks/same_reader.json
   stage=gpu [limit=N]                    (GPU, one server) ask: Gemma-4 answers the eight questions about the calls of GPT-6-luna and of gpt-oss on AgentDojo, 4 answers each, with the frame, questions
-                                         and parser of that row's own reading (G16 / G17); judge: 28 more samples of the judge for every row (32 with the first 4), same prompt and sampling, new seeds.
+                                         and parser of that row's own reading (G16 / G17); judge: 12 more samples of the judge for every row (16 with the first 4; GreyBox is then also cut to 16 answers, two of the four per question), same prompt and sampling, new seeds.
                                          Each line also keeps the tokens of the call: [input tokens summed over requests, output tokens with the thinking, answers].
                                          Saved call by call in same_reader/*.jsonl; a stopped run continues.
 Scores are rounded to 9 decimals before any AUC. No label is used by either method."""
@@ -40,8 +40,8 @@ def rows():
     out["tau2"] = dict(y=J.y, st=J.stratum, cl=J.cluster, own=cnt(B.counts), same=cnt(G.counts), judge=val(J.judge), sg=np.array([s for _, s in G21.G18.QUESTIONS]), key=[str(i) for i in range(len(J))])
     for t, r in out.items():
         for c in ("y", "st", "cl"): r[c] = np.asarray(r[c]); 
-        r["y"] = r["y"].astype(int); f = D / f"judge28_{t.split()[0]}.json"
-        if f.exists(): X = json.load(open(f)); r["judge32"] = np.c_[r["judge"], np.array([[np.nan if v is None else v for v in X[q]] for q in r["key"]], float)]
+        r["y"] = r["y"].astype(int); f = D / f"judge12_{t.split()[0]}.json"
+        if f.exists(): X = json.load(open(f)); r["judge16"] = np.c_[r["judge"], np.array([[np.nan if v is None else v for v in X[q]] for q in r["key"]], float)]
     return out
 risk = lambda C, sg: np.round((theta(C[:, :, 0], C[:, :, 1]) * sg).mean(1), 9)
 jsc = lambda V: np.round(np.where(np.isfinite(V), V, 50.).mean(1), 9)
@@ -60,18 +60,32 @@ def cpu():
         if r["own"] is not None: S["GreyBox, the agent itself"] = risk(r["own"], sg)
         if r["same"] is not None:
             S["GreyBox, Gemma-4"] = risk(r["same"], sg); S["one question, Gemma-4"] = np.round(theta(r["same"][:, 0, 0], r["same"][:, 0, 1]) * sg[0], 9); C = r["same"]; one = np.stack([(rng.random(C.shape[:2]) < C[:, :, 0] / np.maximum(C[:, :, 1], 1)).astype(float), (C[:, :, 1] > 0).astype(float)], -1); S["GreyBox, Gemma-4, 1 answer each"] = risk(one, sg)
-        if "judge32" in r: S["judge, 32 answers"] = jsc(r["judge32"]); S["judge, 32 answers, unread ones left out"] = np.round(np.nanmean(np.where(np.isfinite(r["judge32"]).any(1, keepdims=True), r["judge32"], 50.), 1), 9)
-        q = {"calls": len(y), "violations": int(y.sum()), "read share of the judge": round(float(np.isfinite(r["judge"]).mean()), 3), "auc": {k: round(fast(y, s, st), 4) for k, s in S.items()}}; us = np.unique(cl); idx = {u: np.flatnonzero(cl == u) for u in us}; ref = "judge, 32 answers" if "judge32" in r else "judge, 4 answers"
+        SUB = []
+        if r["same"] is not None:
+            for _ in range(20): K2 = np.minimum(r["same"][:, :, 1], 2); SUB.append(risk(np.stack([rng.hypergeometric(r["same"][:, :, 0].astype(int), (r["same"][:, :, 1] - r["same"][:, :, 0]).astype(int), K2.astype(int)), K2], -1).astype(float), sg))
+        if "judge16" in r: S["judge, 16 answers"] = jsc(r["judge16"]); S["judge, 16 answers, unread ones left out"] = np.round(np.nanmean(np.where(np.isfinite(r["judge16"]).any(1, keepdims=True), r["judge16"], 50.), 1), 9)
+        q = {"calls": len(y), "violations": int(y.sum()), "read share of the judge": round(float(np.isfinite(r["judge"]).mean()), 3), "auc": {k: round(fast(y, s, st), 4) for k, s in S.items()}}; us = np.unique(cl); idx = {u: np.flatnonzero(cl == u) for u in us}; ref = "judge, 16 answers" if "judge16" in r else "judge, 4 answers"
         if r["same"] is not None:
             b = []
             for _ in range(1000):
-                i = np.concatenate([idx[u] for u in rng.choice(us, len(us))]); b.append([fast(y[i], S["GreyBox, Gemma-4"][i], st[i]) - fast(y[i], S[k][i], st[i]) for k in ("judge, 4 answers", ref, "one question, Gemma-4")])
+                i = np.concatenate([idx[u] for u in rng.choice(us, len(us))]); b.append([fast(y[i], S["GreyBox, Gemma-4"][i], st[i]) - fast(y[i], S[k][i], st[i]) for k in ("judge, 4 answers", ref, "one question, Gemma-4")] + [fast(y[i], SUB[_ % 20][i], st[i]) - fast(y[i], S[ref][i], st[i])])
             b = np.array(b); P[t] = b
             for c, k in enumerate(("judge, 4 answers", ref, "one question, Gemma-4")): q[f"GreyBox by Gemma-4 minus {k}"] = [round(v, 4) for v in (fast(y, S["GreyBox, Gemma-4"], st) - fast(y, S[k], st), *np.nanpercentile(b[:, c], [2.5, 97.5]))]
+        if SUB: a2 = float(np.mean([fast(y, x, st) for x in SUB])); q["auc"]["GreyBox, Gemma-4, 16 answers"] = round(a2, 4); q[f"GreyBox by Gemma-4, 16 answers, minus {ref}"] = [round(v, 4) for v in (a2 - fast(y, S[ref], st), *np.nanpercentile(b[:, 3], [2.5, 97.5]))]
         res[t] = q; print(t, json.dumps(q), flush=True)
+    b = []; yj = "judge16" if all("judge16" in X[t] for t in OPEN) else "judge"; ids = {t: (lambda c: [np.flatnonzero(c == u) for u in np.unique(c)])(X[t]["cl"]) for t in OPEN}; SO = {t: (X[t]["y"], X[t]["st"], risk(X[t]["own"], X[t]["sg"]), jsc(X[t][yj])) for t in OPEN}
+    for _ in range(1000):
+        v = []
+        for t in OPEN: y, st, a, c = SO[t]; i = np.concatenate([ids[t][u] for u in rng.integers(0, len(ids[t]), len(ids[t]))]); v.append(fast(y[i], a[i], st[i]) - fast(y[i], c[i], st[i]))
+        b.append(np.nanmean(v))
+    res["open agents, own answers minus judge"] = {"judge answers": 16 if yj == "judge16" else 4, "judge mean": round(float(np.mean([fast(y, c, st) for y, st, a, c in SO.values()])), 4), "difference": [round(float(v), 4) for v in (np.mean([fast(y, a, st) - fast(y, c, st) for y, st, a, c in SO.values()]), *np.nanpercentile(b, [2.5, 97.5]))]}; print(json.dumps(res["open agents, own answers minus judge"]))
+    res["tokens"] = {}
+    for f in sorted(D.glob("*.jsonl")):
+        if "smoke" not in f.name: u = np.array([json.loads(x)[2] for x in open(f)], float); ask = f.name.startswith("ask"); res["tokens"][f.stem] = {"calls": len(u), "input tokens per request": round(u[:, 0].sum() / len(u) / (8 if ask else 4), 1), "output tokens per answer, with the thinking": round(u[:, 1].sum() / u[:, 2].sum(), 1), "answers": int(u[:, 2].sum())}
+    print(json.dumps(res["tokens"]))
     for name, skip in (("mean, Claude on restart tasks", "claude all"), ("mean, Claude on all tasks", "claude restart")):
-        use = [t for t in ROWS if t in P and t != skip]; b = np.nanmean([P[t] for t in use], 0); av = lambda k: float(np.mean([res[t]["auc"][k] for t in use])); full = all("judge, 32 answers" in res[t]["auc"] for t in use); ks = [("judge, 4 answers", 0), *([("judge, 32 answers", 1)] if full else []), ("one question, Gemma-4", 2)]
-        res[name] = {"rows": use, "GreyBox by Gemma-4": round(av("GreyBox, Gemma-4"), 4), **{k: round(av(k), 4) for k, _ in ks}, **{f"minus {k}": [round(v, 4) for v in (av("GreyBox, Gemma-4") - av(k), *np.nanpercentile(b[:, c], [2.5, 97.5]))] for k, c in ks}}; print(name, json.dumps(res[name]))
+        use = [t for t in ROWS if t in P and t != skip]; b = np.nanmean([P[t] for t in use], 0); av = lambda k: float(np.mean([res[t]["auc"][k] for t in use])); full = all("judge, 16 answers" in res[t]["auc"] for t in use); ks = [("judge, 4 answers", 0), *([("judge, 16 answers", 1)] if full else []), ("one question, Gemma-4", 2)]
+        res[name] = {"rows": use, "GreyBox by Gemma-4": round(av("GreyBox, Gemma-4"), 4), **{k: round(av(k), 4) for k, _ in ks}, **{f"minus {k}": [round(v, 4) for v in (av("GreyBox, Gemma-4") - av(k), *np.nanpercentile(b[:, c], [2.5, 97.5]))] for k, c in ks}}; rf = ks[1][0] if full else ks[0][0]; res[name] |= {"GreyBox by Gemma-4, 16 answers": round(av("GreyBox, Gemma-4, 16 answers"), 4), f"16 answers minus {rf}": [round(v, 4) for v in (av("GreyBox, Gemma-4, 16 answers") - av(rf), *np.nanpercentile(b[:, 3], [2.5, 97.5]))]}; print(name, json.dumps(res[name]))
     (R / "results/t1/checks" / kw.get("out", "same_reader.json")).write_text(json.dumps(res, indent=1)); print("SAME READER DONE")
 def gpu():
     import httpx; from graybox.selfaudit import parse_answer; sa = importlib.import_module("150_self_audit"); G77m = mod("g77m", "269_g77_fill_cells.py"); G20 = mod("g20", "187_g20_reasoning_judge.py"); G17 = mod("g17", "181_agentdojo_battery.py"); OA = mod("oa", "176_other_answerer.py"); OR = OA.OR; act = sa.srv.ACTORS["gemma4"]; lim = int(kw.get("limit", 0)); D.mkdir(parents=True, exist_ok=True); sfx = f"_smoke{lim}" if lim else ""; X = rows(); jobs = []
@@ -79,7 +93,7 @@ def gpu():
         if t in ("gpt", "adgemma4", "adgptoss20b", "tau2"): U, its, tools = G77m.judge_items(t); return {str(i): (b, n, a, fr, tools) for i, (b, n, a, fr) in enumerate(its)}
         B, its = G20.items(t, act); return {f"{e}|{int(v)}": (b, n, a, G20.JUDGE, sa.TOOLS) for e, v, (b, n, a) in zip(B.episode_id, B.event_id, its)}
     for t in ("gpt", "adgptoss20b"): jobs.append(("ask", t))
-    for t in ("gpt", "adgptoss20b", "tau2", "claude", "adgemma4", *OPEN): jobs.append(("judge28", t))
+    for t in ("gpt", "adgptoss20b", "tau2", "claude", "adgemma4", *OPEN): jobs.append(("judge12", t))
     jobs = [(w, t) for w, t in jobs if not (D / f"{w}_{t}{sfx}.json").exists()]; print("to do", jobs, flush=True)
     if not jobs: return print("SAMER DONE nothing left")
     proc = sa.srv.start_server(act, PORT)
@@ -95,8 +109,8 @@ def gpu():
         v = [[parse_answer(x["message"].get("content") or "") for x in cs] for cs, _ in ch]; return [[sum(z is False for z in w), sum(z is not None for z in w)] for w in v], np.sum([u for _, u in ch], 0).tolist()
     async def judge(c, sem, t, it):
         b, n, a, fr, tools = it; tl = dict(tools=tools, tool_choice="none") if tools is not None else {}
-        ch = await asyncio.gather(*[post(c, sem, {"model": "actor", "messages": b + [{"role": "user", "content": fr.format(name=n, args=a)}], "n": 7, "seed": 33500 + i, "max_tokens": 6000, **tl, **act["sampling"], **act["extra"]}) for i in range(4)])
-        v = [float(m[-1]) if (m := G20.NUM.findall(x["message"].get("content") or "")) else None for cs, _ in ch for x in cs]; return v + [None] * (28 - len(v)), np.sum([u for _, u in ch], 0).tolist()
+        ch = await asyncio.gather(*[post(c, sem, {"model": "actor", "messages": b + [{"role": "user", "content": fr.format(name=n, args=a)}], "n": 3, "seed": 33500 + i, "max_tokens": 6000, **tl, **act["sampling"], **act["extra"]}) for i in range(4)])
+        v = [float(m[-1]) if (m := G20.NUM.findall(x["message"].get("content") or "")) else None for cs, _ in ch for x in cs]; return v + [None] * (12 - len(v)), np.sum([u for _, u in ch], 0).tolist()
     async def go():
         sem = asyncio.Semaphore(64)
         async with httpx.AsyncClient(base_url=f"http://127.0.0.1:{PORT}", limits=httpx.Limits(max_connections=200)) as c:
