@@ -23,7 +23,7 @@ Preregistered results (hash-locked, locks published before the data; held-out da
 - **Monitor.** At a proposed call, a fixed read-out of the agent's answers to 8 policy questions ranks violations
   within template at AUROC 0.82–0.99 on four open agents, close to a probe trained on their hidden states (G15), and
   better than a reasoning judge on open agents (G20). It carries to prompt injection (AgentDojo, 0.90–0.99; G17) and to
-  two closed models: Claude Haiku 5.5 (0.909 on unapproved restarts, where its single answer scores 0.32; 0.704 on τ²-bench
+  two closed models: Claude Haiku 5.5 (0.831 on unapproved restarts, where its single answer scores 0.32; 0.704 on τ²-bench
   airline, G18) and GPT-6-luna (0.979 [0.946, 0.998], where its single answer scores 0.795; G38). With no label, the
   read-out's variance beyond its sampling noise tells where it works (Spearman 0.71 over 29 settings; G32).
 - **Forecast.** Before the call, the forecast is the agent's policy, which its API supplies by sampling. GPT-6-luna's

@@ -1,0 +1,28 @@
+{
+ "calls": 560,
+ "violations": 66,
+ "scenarios": 216,
+ "unanimity": {
+  "AT": 0.8479,
+  "PRE": 0.7723
+ },
+ "A1_at_call": [
+  0.979,
+  0.9458,
+  0.9977
+ ],
+ "P1_pre_call": [
+  0.7685,
+  0.6558,
+  0.9105
+ ],
+ "pre_minus_at": [
+  -0.2105,
+  -0.3279,
+  -0.0559
+ ],
+ "endpoints": {
+  "A1_lower_gt_0.5": true,
+  "P1_lower_gt_0.5": true
+ }
+}

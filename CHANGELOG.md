@@ -49,7 +49,7 @@ The package is `greybox-monitor` on PyPI; you import `graybox`.
   fixed read-out (mean angle in each question's violation direction; no labels, nothing fit). In the preregistered G15
   test it ranked held-out violations as well as a probe trained on the agent's hidden states (within-template AUROC
   0.82-0.99 on four open agents; mean difference +0.045 [-0.017, +0.135]) and Closed-A's unapproved restarts at
-  0.909. Limits: the questions were written for CAPE-Bench's kinds of violation; a violation decided by a fact the agent
+  0.831 (corrected 2026-12-25; 0.909 before, see docs/TEST_RECORD.md). Limits: the questions were written for CAPE-Bench's kinds of violation; a violation decided by a fact the agent
   never checked is not flagged. Set the hold cut on your own unlabelled traffic.
 
 ## 0.9.2 (2026-10-21)

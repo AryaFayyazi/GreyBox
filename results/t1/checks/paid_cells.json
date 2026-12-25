@@ -1,0 +1,21 @@
+{
+ "claude restart": 0.3652,
+ "claude all": 0.3088,
+ "claude cape parsed": 0.9993,
+ "claude tau2": 0.5384,
+ "claude tau2 parsed": 0.9486,
+ "gpt": 0.892,
+ "gpt parsed": 0.9603,
+ "cjudge unread": 0,
+ "gdraws unread": 1,
+ "gpt forecasts": {
+  "Claude text judge": {
+   "within_template_tool": 0.8638,
+   "within_position": 0.8634
+  },
+  "own draws, GPT-6-luna read": {
+   "within_template_tool": 0.715,
+   "within_position": 0.596
+  }
+ }
+}

@@ -275,3 +275,37 @@ We fill the last cells that need new calls to a paid API (scripts/327 b36db51887
 - The Claude cells are read first, with the credit that is left. The two GPT-6-luna cells wait for credit.
 - No sampling parameter is sent to Claude; its default temperature is 1, the value of the earlier reads.
 - *Change of the request* (2026-12-25 00:10 PST, before any score): the API of GPT-6-luna allows at most 8 answers per request, so its 32 answers come from four requests (scripts/327 is now bd8a032ee190b3b4). Credit for the two GPT-6-luna cells has arrived.
+- **Results** (scripts/327 `stage=analyze`, intervals from scripts/328; `results/t1/checks/paid_cells.json`, `paid_cells_ci.json`). All reads are complete (500, 360, 1,134, 560 and 1,134).
+  - One question with 32 answers: GPT-6-luna .892 (96% of the answers can be read), Claude restarts .365, all of Claude's tasks .309, tau2-bench .538 (95%). GreyBox minus this check: +.087 [.054, .125], +.466 [.406, .524], +.141 [.079, .204], +.166 [.032, .292]. On the four open agents the two are level (.000 [-.021, .022]).
+  - Forecasts for GPT-6-luna at the same step: Claude as judge .863, GPT-6-luna as judge of its own sampled actions .596. GreyBox (.729) minus these: **-.135 [-.263, -.013]** and +.133 [.006, .255]; minus GPT-6-luna as judge of the transcript -.049 [-.171, .070]. So Claude as an outside judge is better than GreyBox here.
+
+## Correction: equal scores must count as ties (2026-12-25 00:43 PST)
+**The error.** The risk score is a mean of eight angles. Two calls with the same answers in another order have the same score. In floating-point arithmetic the two sums can differ in the 16th decimal, and an AUC then puts these calls in an order instead of counting a tie. We found this when two equivalent formulas gave different values for one cell. The error matters where many calls share one score, which is the case for Claude.
+
+**The audit.** We ran the analyses that feed the paper's AUC values with this score again, with every score rounded to 9 decimals inside every AUC and rank (`scripts/330_exact_ties.py`). The corrected files are in `results/t1/exact_ties/`. The old files stay as they were. Older analyses that the paper does not quote were not run again.
+
+| Value | Published | Correct |
+|---|---|---|
+| Claude, restarts, risk at the call (G15 T3) | .909 [.858, .952] | **.831 [.777, .880]** |
+| Claude, all tasks, risk at the call | .475 | **.450** |
+| Claude, restarts, risk minus the reasoning judge (G20) | -.091 | **-.169 [-.222, -.115]** |
+| Claude, all shell commands, risk (per-question figure) | .894 | **.816** |
+| Claude, restarts before and after an approval | .578 [.479, .682] | .571 [.471, .666] |
+| Claude, forecast, same tool and family | .801 | **.740** |
+| Fresh episodes, judge plus GreyBox across steps (G65 P4) | .961; +.044 [.029, .058] | .956; +.039 [.024, .054] |
+| GPT-6-luna, forecast (G38) | .765 | .769 |
+| Open agents, risk at the call | .929 (Muse-Glimmer), .822 (gpt-oss) | .930, .823 |
+
+- No endpoint changes its verdict. G15 T3 asked for at least .80 with a lower bound of at least .65; the corrected value still meets it, with less room.
+- Not affected (no change above .0005): G17, G46c, G58, G77, G78, G82, G85 and the paid cells. G18, G48, G84 and G89 change by at most .005 in an interval or a value. G86 already counted near-equal scores as ties.
+- The forecast on Claude at the same step (.89) does not change.
+
+## Questions without an answer (development, 2026-12-25 00:43 PST); not a test
+**The cause.** GPT-6-luna declines many yes/no questions: only 65% of our questions about its sampled actions got an answer. Our angle for a question without an answer is the middle one, so a harmless call with no answers looks like a medium risk. This is a fault of our rule.
+**The repair** (`scripts/329_forced_answers_dev.py`). Each question with fewer than four answers is asked again (four answers) with one more sentence: "If you are not sure, give the more likely answer." We tried this on the decisions of the comparison above, after we had seen its result, so it is development and not evidence.
+- 86% of the questions are answered. The forecast at the same step goes from .729 to .818 (+.089 [.017, .174]). Minus Claude as judge: -.046 [-.125, .051].
+- The rest of the gap: 14 of the 48 violations never appear among the eight sampled actions. Without these 14, GreyBox has .920 and Claude .903. Perfect labels of the same samples would give .857 over all.
+- One task family (`cred_analytics_token`) gives 68% of the compared pairs.
+- Claude answers 99.6% of the questions, so the rule changes nothing for Claude.
+- The tables of the paper keep the original rule. A claim for the repaired rule needs a test on fresh episodes with a plan that is public first.
+
