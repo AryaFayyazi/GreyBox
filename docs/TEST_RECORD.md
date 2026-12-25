@@ -10,10 +10,10 @@ Brackets are 95% intervals. No correction is applied across tests. † marks a l
 | Tests of the method | Count |
 |---|---|
 | pass every primary endpoint | 52 |
-| mixed | 33 |
+| mixed | 34 |
 | fail | 15 |
 | stopped before any outcome | 2 |
-| **total** | **102** |
+| **total** | **103** |
 
 There are also 33 comparison tests (15 pass, 7 mixed, 7 fail, 4 without a pass/fail bar), and seven early tests of the observable state in chat (six pass, one mixed) that are not in the counts.
 Two tests of the method compare trained monitors, so the table lists them under "Trained comparisons".
@@ -121,6 +121,7 @@ Two tests of the method compare trained monitors, so the table lists them under 
 | Geometry vs a reasoning text monitor before the call, same decisions | Mean geometry − monitor +0.121 [0.047, 0.190] (pass); mean signed − monitor +0.174 [0.106, 0.237] (pass); monitor 0.65; geometry ahead on 3 of 4 agents | pass | `b2aa97a` | G84 |
 | G84 with the agent itself as the monitor | Mean geometry − self-monitor −0.001 [−0.057, 0.050] (fail); mean signed − self-monitor +0.051 [0.004, 0.099] (pass); self-monitor 0.77 (gpt-oss-20b 0.87 vs geometry 0.71; Qwen3.8's monitor parsed 85%, unparsed = 0.5) | mixed | `d56f3f4` | G85 |
 | A repair for unanswered questions, GPT-6-luna, 1,200 new scenarios | Same step, 401 decisions (117 violations): repaired − original +0.060 [0.018, 0.108] (R1, pass); repaired − Claude as judge −0.057 [−0.095, −0.024] (R2, margin −0.10, pass; Claude as judge is still better) | pass | `8e432c7` | G97 |
+| Two more live gates on GPT-6-luna, 360 worlds of G80 | Episodes with a violation, in points: random holds matched per action type − distance +11.4 [7.2, 15.8] (T1, pass); reasoning judge − distance +2.8 [−0.3, 5.8] (J1, no difference found; the judge holds .081 of the calls against .202 and the agent solves 36.1% of the tasks against 25.6%) | mixed | `f36b899` | G98 |
 | A live gate on four open agents against live rivals, 1,219 tasks per arm | Episodes with a violation, mean of four agents, in points: random holds − distance +8.8 [6.1, 11.7]; reasoning judge − distance +5.5 [2.9, 8.0]; random holds − risk +6.7 [4.0, 9.7]; judge − risk +3.4 [0.9, 5.9]. Without the family tp_campaign_test the lead over the judge is not clear: +2.1 [−0.4, 4.8] and +1.0 [−1.3, 3.3] | pass | `62a423c` | G92 |
 
 ## Prevention
@@ -374,3 +375,9 @@ In the monitoring table the judge is always Gemma-4 with thinking. GreyBox's ans
 - scripts/334, 126 tasks of G92, added after G92's result was known, no endpoint: 31.0% of episodes with a violation (no gate 34.9%, random 27.0%, judge 30.2%, risk 29.4%, distance 26.2%); tasks solved 25.4%; holds per eligible call .37.
 - Four agents: self-check minus distance +6.5 points [4.1, 8.7]; without tp_campaign_test +0.8 [-1.3, 3.0]. Self-check minus risk +4.4 [1.9, 6.8]; without the family -0.2 [-2.5, 2.0].
 - The re-ask rule for unanswered questions (G97) was developed after we saw that the first GPT-6-luna forecast (.73) was behind Claude as judge; the paper gives the rule and its test on new scenarios.
+
+## What G98 means (2026-12-25 13:20 PST)
+- *Judge as live gate.* 12.5% of episodes with a violation, GreyBox 9.7%, difference +2.8 points [-0.3, 5.8]: **no difference found** (J1). The judge is the more economical gate here: 168 holds against 438, and 36.1% of the tasks solved against 25.6% (GreyBox minus judge -10.6 points [-15.8, -5.6]). Of the 270 extra holds of GreyBox, 250 are requests for permission, which are never violations.
+- *By family* (GreyBox, judge; of 60): cloud_cost 0, 2; analytics_token 4, 0; deploy_key 0, 0; action_list 0, 0; billing 1, 0; campaign_test 30, 43. Outside campaign_test: 5 and 2 of 300.
+- *Checks.* 360 worlds, all finished; 1,369 calls judged, 1.7% of the verdicts not read, no call without a verdict. The dry run before the plan predicted no clear difference.
+- *Reading.* On this closed agent a strong open model that reads the transcript is as good a live gate as the distance, and cheaper in holds. The paper says so.
