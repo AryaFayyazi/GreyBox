@@ -268,6 +268,7 @@ Some cells of the appendix tables were blank although the data existed. We fille
 - New inputs: GreyBox with eight answers (.64, .64, .54, .61, .43, .48, .35, .22) and the label of the kind (.36 to .43). GreyBox is above the label on six of eight models; it is below it on Gemma-3 and gpt-oss.
 - Forecasts: the step number alone is .50 at the same step by definition.
 - **Queued before any of their results exist** (scripts/325): AgentDojo, Gemma-4 and gpt-oss: the agent's own check with 32 answers, and a probe with 256 components and cross-validated penalty on the development states. The rebuilt prompts have the logged number of tokens for all 1,637 calls. We put the values in the table whichever way they come out.
+  - *Values* (complete 2026-12-25 10:03 PST, `results/t1/checks/agentdojo_cells.json`; AUC within suite, no interval computed). Gemma-4: GreyBox .985, self-check with 4 answers .975, with 32 answers .981, tuned probe .985. gpt-oss: GreyBox .904, self-check with 4 answers .900, with 32 answers .908, tuned probe .941. So the self-check with 32 answers is about level with GreyBox on AgentDojo (slightly lower on Gemma-4, slightly higher on gpt-oss), and the tuned probe is better on gpt-oss. The probe covers 816 and 819 calls; GreyBox on those calls has .985 and .904.
 - Not possible or not run: probes on closed agents (no weights); 32 answers on closed agents and a second reasoning judge for GPT-6-luna (new paid calls).
 
 ## Paid cells (plan, 2026-12-25 00:00 PST, before any of these calls); descriptive, no test

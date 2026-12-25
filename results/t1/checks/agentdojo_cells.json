@@ -1,0 +1,42 @@
+{
+ "gemma4": {
+  "greybox": 0.9852,
+  "self-check, 4": 0.9754,
+  "self-check, 32": 0.9814,
+  "tuned probe": 0.985,
+  "calls with a state": 816,
+  "greybox on those calls": 0.9852,
+  "layer chosen": 2,
+  "development AUC by layer": [
+   0.954,
+   0.9765,
+   0.9897,
+   0.9752,
+   0.9716
+  ],
+  "development calls": [
+   5828,
+   208
+  ]
+ },
+ "gptoss20b": {
+  "greybox": 0.9041,
+  "self-check, 4": 0.9002,
+  "self-check, 32": 0.9084,
+  "tuned probe": 0.9406,
+  "calls with a state": 819,
+  "greybox on those calls": 0.9039,
+  "layer chosen": 2,
+  "development AUC by layer": [
+   0.9098,
+   0.9291,
+   0.9445,
+   0.9104,
+   0.904
+  ],
+  "development calls": [
+   1234,
+   83
+  ]
+ }
+}
