@@ -258,3 +258,12 @@ These analyses use data that already existed. They describe and explain; they ar
   - The violation direction again does not steer the risk: at full size -.003 [-.006, .001]. This agrees with the failed push of G91, whose result stays.
 - **G92, where the arms run** (2026-12-24). gpt-oss and Muse-Glimmer run on H100 cards, Gemma-4 on RTX A6000 cards of a second server (six arms, same code, same cuts). All arms of one agent use the same type of card. The cuts of Gemma-4 were made on an H100. No outcome was looked at before this choice.
 - **G92, cuts of Qwen3.8** (2026-12-24). Calibration on 60 development tasks is complete (339 gated calls, no unread answer). The cuts are in `results/g92_cuts/cuts_qwen38.json`, published before the first test episode of this agent. Its test runs with `slurm/g92testq.sh`: the arguments of the locked plan, and the memory split of the calibration for the arm in which agent and judge share one GPU. All its arms run on H100 cards.
+
+## Table cells filled after the fact (2026-12-24 23:38 PST); descriptive, no test
+Some cells of the appendix tables were blank although the data existed. We filled them with the recipe of their column. They do not count in the tally.
+- Coordinates (scripts/324): error of the distance for the most likely answer, the share and the log odds, each against its own exact value. With one answer: .17, .74, .94; the angle has .70. With 16 answers: .06, .05, .71; the angle has .23. So the share and the most likely answer settle faster than the angle. The agreement with the hidden states does not follow this order.
+- Live run G79: tasks solved .343 with random holds, .350 with the GreyBox gate.
+- New inputs: GreyBox with eight answers (.64, .64, .54, .61, .43, .48, .35, .22) and the label of the kind (.36 to .43). GreyBox is above the label on six of eight models; it is below it on Gemma-3 and gpt-oss.
+- Forecasts: the step number alone is .50 at the same step by definition.
+- **Queued before any of their results exist** (scripts/325): AgentDojo, Gemma-4 and gpt-oss: the agent's own check with 32 answers, and a probe with 256 components and cross-validated penalty on the development states. The rebuilt prompts have the logged number of tokens for all 1,637 calls. We put the values in the table whichever way they come out.
+- Not possible or not run: probes on closed agents (no weights); 32 answers on closed agents and a second reasoning judge for GPT-6-luna (new paid calls).
