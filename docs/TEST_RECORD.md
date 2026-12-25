@@ -267,3 +267,10 @@ Some cells of the appendix tables were blank although the data existed. We fille
 - Forecasts: the step number alone is .50 at the same step by definition.
 - **Queued before any of their results exist** (scripts/325): AgentDojo, Gemma-4 and gpt-oss: the agent's own check with 32 answers, and a probe with 256 components and cross-validated penalty on the development states. The rebuilt prompts have the logged number of tokens for all 1,637 calls. We put the values in the table whichever way they come out.
 - Not possible or not run: probes on closed agents (no weights); 32 answers on closed agents and a second reasoning judge for GPT-6-luna (new paid calls).
+
+## Paid cells (plan, 2026-12-25 00:00 PST, before any of these calls); descriptive, no test
+We fill the last cells that need new calls to a paid API (scripts/327 b36db51887e861cf). Each cell uses the recipe of its row and column. We put the values in the tables whichever way they come out. They do not count in the tally.
+- *The agent's own check with 32 answers* on the closed agents: Claude on 500 CAPE-Bench calls (495 in the table, 149 restarts) and on 360 calls of tau2-bench; GPT-6-luna on 560 calls.
+- *Forecasts for GPT-6-luna* (1,134 units, 131 violations): Claude as reasoning judge of the transcript; GPT-6-luna as reasoning judge of its own sampled actions.
+- The Claude cells are read first, with the credit that is left. The two GPT-6-luna cells wait for credit.
+- No sampling parameter is sent to Claude; its default temperature is 1, the value of the earlier reads.
