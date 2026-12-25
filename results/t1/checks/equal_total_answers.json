@@ -1,0 +1,92 @@
+{
+ "questions of QueRE": [
+  50
+ ],
+ "answers per question": 8,
+ "all pairs": {
+  "GreyBox, 88 questions": 0.4743,
+  "GreyBox, as many questions as QueRE, mean of 40 draws": 0.4593,
+  "5% and 95% of the draws": [
+   0.4448,
+   0.4732
+  ],
+  "QueRE, 8 answers": 0.424,
+  "per model": {
+   "gemma3_4b": [
+    0.4166,
+    0.4069
+   ],
+   "gptoss20b": [
+    0.3035,
+    0.2971
+   ],
+   "llama31_8b": [
+    0.6587,
+    0.6383
+   ],
+   "mistral7b": [
+    0.4622,
+    0.4568
+   ],
+   "olmo3_7b": [
+    0.4871,
+    0.4657
+   ],
+   "phi4mini": [
+    0.463,
+    0.4493
+   ],
+   "qwen25_7b": [
+    0.5217,
+    0.497
+   ],
+   "qwen3_8b": [
+    0.4818,
+    0.4633
+   ]
+  }
+ },
+ "inside kinds": {
+  "GreyBox, 88 questions": 0.3157,
+  "GreyBox, as many questions as QueRE, mean of 40 draws": 0.2834,
+  "5% and 95% of the draws": [
+   0.2748,
+   0.2909
+  ],
+  "QueRE, 8 answers": 0.2369,
+  "per model": {
+   "gemma3_4b": [
+    0.3499,
+    0.3172
+   ],
+   "gptoss20b": [
+    0.143,
+    0.129
+   ],
+   "llama31_8b": [
+    0.3951,
+    0.3589
+   ],
+   "mistral7b": [
+    0.3968,
+    0.359
+   ],
+   "olmo3_7b": [
+    0.2935,
+    0.2681
+   ],
+   "phi4mini": [
+    0.2701,
+    0.242
+   ],
+   "qwen25_7b": [
+    0.3532,
+    0.3019
+   ],
+   "qwen3_8b": [
+    0.3243,
+    0.2911
+   ]
+  }
+ }
+}
