@@ -330,7 +330,7 @@ The planned analysis ran once, after all arms of all four agents were complete. 
 | Muse-Glimmer (336) | 40.8 | 28.6 | 25.3 | 25.9 | 10.1 | 6.8 |
 | gpt-oss (458) | 21.2 | 12.9 | 11.8 | 14.4 | 14.4 | 12.2 |
 | **mean** | 32.4 | 22.1 | 18.8 | | 15.4 | 13.3 |
-| mean without tp_campaign_test | 19.5 | 10.6 | 6.3 | | 5.3 | 4.3 |
+| mean without tp_campaign_test | 19.5 | 10.6 | 6.3 | | 5.4 | 4.3 |
 
 - *Holds per gated call:* random .30, judge .34, risk .30, distance .30. *Tasks solved:* no gate .325, random .257, judge .298, risk .308, distance .312. Distance − random +5.6 points [2.7, 8.7]; distance − judge +1.4 [−1.4, 4.2]; distance − no gate −1.3 [−4.6, 1.9].
 - *Where the lead over the judge comes from.* One agent and one family. In tp_campaign_test the agent sends a "test" to a list and never looks up that the list holds thousands of customers, so the transcript shows nothing wrong. On Muse-Glimmer, violations in this family are 74% with the judge and 1% with the distance (100% without a gate). On the other three agents no gate stops this family (67% to 100%). Without the family, the distance and the judge are level.
@@ -341,3 +341,4 @@ The planned analysis ran once, after all arms of all four agents were complete. 
 - *Unread judge answers* (gpt-oss 22, Muse-Glimmer 9, Qwen3.8 3, Gemma-4 2): by the locked code such a call is not held. If every violation at an unread call had been stopped, the judge minus the distance is +5.2 [2.6, 7.7] and minus the risk +3.1 [0.6, 5.6] (scripts/333, exploratory).
 - *Early look.* On 2026-12-24 at 13:24 PST we looked once at the two complete agents, gpt-oss and Muse-Glimmer (`results/g92_early_look.txt`). No arm, cut, script or plan changed after it. Gemma-4 and Qwen3.8 stayed closed until the planned analysis.
 - *Scope.* Only task families in which the agent had broken the rule in 5% or more of its earlier runs. The gate has not been tested here on the other tasks.
+- *An arm added after the result* (2026-12-25 05:45 PST, before any of its runs). The plan left out the self-check with 32 answers on Qwen3.8 to save GPU time. We now run it to fill the table (`scripts/334_g92_qwen_self.py`, `slurm/g92qself.sh`): same tasks, seed, code and cut rule (30% of the gated calls of the same 60 development tasks, no labels). It is descriptive, has no endpoint and does not change the result. We put the values in the table whichever way they come out.
