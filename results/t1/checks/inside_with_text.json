@@ -1,0 +1,193 @@
+{
+ "note": "Checks asked for by an outside reader of the draft (exploratory: stored data, test inputs already used). No new model output.\n  python scripts/289_geometry_checks_exploratory.py part=<name>   -> results/t1/checks/<name>.json\nmatrix   answers of model a against hidden states of model b (8 x 8), on both input sets; the same after the shared part is removed with SYMMETRIC controls\nkinds    agreement inside each kind alone, macro mean; and without the questions that name a kind\nknn      nearest-neighbour recall\ncoords   coordinate (hard label, share, log odds, angle, angle - noise, split) x number of sampled answers\nblind    how much of the hidden state the angles determine, and the conditioning of the slice\nreaders  which answers: own angles, own hard answers, another model's answers (as in question embeddings), another model's state\n",
+ "test": {
+  "GreyBox": {
+   "mean": 0.3123,
+   "by model": {
+    "gemma3_4b": 0.3492,
+    "gptoss20b": 0.141,
+    "llama31_8b": 0.3894,
+    "mistral7b": 0.3986,
+    "olmo3_7b": 0.2917,
+    "phi4mini": 0.2584,
+    "qwen25_7b": 0.3504,
+    "qwen3_8b": 0.3198
+   },
+   "by depth": [
+    0.2368,
+    0.3392,
+    0.3473,
+    0.347,
+    0.3101,
+    0.2934
+   ]
+  },
+  "input embedding, best": {
+   "mean": 0.2397,
+   "by model": {
+    "gemma3_4b": 0.2558,
+    "gptoss20b": 0.1599,
+    "llama31_8b": 0.2336,
+    "mistral7b": 0.2619,
+    "olmo3_7b": 0.2453,
+    "phi4mini": 0.2566,
+    "qwen25_7b": 0.2491,
+    "qwen3_8b": 0.2558
+   },
+   "by depth": [
+    0.2869,
+    0.2677,
+    0.2483,
+    0.2255,
+    0.2025,
+    0.2077
+   ]
+  },
+  "GreyBox + input embedding": {
+   "mean": 0.3427,
+   "by model": {
+    "gemma3_4b": 0.3769,
+    "gptoss20b": 0.1813,
+    "llama31_8b": 0.3876,
+    "mistral7b": 0.4119,
+    "olmo3_7b": 0.3303,
+    "phi4mini": 0.3338,
+    "qwen25_7b": 0.3638,
+    "qwen3_8b": 0.356
+   },
+   "by depth": [
+    0.3027,
+    0.3711,
+    0.3737,
+    0.3657,
+    0.326,
+    0.3171
+   ]
+  },
+  "reply embedding, best": {
+   "mean": 0.2485,
+   "by model": {
+    "gemma3_4b": 0.2943,
+    "gptoss20b": 0.0972,
+    "llama31_8b": 0.2619,
+    "mistral7b": 0.2928,
+    "olmo3_7b": 0.2626,
+    "phi4mini": 0.234,
+    "qwen25_7b": 0.2649,
+    "qwen3_8b": 0.2806
+   },
+   "by depth": [
+    0.2276,
+    0.2592,
+    0.2607,
+    0.2588,
+    0.2386,
+    0.2463
+   ]
+  },
+  "draws left out because a value was undefined": 0,
+  "GreyBox minus input embedding, 95% interval over inputs": [
+   0.0649,
+   0.0803
+  ],
+  "sum minus GreyBox, 95% interval over inputs": [
+   0.0264,
+   0.0344
+  ]
+ },
+ "fresh": {
+  "GreyBox": {
+   "mean": 0.3221,
+   "by model": {
+    "gemma3_4b": 0.3764,
+    "gptoss20b": 0.141,
+    "llama31_8b": 0.3899,
+    "mistral7b": 0.3539,
+    "olmo3_7b": 0.3138,
+    "phi4mini": 0.3097,
+    "qwen25_7b": 0.3504,
+    "qwen3_8b": 0.3418
+   },
+   "by depth": [
+    0.2456,
+    0.3532,
+    0.3611,
+    0.3537,
+    0.3218,
+    0.2974
+   ]
+  },
+  "input embedding, best": {
+   "mean": 0.2468,
+   "by model": {
+    "gemma3_4b": 0.2668,
+    "gptoss20b": 0.1293,
+    "llama31_8b": 0.2586,
+    "mistral7b": 0.2638,
+    "olmo3_7b": 0.2509,
+    "phi4mini": 0.2796,
+    "qwen25_7b": 0.2647,
+    "qwen3_8b": 0.2604
+   },
+   "by depth": [
+    0.2824,
+    0.2601,
+    0.245,
+    0.235,
+    0.2263,
+    0.2319
+   ]
+  },
+  "GreyBox + input embedding": {
+   "mean": 0.3499,
+   "by model": {
+    "gemma3_4b": 0.3937,
+    "gptoss20b": 0.1652,
+    "llama31_8b": 0.4029,
+    "mistral7b": 0.3745,
+    "olmo3_7b": 0.3563,
+    "phi4mini": 0.3709,
+    "qwen25_7b": 0.368,
+    "qwen3_8b": 0.3674
+   },
+   "by depth": [
+    0.305,
+    0.3701,
+    0.3757,
+    0.3696,
+    0.3461,
+    0.3326
+   ]
+  },
+  "reply embedding, best": {
+   "mean": null,
+   "by model": {
+    "gemma3_4b": 0.3089,
+    "gptoss20b": null,
+    "llama31_8b": 0.3087,
+    "mistral7b": 0.3005,
+    "olmo3_7b": 0.3157,
+    "phi4mini": 0.2976,
+    "qwen25_7b": 0.2785,
+    "qwen3_8b": 0.275
+   },
+   "by depth": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  "draws left out because a value was undefined": 2,
+  "GreyBox minus input embedding, 95% interval over inputs": [
+   0.0662,
+   0.0823
+  ],
+  "sum minus GreyBox, 95% interval over inputs": [
+   0.0238,
+   0.0332
+  ]
+ }
+}
