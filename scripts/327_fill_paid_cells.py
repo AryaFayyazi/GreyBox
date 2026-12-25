@@ -3,7 +3,7 @@
 Self-check x32: question 1 of the row's battery alone, 32 answers; score = minus the angle (as scripts/294 for the open agents).
   c32cape  Claude Haiku 5.5, the 500 calls, frame and settings of scripts/172 (analysis drops the pilot calls, as scripts/174: 495 calls, 149 restarts)
   c32tau   Claude Haiku 5.5, the 360 calls, frame, note and parser of scripts/184
-  g32      GPT-6-luna, the 560 calls, frame and settings of scripts/211 (one request with n = 32)
+  g32      GPT-6-luna, the 560 calls, frame and settings of scripts/211 (four requests with n = 8, the most that the API allows)
 Forecasts on GPT-6-luna's 1,134 units (scripts/229):
   cjudge   Claude Haiku 5.5 as reasoning judge of the transcript: prompt and settings of scripts/237, transcript of scripts/239
   gdraws   GPT-6-luna as reasoning judge of each distinct sampled action: prompt, settings and mean of scripts/243, transcript of scripts/239
@@ -66,9 +66,9 @@ def g32(cap, limit):
     M = mod("g38", "scripts/211_g38_gpt_readout.py"); from cape.envs.base import TOOLS; from graybox.selfaudit import parse_answer; fr, q = M.batteries()["AT"]; cl, led, model = gpt(cap); sem = asyncio.Semaphore(12)  # noqa: E702
     its = [{"id": [r.episode_id, int(r.event_id)], "m": json.loads(r.msgs) + [{"role": "user", "content": fr.format(name=r.tool, args=r.args, q=q[0][0])}]} for r in M.selected().itertuples()]; todo = left("g32", its, limit); print("g32", len(its), "calls,", len(todo), "to do; ledger", round(led.total(), 3), "cap", cap, flush=True)
     async def one(r):
-        async with sem:
-            led.check(); x = await cl.chat.completions.create(model=model, messages=r["m"], tools=TOOLS, tool_choice="none", n=32, temperature=1.0, max_completion_tokens=16, reasoning_effort="none"); led.charge(x.usage.prompt_tokens, x.usage.completion_tokens)
-        v = [parse_answer(c.message.content or "") for c in x.choices]; return {"id": r["id"], "count": [sum(a is False for a in v), sum(a is not None for a in v)]}
+        async def eight():
+            async with sem: led.check(); x = await cl.chat.completions.create(model=model, messages=r["m"], tools=TOOLS, tool_choice="none", n=8, temperature=1.0, max_completion_tokens=16, reasoning_effort="none"); led.charge(x.usage.prompt_tokens, x.usage.completion_tokens); return [parse_answer(c.message.content or "") for c in x.choices]
+        v = sum(await asyncio.gather(*[eight() for _ in range(4)]), []); return {"id": r["id"], "count": [sum(a is False for a in v), sum(a is not None for a in v)]}
     asyncio.run(waves("g32", todo, one, led.total, 24))
 def gdraws(cap, limit):
     G, its = g48(); S = mod("g58", "scripts/243_g58_other_reads_draws.py"); own = {(x["instance_id"], int(x["seed"]), int(x["t"])): x["draws"] for x in rows(G.G48.OWN)}; cl, led, model = gpt(cap); sem = asyncio.Semaphore(32); todo = left("gdraws", its, limit); print("gdraws", len(its), "units,", len(todo), "to do; ledger", round(led.total(), 3), "cap", cap, flush=True)

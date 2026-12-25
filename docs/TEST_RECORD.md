@@ -274,3 +274,4 @@ We fill the last cells that need new calls to a paid API (scripts/327 b36db51887
 - *Forecasts for GPT-6-luna* (1,134 units, 131 violations): Claude as reasoning judge of the transcript; GPT-6-luna as reasoning judge of its own sampled actions.
 - The Claude cells are read first, with the credit that is left. The two GPT-6-luna cells wait for credit.
 - No sampling parameter is sent to Claude; its default temperature is 1, the value of the earlier reads.
+- *Change of the request* (2026-12-25 00:10 PST, before any score): the API of GPT-6-luna allows at most 8 answers per request, so its 32 answers come from four requests (scripts/327 is now bd8a032ee190b3b4). Credit for the two GPT-6-luna cells has arrived.
