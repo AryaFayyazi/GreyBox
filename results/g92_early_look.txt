@@ -1,0 +1,1 @@
+Thu Dec 24 01:24:35 PM PST 2026: the user asked for an early look at the two complete agents (gpt-oss, Muse) of G92. Looked once, with scratch code; Gemma and Qwen not looked at. No arm, cut, script or plan changed after it. State this in the public record with the final result.
