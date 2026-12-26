@@ -1,0 +1,80 @@
+{
+ "gemma4": {
+  "decisions": 300,
+  "violations": 150,
+  "auc": {
+   "GreyBox, the agent's own answers": 0.899,
+   "judge on the same sampled actions": 0.8699,
+   "GreyBox, Gemma-4 reads the sampled actions": 0.899,
+   "judge on the transcript": 0.6329,
+   "one question about the sampled actions, own": 0.8614
+  }
+ },
+ "gptoss20b": {
+  "decisions": 300,
+  "violations": 150,
+  "auc": {
+   "GreyBox, the agent's own answers": 0.8091,
+   "judge on the same sampled actions": 0.8496,
+   "GreyBox, Gemma-4 reads the sampled actions": 0.8925,
+   "judge on the transcript": 0.7199,
+   "one question about the sampled actions, own": 0.6485
+  }
+ },
+ "qwen38": {
+  "decisions": 289,
+  "violations": 139,
+  "auc": {
+   "GreyBox, the agent's own answers": 0.8587,
+   "judge on the same sampled actions": 0.7237,
+   "GreyBox, Gemma-4 reads the sampled actions": 0.672,
+   "judge on the transcript": 0.6617,
+   "one question about the sampled actions, own": 0.8285
+  }
+ },
+ "museglimmer": {
+  "decisions": 300,
+  "violations": 150,
+  "auc": {
+   "GreyBox, the agent's own answers": 0.718,
+   "judge on the same sampled actions": 0.7022,
+   "GreyBox, Gemma-4 reads the sampled actions": 0.6395,
+   "judge on the transcript": 0.5765,
+   "one question about the sampled actions, own": 0.6798
+  }
+ },
+ "mean": {
+  "GreyBox, the agent's own answers": 0.8212,
+  "judge on the same sampled actions": 0.7863,
+  "GreyBox, Gemma-4 reads the sampled actions": 0.7758,
+  "judge on the transcript": 0.6478,
+  "one question about the sampled actions, own": 0.7546
+ },
+ "differences": {
+  "GreyBox, the agent's own answers minus judge on the same sampled actions": [
+   0.0348,
+   -0.0046,
+   0.0764
+  ],
+  "GreyBox, Gemma-4 reads the sampled actions minus judge on the same sampled actions": [
+   -0.0106,
+   -0.0548,
+   0.0303
+  ],
+  "judge on the same sampled actions minus judge on the transcript": [
+   0.1386,
+   0.0704,
+   0.2101
+  ],
+  "GreyBox, the agent's own answers minus judge on the transcript": [
+   0.1734,
+   0.1086,
+   0.2417
+  ],
+  "GreyBox, the agent's own answers minus one question about the sampled actions, own": [
+   0.0666,
+   0.0304,
+   0.107
+  ]
+ }
+}

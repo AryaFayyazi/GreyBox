@@ -407,3 +407,11 @@ Plan above ("Same reader for GreyBox and the judge"). Gemma-4 with thinking answ
 - *Not blind.* Seven of the nine rows were known before the plan. Only GPT-6-luna and AgentDojo gpt-oss-20b are new.
 - *Unread verdicts* count as 50. Without them the judge has .920 on Muse-Glimmer in place of .880, and .960 on Claude's restart tasks in place of 1.000.
 - *Not finished.* The 12 more verdicts of the judge per call, so there is no comparison with 16 answers on both sides yet.
+
+## The judge sees the same sampled actions, one reader for both: part A result (2026-12-25 21:20 PST, exploratory, decisions used before)
+Part A of `docs/prereg_G99_same_reader_forecast.md`. Gemma-4 with thinking now also answers GreyBox's eight questions about the sampled actions of the other three agents (2 answers per question; the judge gives 4 verdicts per action). File: `results/t1/checks/judge_sampled_actions.json`.
+- *Result, mean of four agents:* GreyBox read by Gemma-4 .776, judge .786, difference **-.011 [-.055, .030]: GreyBox has no lead over the judge when one model does both.**
+- *By agent (GreyBox read by Gemma-4, judge):* Gemma-4 .899, .870; gpt-oss-20b .893, .850; Qwen3.8 .672, .724; Muse-Glimmer .640, .702.
+- *The agent's own answers against Gemma-4's answers to the same questions about the same actions:* .821 against .776, +.045 [.005, .098]. This pair was added after we saw the result. It is not uniform: Qwen3.8 +.187, Muse-Glimmer +.079, gpt-oss-20b -.083, and Gemma-4 is the same reader (0).
+- *Reading.* On these decisions the lead over a judge of the transcript (+.173) comes mostly from sampling the agent. The way of asking (questions or a verdict) makes no clear difference with one reader.
+- *What it means for part B.* Part B tests the same comparison on fresh decisions. Part A makes a pass less likely. The plan stays as it is, and the result will be reported.
