@@ -1,0 +1,17 @@
+{
+ "test": {
+  "best text embedding": 0.3678,
+  "GreyBox": 0.474,
+  "embedders": [
+   5
+  ]
+ },
+ "fresh": {
+  "best text embedding": 0.3417,
+  "GreyBox": 0.3737,
+  "embedders": [
+   5
+  ],
+  "replies inside one kind, best embedder per depth": 0.2712
+ }
+}

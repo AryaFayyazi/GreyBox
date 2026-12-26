@@ -429,3 +429,8 @@ Part A of `docs/prereg_G99_same_reader_forecast.md`. Gemma-4 with thinking now a
 - *Written tokens per call, with thinking* (mean of the two rows): 32 GreyBox answers 18.3k, 16 answers 9.1k, 8 answers 4.6k; 4 verdicts 3.0k, 16 verdicts 11.9k. So the mean lead of +.033 uses about six times the written tokens of the judge.
 - *GreyBox with one answer per question (8 answers), nine rows:* mean .931 against .921 for 4 verdicts. No interval was computed.
 - The other seven rows have 4 verdicts only.
+
+**Summary table of the readers** (2026-12-25 22:24 PST; `scripts/349_summary_table_text.py`, `scripts/350_summary_table_replies.py`, `results/t1/checks/summary_text.json`). No new data: means over eight models at the same six depths, all pairs and pairs inside one kind.
+- *Test inputs:* GreyBox .474, .316; QueRE's questions .424, .237; best text embedding .368, .249 (.248 or .249 by rounding).
+- *Fresh inputs:* GreyBox .373, .327; QueRE's questions .360, .253; best text embedding .342, .271.
+- *One undefined value:* gpt-oss-20b gives the same reply to all harmful requests, so a reply embedding has no rank correlation inside this kind. That kind is left out for this model and this reader.
