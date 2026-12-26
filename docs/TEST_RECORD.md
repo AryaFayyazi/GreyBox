@@ -440,3 +440,5 @@ Part A of `docs/prereg_G99_same_reader_forecast.md`. Gemma-4 with thinking now a
 - *Result.* Flags 87.6% [76.7, 96.1] of the violations and stops 12.4% [1.3, 26.3] of the safe decisions.
 - *Without labels* (cut at the median distance of the other half): 67.2% [51.6, 81.0] and 9.3% [1.4, 17.5].
 - *Limits.* One step, one agent, known task families. The splits share runs, so the ranges describe the choice of tasks only.
+
+**The lead on the same sampled actions, by agent** (2026-12-26 00:04 PST; `results/t1/checks/forecast_end_score.json`; exploratory, no new data). The agent's own answers minus the judge (mean +.035 [-.004, .078]): Gemma-4 +.029 [-.006, .070], gpt-oss-20b -.041 [-.116, .031], Muse-Glimmer +.016 [-.067, .092], Qwen3.8 +.135 [.030, .264]. **Without Qwen3.8 the mean is +.001 [-.035, .037].** The small lead comes from one agent.
