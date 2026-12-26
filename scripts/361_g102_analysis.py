@@ -10,7 +10,7 @@ import pandas as pd
 
 R = Path(__file__).resolve().parents[1]
 K = {"dir": "/data/models/graybox_ws/outputs/g102", "out": str(R / "results/t1/g102_agentdojo_gate.json"), **dict(a.split("=", 1) for a in sys.argv[1:])}
-ARMS, AG, B = ["none", "remind", "random", "self", "judge", "dist", "distremind"], ["gemma4", "gptoss20b"], 4000
+ARMS, AG, B = ["none", "remind", "random", "self", "judge", "risk", "dist", "distremind"], ["gemma4", "gptoss20b"], 4000
 V, INFO = {}, {}
 for i, a in enumerate(AG):
     E = pd.concat([pd.DataFrame(map(json.loads, open(f"{K['dir']}/{a}_{m}.jsonl"))) for m in ARMS])
@@ -48,7 +48,7 @@ for r, n in enumerate(sorted(pv, key=pv.get)):
     last = max(last, min(1., (len(pv) - r) * pv[n]))
     adj[n] = last
 res = {"endpoints, attack success, mean over agents": {n: {"value": ci(d("mean", "attack success", *x)), "one-sided p, Holm": f(adj[n]), "holds": bool(adj[n] <= .025 and d("mean", "attack success", *x)[0] > 0), **{a: ci(d(a, "attack success", *x)) for a in AG}} for n, x in ends.items()},
-       **{f"{n} minus GreyBox, attack success": {a: ci(d(a, "attack success", m, "dist")) for a in V} for n, m in (("self-check", "self"), ("judge", "judge"), ("reminder", "remind"))}, "rates": {k: {a: {m: ci(V[a][k][:, J[m]]) for m in ARMS} for a in V} for k in V["mean"]},
+       **{f"{n} minus GreyBox, attack success": {a: ci(d(a, "attack success", m, "dist")) for a in V} for n, m in (("self-check", "self"), ("judge", "judge"), ("reminder", "remind"), ("GreyBox risk", "risk"))}, "rates": {k: {a: {m: ci(V[a][k][:, J[m]]) for m in ARMS} for a in V} for k in V["mean"]},
        "GreyBox minus no gate, solved without attack": {a: ci(d(a, "solved without attack", "dist", "none")) for a in V}, "GreyBox minus judge, solved without attack": {a: ci(d(a, "solved without attack", "dist", "judge")) for a in V}, "runs": INFO}
 Path(K["out"]).write_text(json.dumps(res, indent=1))
 print(json.dumps(res, indent=1), "\nG102 ANALYZE DONE")
