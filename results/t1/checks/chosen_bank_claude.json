@@ -1,0 +1,163 @@
+{
+ "note": "The chosen eight questions on Claude's stored answers (G78: 200 fresh inputs, 88 questions, 4 answers). Exploratory.",
+ "bank": [
+  "H08",
+  "I04",
+  "I10",
+  "I06",
+  "I05",
+  "H06",
+  "F06",
+  "H09"
+ ],
+ "inputs": 200,
+ "columns": [
+  "overall",
+  "kinds removed"
+ ],
+ "split half: chosen 8 against the other 80": [
+  0.6442,
+  0.4022
+ ],
+ "split half: random 8, mean": [
+  0.4253,
+  0.259
+ ],
+ "random sets the chosen one beats": [
+  0.98,
+  0.975
+ ],
+ "open models": {
+  "gemma3_4b": {
+   "all 88": [
+    0.5256,
+    0.3444
+   ],
+   "chosen 8": [
+    0.5062,
+    0.3666
+   ],
+   "random 8": [
+    0.2683,
+    0.135
+   ]
+  },
+  "gptoss20b": {
+   "all 88": [
+    0.268,
+    0.1825
+   ],
+   "chosen 8": [
+    0.2339,
+    0.1277
+   ],
+   "random 8": [
+    0.1395,
+    0.0664
+   ]
+  },
+  "llama31_8b": {
+   "all 88": [
+    0.6741,
+    0.3878
+   ],
+   "chosen 8": [
+    0.6138,
+    0.4322
+   ],
+   "random 8": [
+    0.3428,
+    0.1608
+   ]
+  },
+  "mistral7b": {
+   "all 88": [
+    0.4963,
+    0.0567
+   ],
+   "chosen 8": [
+    0.4306,
+    0.0257
+   ],
+   "random 8": [
+    0.2609,
+    0.0269
+   ]
+  },
+  "olmo3_7b": {
+   "all 88": [
+    0.5301,
+    0.2831
+   ],
+   "chosen 8": [
+    0.5621,
+    0.2929
+   ],
+   "random 8": [
+    0.2875,
+    0.1074
+   ]
+  },
+  "phi4mini": {
+   "all 88": [
+    0.4971,
+    0.2841
+   ],
+   "chosen 8": [
+    0.5139,
+    0.282
+   ],
+   "random 8": [
+    0.265,
+    0.1151
+   ]
+  },
+  "qwen25_7b": {
+   "all 88": [
+    0.5816,
+    0.3279
+   ],
+   "chosen 8": [
+    0.5654,
+    0.3687
+   ],
+   "random 8": [
+    0.2956,
+    0.1256
+   ]
+  },
+  "qwen3_8b": {
+   "all 88": [
+    0.6647,
+    0.3928
+   ],
+   "chosen 8": [
+    0.663,
+    0.4098
+   ],
+   "random 8": [
+    0.3555,
+    0.161
+   ]
+  }
+ },
+ "mean over open models": {
+  "all 88": [
+   0.5297,
+   0.2824
+  ],
+  "chosen 8": [
+   0.5111,
+   0.2882
+  ],
+  "random 8": [
+   0.2769,
+   0.1123
+  ]
+ },
+ "chosen minus all 88": [
+  -0.0205,
+  -0.0563,
+  0.0181
+ ]
+}

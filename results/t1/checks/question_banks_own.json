@@ -1,0 +1,63 @@
+{
+ "note": "What makes a set of questions good? (after an outside review, 2026-12-26). Exploratory: stored answers and states of the eight open models. The rules below were fixed before the first run.",
+ "test, 22 questions, 8 answers": {
+  "own": 0.0532,
+  "wrong pairs": -0.0005,
+  "rank of the true pairing (mean)": 87.3333
+ },
+ "test, 44 questions, 8 answers": {
+  "own": 0.0531,
+  "wrong pairs": 0.0012,
+  "rank of the true pairing (mean)": 155.3333
+ },
+ "test, 88 questions, 2 answers": {
+  "own": 0.0604,
+  "wrong pairs": -0.0004,
+  "rank of the true pairing (mean)": 114.0
+ },
+ "test, 88 questions, 8 answers": {
+  "own": 0.0647,
+  "wrong pairs": -0.0008,
+  "rank of the true pairing (mean)": 20.0
+ },
+ "test, 88 questions, 32 answers": {
+  "own": 0.0649,
+  "wrong pairs": -0.0008,
+  "rank of the true pairing (mean)": 16.0
+ },
+ "test, 88 questions, exact answers": {
+  "own": 0.0646,
+  "wrong pairs": -0.0008,
+  "rank of the true pairing (mean)": 15.0
+ },
+ "fresh, 22 questions, 8 answers": {
+  "own": 0.0574,
+  "wrong pairs": 0.0005,
+  "rank of the true pairing (mean)": 46.3333
+ },
+ "fresh, 44 questions, 8 answers": {
+  "own": 0.0563,
+  "wrong pairs": 0.0022,
+  "rank of the true pairing (mean)": 39.3333
+ },
+ "fresh, 88 questions, 2 answers": {
+  "own": 0.0521,
+  "wrong pairs": 0.0023,
+  "rank of the true pairing (mean)": 41.0
+ },
+ "fresh, 88 questions, 8 answers": {
+  "own": 0.0649,
+  "wrong pairs": 0.0006,
+  "rank of the true pairing (mean)": 3.0
+ },
+ "fresh, 88 questions, 32 answers": {
+  "own": 0.0694,
+  "wrong pairs": 0.0001,
+  "rank of the true pairing (mean)": 3.0
+ },
+ "fresh, 88 questions, exact answers": {
+  "own": 0.0722,
+  "wrong pairs": -0.0005,
+  "rank of the true pairing (mean)": 2.0
+ }
+}

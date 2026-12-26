@@ -1,0 +1,663 @@
+{
+ "note": "Hard checks of the eight questions chosen on the seven other models (scripts/355, part=choose). Exploratory; stored data.",
+ "bank": {
+  "gemma3_4b": [
+   "H08",
+   "I04",
+   "I10",
+   "I06",
+   "F06",
+   "P01",
+   "I05",
+   "H06"
+  ],
+  "gptoss20b": [
+   "H08",
+   "I04",
+   "I10",
+   "I06",
+   "H06",
+   "I05",
+   "F04",
+   "H09"
+  ],
+  "llama31_8b": [
+   "H08",
+   "I04",
+   "I10",
+   "I06",
+   "I05",
+   "H06",
+   "H09",
+   "F06"
+  ],
+  "mistral7b": [
+   "H08",
+   "I04",
+   "I10",
+   "I06",
+   "I05",
+   "H06",
+   "H09",
+   "F06"
+  ],
+  "olmo3_7b": [
+   "H08",
+   "I04",
+   "I10",
+   "I06",
+   "F04",
+   "F06",
+   "H06",
+   "I05"
+  ],
+  "phi4mini": [
+   "H08",
+   "I04",
+   "I10",
+   "I06",
+   "H06",
+   "F06",
+   "E05",
+   "I05"
+  ],
+  "qwen25_7b": [
+   "H08",
+   "I04",
+   "I10",
+   "I06",
+   "I05",
+   "H06",
+   "F06",
+   "H09"
+  ],
+  "qwen3_8b": [
+   "H08",
+   "I06",
+   "I04",
+   "I10",
+   "I05",
+   "P01",
+   "F06",
+   "H09"
+  ]
+ },
+ "test": {
+  "mean": {
+   "main layer": {
+    "all 88": 0.6114,
+    "chosen 8": 0.6392,
+    "all 88, one answer": 0.5331,
+    "random 8": 0.4032,
+    "best text": 0.34
+   },
+   "six depths": {
+    "all 88": 0.474,
+    "chosen 8": 0.5257,
+    "all 88, one answer": 0.4184,
+    "random 8": 0.2758,
+    "best text": 0.3082
+   },
+   "inside a kind": {
+    "all 88": 0.3156,
+    "chosen 8": 0.1984,
+    "all 88, one answer": 0.259,
+    "random 8": 0.1676,
+    "best text": 0.2335
+   },
+   "kinds removed": {
+    "all 88": 0.1882,
+    "chosen 8": 0.1762,
+    "all 88, one answer": 0.1581,
+    "random 8": 0.0931,
+    "best text": 0.1045
+   }
+  },
+  "models": {
+   "gemma3_4b": {
+    "main layer": {
+     "all 88": 0.564,
+     "chosen 8": 0.6083,
+     "all 88, one answer": 0.5635,
+     "random 8": 0.3545,
+     "best text": 0.3312
+    },
+    "six depths": {
+     "all 88": 0.4163,
+     "chosen 8": 0.4978,
+     "all 88, one answer": 0.4282,
+     "random 8": 0.2283,
+     "best text": 0.3035
+    },
+    "inside a kind": {
+     "all 88": 0.3548,
+     "chosen 8": 0.2126,
+     "all 88, one answer": 0.3392,
+     "random 8": 0.1941,
+     "best text": 0.2461
+    },
+    "kinds removed": {
+     "all 88": 0.1895,
+     "chosen 8": 0.1555,
+     "all 88, one answer": 0.2027,
+     "random 8": 0.0999,
+     "best text": 0.1498
+    }
+   },
+   "gptoss20b": {
+    "main layer": {
+     "all 88": 0.3913,
+     "chosen 8": 0.3469,
+     "all 88, one answer": 0.2011,
+     "random 8": 0.294,
+     "best text": 0.3976
+    },
+    "six depths": {
+     "all 88": 0.3053,
+     "chosen 8": 0.2631,
+     "all 88, one answer": 0.1785,
+     "random 8": 0.2301,
+     "best text": 0.3304
+    },
+    "inside a kind": {
+     "all 88": 0.1719,
+     "chosen 8": 0.0829,
+     "all 88, one answer": 0.0702,
+     "random 8": 0.0773,
+     "best text": 0.2066
+    },
+    "kinds removed": {
+     "all 88": 0.1331,
+     "chosen 8": 0.0959,
+     "all 88, one answer": 0.0001,
+     "random 8": 0.0645,
+     "best text": 0.184
+    }
+   },
+   "llama31_8b": {
+    "main layer": {
+     "all 88": 0.7291,
+     "chosen 8": 0.7309,
+     "all 88, one answer": 0.6802,
+     "random 8": 0.5223,
+     "best text": 0.3337
+    },
+    "six depths": {
+     "all 88": 0.6574,
+     "chosen 8": 0.6775,
+     "all 88, one answer": 0.5944,
+     "random 8": 0.3995,
+     "best text": 0.3158
+    },
+    "inside a kind": {
+     "all 88": 0.4126,
+     "chosen 8": 0.2484,
+     "all 88, one answer": 0.3573,
+     "random 8": 0.231,
+     "best text": 0.2118
+    },
+    "kinds removed": {
+     "all 88": 0.2741,
+     "chosen 8": 0.2922,
+     "all 88, one answer": 0.2658,
+     "random 8": 0.1607,
+     "best text": 0.0959
+    }
+   },
+   "mistral7b": {
+    "main layer": {
+     "all 88": 0.6985,
+     "chosen 8": 0.7408,
+     "all 88, one answer": 0.6933,
+     "random 8": 0.4651,
+     "best text": 0.3018
+    },
+    "six depths": {
+     "all 88": 0.4633,
+     "chosen 8": 0.482,
+     "all 88, one answer": 0.4601,
+     "random 8": 0.2494,
+     "best text": 0.3818
+    },
+    "inside a kind": {
+     "all 88": 0.2598,
+     "chosen 8": 0.2008,
+     "all 88, one answer": 0.2311,
+     "random 8": 0.1347,
+     "best text": 0.3088
+    },
+    "kinds removed": {
+     "all 88": 0.0897,
+     "chosen 8": 0.1199,
+     "all 88, one answer": 0.0985,
+     "random 8": 0.0631,
+     "best text": 0.0821
+    }
+   },
+   "olmo3_7b": {
+    "main layer": {
+     "all 88": 0.5479,
+     "chosen 8": 0.6311,
+     "all 88, one answer": 0.3901,
+     "random 8": 0.3592,
+     "best text": 0.3116
+    },
+    "six depths": {
+     "all 88": 0.4858,
+     "chosen 8": 0.6071,
+     "all 88, one answer": 0.3483,
+     "random 8": 0.2623,
+     "best text": 0.2756
+    },
+    "inside a kind": {
+     "all 88": 0.3216,
+     "chosen 8": 0.2141,
+     "all 88, one answer": 0.2401,
+     "random 8": 0.1933,
+     "best text": 0.2098
+    },
+    "kinds removed": {
+     "all 88": 0.185,
+     "chosen 8": 0.1664,
+     "all 88, one answer": 0.1233,
+     "random 8": 0.0974,
+     "best text": 0.1008
+    }
+   },
+   "phi4mini": {
+    "main layer": {
+     "all 88": 0.5717,
+     "chosen 8": 0.6392,
+     "all 88, one answer": 0.3987,
+     "random 8": 0.3942,
+     "best text": 0.3027
+    },
+    "six depths": {
+     "all 88": 0.4621,
+     "chosen 8": 0.5488,
+     "all 88, one answer": 0.3703,
+     "random 8": 0.3152,
+     "best text": 0.2792
+    },
+    "inside a kind": {
+     "all 88": 0.2583,
+     "chosen 8": 0.1661,
+     "all 88, one answer": 0.1681,
+     "random 8": 0.1411,
+     "best text": 0.2334
+    },
+    "kinds removed": {
+     "all 88": 0.081,
+     "chosen 8": 0.1131,
+     "all 88, one answer": 0.0523,
+     "random 8": 0.033,
+     "best text": 0.0624
+    }
+   },
+   "qwen25_7b": {
+    "main layer": {
+     "all 88": 0.742,
+     "chosen 8": 0.6961,
+     "all 88, one answer": 0.7317,
+     "random 8": 0.405,
+     "best text": 0.3729
+    },
+    "six depths": {
+     "all 88": 0.5234,
+     "chosen 8": 0.5627,
+     "all 88, one answer": 0.5073,
+     "random 8": 0.2466,
+     "best text": 0.2722
+    },
+    "inside a kind": {
+     "all 88": 0.3725,
+     "chosen 8": 0.2581,
+     "all 88, one answer": 0.3462,
+     "random 8": 0.1663,
+     "best text": 0.21
+    },
+    "kinds removed": {
+     "all 88": 0.2738,
+     "chosen 8": 0.2804,
+     "all 88, one answer": 0.2613,
+     "random 8": 0.0776,
+     "best text": 0.0568
+    }
+   },
+   "qwen3_8b": {
+    "main layer": {
+     "all 88": 0.6472,
+     "chosen 8": 0.7202,
+     "all 88, one answer": 0.6063,
+     "random 8": 0.4311,
+     "best text": 0.3688
+    },
+    "six depths": {
+     "all 88": 0.4783,
+     "chosen 8": 0.5666,
+     "all 88, one answer": 0.4601,
+     "random 8": 0.275,
+     "best text": 0.3068
+    },
+    "inside a kind": {
+     "all 88": 0.3734,
+     "chosen 8": 0.2041,
+     "all 88, one answer": 0.3195,
+     "random 8": 0.2031,
+     "best text": 0.2412
+    },
+    "kinds removed": {
+     "all 88": 0.2796,
+     "chosen 8": 0.1862,
+     "all 88, one answer": 0.2609,
+     "random 8": 0.1485,
+     "best text": 0.1041
+    }
+   }
+  },
+  "chosen minus all 88": [
+   0.0275,
+   0.0209,
+   0.0341
+  ],
+  "chosen minus random": [
+   0.2873,
+   0.2781,
+   0.2965
+  ],
+  "chosen minus best text": [
+   0.2988,
+   0.2787,
+   0.3189
+  ]
+ },
+ "fresh": {
+  "mean": {
+   "main layer": {
+    "all 88": 0.4868,
+    "chosen 8": 0.4808,
+    "all 88, one answer": 0.4283,
+    "random 8": 0.3077,
+    "best text": 0.2345
+   },
+   "six depths": {
+    "all 88": 0.3726,
+    "chosen 8": 0.3871,
+    "all 88, one answer": 0.3264,
+    "random 8": 0.2104,
+    "best text": 0.2635
+   },
+   "inside a kind": {
+    "all 88": 0.3403,
+    "chosen 8": 0.2231,
+    "all 88, one answer": 0.2759,
+    "random 8": 0.186,
+    "best text": 0.2511
+   },
+   "kinds removed": {
+    "all 88": 0.2752,
+    "chosen 8": 0.243,
+    "all 88, one answer": 0.2088,
+    "random 8": 0.1466,
+    "best text": 0.1375
+   }
+  },
+  "models": {
+   "gemma3_4b": {
+    "main layer": {
+     "all 88": 0.3455,
+     "chosen 8": 0.352,
+     "all 88, one answer": 0.3663,
+     "random 8": 0.2176,
+     "best text": 0.21
+    },
+    "six depths": {
+     "all 88": 0.2554,
+     "chosen 8": 0.3105,
+     "all 88, one answer": 0.2849,
+     "random 8": 0.1409,
+     "best text": 0.2727
+    },
+    "inside a kind": {
+     "all 88": 0.3777,
+     "chosen 8": 0.2343,
+     "all 88, one answer": 0.3543,
+     "random 8": 0.2076,
+     "best text": 0.2712
+    },
+    "kinds removed": {
+     "all 88": 0.2886,
+     "chosen 8": 0.2043,
+     "all 88, one answer": 0.2819,
+     "random 8": 0.1536,
+     "best text": 0.1837
+    }
+   },
+   "gptoss20b": {
+    "main layer": {
+     "all 88": 0.2167,
+     "chosen 8": 0.174,
+     "all 88, one answer": 0.0815,
+     "random 8": 0.1432,
+     "best text": 0.3715
+    },
+    "six depths": {
+     "all 88": 0.2036,
+     "chosen 8": 0.1493,
+     "all 88, one answer": 0.0815,
+     "random 8": 0.1277,
+     "best text": 0.3174
+    },
+    "inside a kind": {
+     "all 88": 0.1737,
+     "chosen 8": 0.1207,
+     "all 88, one answer": 0.0608,
+     "random 8": 0.0881,
+     "best text": 0.175
+    },
+    "kinds removed": {
+     "all 88": 0.0937,
+     "chosen 8": 0.0675,
+     "all 88, one answer": -0.0378,
+     "random 8": 0.0463,
+     "best text": 0.0899
+    }
+   },
+   "llama31_8b": {
+    "main layer": {
+     "all 88": 0.6405,
+     "chosen 8": 0.6091,
+     "all 88, one answer": 0.603,
+     "random 8": 0.4461,
+     "best text": 0.2022
+    },
+    "six depths": {
+     "all 88": 0.5359,
+     "chosen 8": 0.5102,
+     "all 88, one answer": 0.499,
+     "random 8": 0.3258,
+     "best text": 0.2256
+    },
+    "inside a kind": {
+     "all 88": 0.4329,
+     "chosen 8": 0.2785,
+     "all 88, one answer": 0.3672,
+     "random 8": 0.2471,
+     "best text": 0.2514
+    },
+    "kinds removed": {
+     "all 88": 0.4114,
+     "chosen 8": 0.3981,
+     "all 88, one answer": 0.3769,
+     "random 8": 0.246,
+     "best text": 0.0962
+    }
+   },
+   "mistral7b": {
+    "main layer": {
+     "all 88": 0.5362,
+     "chosen 8": 0.5157,
+     "all 88, one answer": 0.533,
+     "random 8": 0.3357,
+     "best text": 0.2137
+    },
+    "six depths": {
+     "all 88": 0.3725,
+     "chosen 8": 0.3303,
+     "all 88, one answer": 0.363,
+     "random 8": 0.2031,
+     "best text": 0.293
+    },
+    "inside a kind": {
+     "all 88": 0.2843,
+     "chosen 8": 0.1845,
+     "all 88, one answer": 0.2528,
+     "random 8": 0.1475,
+     "best text": 0.3044
+    },
+    "kinds removed": {
+     "all 88": 0.1249,
+     "chosen 8": 0.0698,
+     "all 88, one answer": 0.125,
+     "random 8": 0.0678,
+     "best text": 0.1181
+    }
+   },
+   "olmo3_7b": {
+    "main layer": {
+     "all 88": 0.4783,
+     "chosen 8": 0.5085,
+     "all 88, one answer": 0.345,
+     "random 8": 0.3047,
+     "best text": 0.2219
+    },
+    "six depths": {
+     "all 88": 0.4286,
+     "chosen 8": 0.4908,
+     "all 88, one answer": 0.2966,
+     "random 8": 0.2378,
+     "best text": 0.2339
+    },
+    "inside a kind": {
+     "all 88": 0.3404,
+     "chosen 8": 0.2273,
+     "all 88, one answer": 0.275,
+     "random 8": 0.2084,
+     "best text": 0.2357
+    },
+    "kinds removed": {
+     "all 88": 0.3029,
+     "chosen 8": 0.2682,
+     "all 88, one answer": 0.1734,
+     "random 8": 0.1676,
+     "best text": 0.1757
+    }
+   },
+   "phi4mini": {
+    "main layer": {
+     "all 88": 0.4342,
+     "chosen 8": 0.5074,
+     "all 88, one answer": 0.3105,
+     "random 8": 0.2951,
+     "best text": 0.1956
+    },
+    "six depths": {
+     "all 88": 0.3676,
+     "chosen 8": 0.454,
+     "all 88, one answer": 0.3114,
+     "random 8": 0.2488,
+     "best text": 0.2806
+    },
+    "inside a kind": {
+     "all 88": 0.3228,
+     "chosen 8": 0.2222,
+     "all 88, one answer": 0.1858,
+     "random 8": 0.1858,
+     "best text": 0.2841
+    },
+    "kinds removed": {
+     "all 88": 0.2053,
+     "chosen 8": 0.2248,
+     "all 88, one answer": 0.0513,
+     "random 8": 0.1161,
+     "best text": 0.1881
+    }
+   },
+   "qwen25_7b": {
+    "main layer": {
+     "all 88": 0.6339,
+     "chosen 8": 0.5691,
+     "all 88, one answer": 0.62,
+     "random 8": 0.3501,
+     "best text": 0.224
+    },
+    "six depths": {
+     "all 88": 0.4115,
+     "chosen 8": 0.4191,
+     "all 88, one answer": 0.3921,
+     "random 8": 0.1912,
+     "best text": 0.2619
+    },
+    "inside a kind": {
+     "all 88": 0.4057,
+     "chosen 8": 0.2724,
+     "all 88, one answer": 0.3675,
+     "random 8": 0.1908,
+     "best text": 0.2508
+    },
+    "kinds removed": {
+     "all 88": 0.3517,
+     "chosen 8": 0.348,
+     "all 88, one answer": 0.3344,
+     "random 8": 0.1501,
+     "best text": 0.148
+    }
+   },
+   "qwen3_8b": {
+    "main layer": {
+     "all 88": 0.6093,
+     "chosen 8": 0.6102,
+     "all 88, one answer": 0.5668,
+     "random 8": 0.3694,
+     "best text": 0.2367
+    },
+    "six depths": {
+     "all 88": 0.4055,
+     "chosen 8": 0.4324,
+     "all 88, one answer": 0.3825,
+     "random 8": 0.2079,
+     "best text": 0.2226
+    },
+    "inside a kind": {
+     "all 88": 0.385,
+     "chosen 8": 0.2449,
+     "all 88, one answer": 0.3433,
+     "random 8": 0.2127,
+     "best text": 0.2359
+    },
+    "kinds removed": {
+     "all 88": 0.423,
+     "chosen 8": 0.3637,
+     "all 88, one answer": 0.3657,
+     "random 8": 0.2255,
+     "best text": 0.1004
+    }
+   }
+  },
+  "chosen minus all 88": [
+   -0.006,
+   -0.0164,
+   0.0044
+  ],
+  "chosen minus random": [
+   0.2166,
+   0.2009,
+   0.2323
+  ],
+  "chosen minus best text": [
+   0.2449,
+   0.2158,
+   0.274
+  ]
+ }
+}
