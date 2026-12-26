@@ -396,3 +396,14 @@ In the monitoring table the judge is always Gemma-4 with thinking. GreyBox's ans
 - *Limit of this comparison.* Two readers are mixed: each agent answers GreyBox's questions itself, and the judge is always Gemma-4 with thinking. Only for Gemma-4 is the reader the same.
 - *Next.* Gemma-4 answers the questions for the other three agents (part A), and a test on fresh decisions with one reader and equal answers (part B): `docs/prereg_G99_same_reader_forecast.md`. Both will be reported.
 - *Runs.* The GPU stages of scripts/335 and 336 now run in one job, most needed parts first (`scripts/345`), with a sliding window of calls. Prompts, sampling and seeds did not change.
+
+## Same reader for GreyBox and the judge: result (2026-12-25 20:27 PST, descriptive, no test)
+Plan above ("Same reader for GreyBox and the judge"). Gemma-4 with thinking answers GreyBox's questions and is the judge, on the same calls. File: `results/t1/checks/same_reader.json`. GreyBox has 4 answers to each of 8 questions (32), the judge 4 verdicts, unless we say otherwise.
+- *Mean AUC over nine rows (Claude on its restart tasks):* GreyBox .953, judge .921, difference +.033 [.016, .051]. One question by the same reader: .914, GreyBox +.039 [.022, .054].
+- *With all of Claude's tasks:* .912, .886, +.025 [.006, .045]. One question: .875, +.036 [.020, .053].
+- *GreyBox cut to 16 answers, judge still 4 verdicts:* +.023 [.008, .040], and +.019 [.002, .035] with all of Claude's tasks.
+- *By row (GreyBox, judge, difference):* Gemma-4 .994, .989, +.004 [.000, .016]; gpt-oss-20b .800, .756, +.044 [-.014, .118]; Qwen3.8 .889, .780, +.109 [.000, .183]; Muse-Glimmer .968, .880, +.088 [-.007, .219]; GPT-6-luna .989, .991, -.002 [-.015, .007]; Claude, restart tasks 1.000, 1.000; Claude, all tasks .625, .693, **-.067 [-.116, -.019], the judge is better**; AgentDojo Gemma-4 .985, .984, +.001 [-.017, .015]; AgentDojo gpt-oss-20b .966, .952, +.013 [.001, .025]; tau2 .989, .953, +.036 [.007, .085].
+- *Reading.* The mean lead is clear, but few single rows are clear alone. The judge wins on all of Claude's tasks and is level on GPT-6-luna.
+- *Not blind.* Seven of the nine rows were known before the plan. Only GPT-6-luna and AgentDojo gpt-oss-20b are new.
+- *Unread verdicts* count as 50. Without them the judge has .920 on Muse-Glimmer in place of .880, and .960 on Claude's restart tasks in place of 1.000.
+- *Not finished.* The 12 more verdicts of the judge per call, so there is no comparison with 16 answers on both sides yet.
