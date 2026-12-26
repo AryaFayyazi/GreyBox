@@ -538,3 +538,12 @@ Plan docs/prereg_G105_self_check_32.md, published before the read; `results/t1/g
 - **Eight questions chosen on seven open models, answered by Claude, against the eighth model:** .50; all 88 questions .53; random eight .30.
 - **A label with the kind of input at the six depths:** .560 on the test inputs (GreyBox .474, ahead on 1 of 8 models), .404 on the fresh inputs (GreyBox .374, ahead on 3 of 8).
 - **Open models.** Over all pairs the two distances differ by at most .0002. Inside one kind the mean changes by about .004, for one model by at most .026.
+
+## One scale for the geometry, and the kind of input as a baseline (written 2026-12-26 12:35 PST; exploratory, stored data, no new model output)
+`scripts/374_one_scale.py`, `results/t1/checks/one_scale.json`. Agreement = Spearman, mean over the six stored depths, mean of eight open models, plain distance.
+- **Why.** The paper used two scales (best-fitting layer and six depths). The best-fitting layer favours GreyBox. The main text now uses the six depths only.
+- **All pairs, test / fresh.** GreyBox .474 / .374; best of five text embeddings for each model and depth .368 / .342. **A label with the kind of input is better: .560 / .404** (ahead on 7 of 8 and 5 of 8 models). Six k-means clusters of the MPNet embeddings: .546 / .332. So over all pairs of the test inputs, two baselines that know only the kind beat GreyBox.
+- **Pairs of one kind, test / fresh.** GreyBox .316 / .327; best text .267 / .288. Gain +.049 [.020, .079] and +.039 [.020, .058], interval over models, 7 of 8 models on both. Clusters .072 / .078; label 0. An earlier table gave the text .249 / .271 here, because it chose one embedder less often; the new baseline is stronger.
+- **What is shared.** Answers of another model .486; states of one other model .635; mean of seven .754 (test inputs).
+- **Eight questions chosen on seven other models:** .525 / .387 over all pairs (all 88: .474 / .374; random eight .331 / .247); inside one kind .198 / .217.
+- **Claude, 200 fresh inputs.** Mean .429, gain over the best of five embeddings +.106 [.063, .141], 7 of 8 models; six kinds +.205 [.160, .244]; **new kinds +.040 [-.006, .093], not certain**. The answers of another open model on the same inputs agree at .405, its states at .576. Chosen eight .422, random eight .244.
