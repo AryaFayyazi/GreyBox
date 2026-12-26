@@ -502,3 +502,8 @@ Plan docs/prereg_G104_exact_twins.md, published before the read; `results/t1/g10
 - *Without any one family:* .889 to .938.
 
 **G105, plan published 2026-12-26 08:05 PST, not yet run:** the self-check question with 32 answers on the same pairs (docs/prereg_G105_self_check_32.md).
+
+**G86 and G103 with equal numbers of answers** (2026-12-26 09:53 PST; exploratory, stored answers; `scripts/369`, `results/t1/checks/twins_equal_answers.json`). In both, GreyBox had 32 answers and the self-check 4.
+- *Claude (G103, 123 pairs).* GreyBox with 4 answers in total .763 [.727, .798], self-check with 4 answers .626: **+.137 [.100, .176] at equal numbers.** With 8 answers .841. On 92 of the 123 pairs Claude's answers to the one question are the same in both versions.
+- *Open agents (G86, 247 pairs).* GreyBox with 4 answers .783, self-check .797: **level, -.013 [-.043, .018].** With 8 answers +.040 [.006, .073].
+- *So* on Claude the lead over one question does not come from more answers; on the two open agents this is not shown (G105 tests 32 against 32).

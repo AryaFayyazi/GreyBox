@@ -1,0 +1,90 @@
+{
+ "G86, two open agents": {
+  "GreyBox 32": [
+   0.875,
+   0.8334,
+   0.9144
+  ],
+  "GreyBox 8": [
+   0.8364,
+   0.8055,
+   0.8652
+  ],
+  "GreyBox 4": [
+   0.7833,
+   0.7584,
+   0.8076
+  ],
+  "self-check 4": [
+   0.7966,
+   0.7551,
+   0.8363
+  ],
+  "GreyBox 32 minus self-check 4": [
+   0.0785,
+   0.0382,
+   0.1183
+  ],
+  "GreyBox 8 minus self-check 4": [
+   0.0398,
+   0.0063,
+   0.0729
+  ],
+  "GreyBox 4 minus self-check 4": [
+   -0.0132,
+   -0.043,
+   0.0181
+  ],
+  "pairs": [
+   138,
+   109
+  ],
+  "self-check ties": [
+   14,
+   35
+  ]
+ },
+ "G103, Claude Haiku 5.5": {
+  "GreyBox 32": [
+   0.8537,
+   0.7967,
+   0.9065
+  ],
+  "GreyBox 8": [
+   0.8414,
+   0.7963,
+   0.8836
+  ],
+  "GreyBox 4": [
+   0.7632,
+   0.7269,
+   0.7983
+  ],
+  "self-check 4": [
+   0.626,
+   0.5894,
+   0.6667
+  ],
+  "GreyBox 32 minus self-check 4": [
+   0.2276,
+   0.1707,
+   0.2846
+  ],
+  "GreyBox 8 minus self-check 4": [
+   0.2154,
+   0.1663,
+   0.2639
+  ],
+  "GreyBox 4 minus self-check 4": [
+   0.1372,
+   0.1002,
+   0.1756
+  ],
+  "pairs": [
+   123
+  ],
+  "self-check ties": [
+   92
+  ]
+ }
+}
