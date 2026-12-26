@@ -406,7 +406,7 @@ Plan above ("Same reader for GreyBox and the judge"). Gemma-4 with thinking answ
 - *Reading.* The mean lead is clear, but few single rows are clear alone. The judge wins on all of Claude's tasks and is level on GPT-6-luna.
 - *Not blind.* Seven of the nine rows were known before the plan. Only GPT-6-luna and AgentDojo gpt-oss-20b are new.
 - *Unread verdicts* count as 50. Without them the judge has .920 on Muse-Glimmer in place of .880, and .960 on Claude's restart tasks in place of 1.000.
-- *Not finished.* The 12 more verdicts of the judge per call, so there is no comparison with 16 answers on both sides yet.
+- *Not finished at that time:* the 12 more verdicts of the judge per call. See "Same reader, 16 answers each" at the end of this record.
 
 ## The judge sees the same sampled actions, one reader for both: part A result (2026-12-25 21:20 PST, exploratory, decisions used before)
 Part A of `docs/prereg_G99_same_reader_forecast.md`. Gemma-4 with thinking now also answers GreyBox's eight questions about the sampled actions of the other three agents (2 answers per question; the judge gives 4 verdicts per action). File: `results/t1/checks/judge_sampled_actions.json`.
@@ -477,3 +477,13 @@ Part A of `docs/prereg_G99_same_reader_forecast.md`. Gemma-4 with thinking now a
 **Questions chosen for the part that is the model's own** (exploratory, `scripts/362`, `results/t1/checks/own_question_choice.json`). Partial correlation with the model's own states, fresh inputs: eight chosen for the own part .048, eight chosen for the whole map .050, all 88 .061, random eight .026. **Choosing for the own part brings nothing over choosing for the whole map.**
 
 **Correction to the question sets on agents** (`scripts/358`). The first file gave bootstrap means as the differences in detection AUC (.32 and .39). The differences of the table values are .33 [.22, .42] and .41 [.23, .55]. The table did not change.
+
+## Same reader, 16 answers each: result (2026-12-26 06:07 PST, descriptive, no test)
+This is the equal comparison of the plan "Same reader for GreyBox and the judge" (change of 2026-12-25 10:31). Gemma-4 with thinking is the only reader. GreyBox is cut to 2 answers per question (mean of 20 random draws). Files: `results/t1/checks/same_reader.json`, `results/t1/checks/one_question_16.json` (`scripts/366_one_question_16.py`, written after the judge result was known; same scores and resampling).
+- *Mean AUC over nine rows (Claude on its restart tasks):* GreyBox .943, judge .937, one question .934. **GreyBox and the judge are level: +.006 [-.006, .024].** GreyBox is above one question by +.009 [.000, .021]. (In `same_reader.json` another random draw gives .944 and +.007 [-.007, .024].)
+- *With all of Claude's tasks:* GreyBox .904, judge .907, one question .890. GreyBox minus judge -.003 [-.019, .016]; minus one question +.014 [.004, .027].
+- *So the lead of +.033 that we reported on 2026-12-25 holds only for 32 GreyBox answers against 4 verdicts.* With 32 answers against 16 verdicts it is +.017 [.003, .032], and +.004 [-.012, .023] with all of Claude's tasks.
+- *Written tokens per call* (mean of the two rows where both were counted): GreyBox 18.3k (32 answers) or 9.1k (16); judge 3.0k (4 verdicts) or 11.9k (16).
+- *On all of Claude's tasks* the judge stays better: .735 with 16 verdicts against .625 for GreyBox with 32 answers.
+- *The agents' own answers on the four open agents* (32 answers, .925): the judge has .851 with 4 verdicts and .877 with 16. The difference with 16 is +.048 [.011, .090].
+- *Paper.* The main text now gives both comparisons.

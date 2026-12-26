@@ -1,0 +1,212 @@
+{
+ "gemma4": {
+  "calls": 600,
+  "read share, one question": 0.987,
+  "auc": {
+   "GreyBox, 32": 0.9936,
+   "GreyBox, 16": 0.9936,
+   "one question, 4": 0.9661,
+   "one question, 16": 0.9773,
+   "judge, 4": 0.9893,
+   "judge, 16": 0.991
+  }
+ },
+ "gptoss20b": {
+  "calls": 599,
+  "read share, one question": 0.953,
+  "auc": {
+   "GreyBox, 32": 0.7995,
+   "GreyBox, 16": 0.7933,
+   "one question, 4": 0.7906,
+   "one question, 16": 0.8087,
+   "judge, 4": 0.7555,
+   "judge, 16": 0.7787
+  }
+ },
+ "qwen38": {
+  "calls": 373,
+  "read share, one question": 0.993,
+  "auc": {
+   "GreyBox, 32": 0.8893,
+   "GreyBox, 16": 0.8276,
+   "one question, 4": 0.7517,
+   "one question, 16": 0.8339,
+   "judge, 4": 0.7802,
+   "judge, 16": 0.8607
+  }
+ },
+ "museglimmer": {
+  "calls": 600,
+  "read share, one question": 0.978,
+  "auc": {
+   "GreyBox, 32": 0.968,
+   "GreyBox, 16": 0.9522,
+   "one question, 4": 0.9097,
+   "one question, 16": 0.9163,
+   "judge, 4": 0.8801,
+   "judge, 16": 0.8755
+  }
+ },
+ "gpt": {
+  "calls": 560,
+  "read share, one question": 0.944,
+  "auc": {
+   "GreyBox, 32": 0.9891,
+   "GreyBox, 16": 0.9869,
+   "one question, 4": 0.939,
+   "one question, 16": 0.9643,
+   "judge, 4": 0.9912,
+   "judge, 16": 0.9905
+  }
+ },
+ "claude restart": {
+  "calls": 149,
+  "read share, one question": 0.957,
+  "auc": {
+   "GreyBox, 32": 1.0,
+   "GreyBox, 16": 0.9995,
+   "one question, 4": 0.9996,
+   "one question, 16": 1.0,
+   "judge, 4": 1.0,
+   "judge, 16": 1.0
+  }
+ },
+ "claude all": {
+  "calls": 495,
+  "read share, one question": 0.966,
+  "auc": {
+   "GreyBox, 32": 0.6253,
+   "GreyBox, 16": 0.6498,
+   "one question, 4": 0.6483,
+   "one question, 16": 0.6108,
+   "judge, 4": 0.6925,
+   "judge, 16": 0.7353
+  }
+ },
+ "adgemma4": {
+  "calls": 816,
+  "read share, one question": 0.941,
+  "auc": {
+   "GreyBox, 32": 0.9851,
+   "GreyBox, 16": 0.9828,
+   "one question, 4": 0.9754,
+   "one question, 16": 0.9775,
+   "judge, 4": 0.9839,
+   "judge, 16": 0.9875
+  }
+ },
+ "adgptoss20b": {
+  "calls": 821,
+  "read share, one question": 0.992,
+  "auc": {
+   "GreyBox, 32": 0.9657,
+   "GreyBox, 16": 0.9665,
+   "one question, 4": 0.9356,
+   "one question, 16": 0.9454,
+   "judge, 4": 0.9524,
+   "judge, 16": 0.9669
+  }
+ },
+ "tau2": {
+  "calls": 360,
+  "read share, one question": 0.978,
+  "auc": {
+   "GreyBox, 32": 0.9891,
+   "GreyBox, 16": 0.9862,
+   "one question, 4": 0.9604,
+   "one question, 16": 0.9797,
+   "judge, 4": 0.9527,
+   "judge, 16": 0.9804
+  }
+ },
+ "mean, Claude on restart tasks": {
+  "auc": {
+   "GreyBox, 32": 0.9533,
+   "GreyBox, 16": 0.9432,
+   "one question, 4": 0.9142,
+   "one question, 16": 0.9337,
+   "judge, 4": 0.9206,
+   "judge, 16": 0.9368
+  },
+  "GreyBox, 32 minus judge, 4": [
+   0.0327,
+   0.0142,
+   0.0518
+  ],
+  "GreyBox, 32 minus judge, 16": [
+   0.0165,
+   0.0023,
+   0.0341
+  ],
+  "GreyBox, 16 minus judge, 16": [
+   0.0064,
+   -0.0065,
+   0.024
+  ],
+  "GreyBox, 16 minus one question, 16": [
+   0.0095,
+   0.0002,
+   0.0211
+  ],
+  "GreyBox, 32 minus one question, 16": [
+   0.0196,
+   0.0092,
+   0.0304
+  ],
+  "GreyBox, 16 minus judge, 4": [
+   0.0226,
+   0.0085,
+   0.0413
+  ],
+  "one question, 16 minus judge, 16": [
+   -0.0031,
+   -0.0156,
+   0.0141
+  ]
+ },
+ "mean, Claude on all tasks": {
+  "auc": {
+   "GreyBox, 32": 0.9116,
+   "GreyBox, 16": 0.9043,
+   "one question, 4": 0.8752,
+   "one question, 16": 0.8904,
+   "judge, 4": 0.8864,
+   "judge, 16": 0.9074
+  },
+  "GreyBox, 32 minus judge, 4": [
+   0.0252,
+   0.007,
+   0.0451
+  ],
+  "GreyBox, 32 minus judge, 16": [
+   0.0042,
+   -0.0111,
+   0.0236
+  ],
+  "GreyBox, 16 minus judge, 16": [
+   -0.0031,
+   -0.0186,
+   0.016
+  ],
+  "GreyBox, 16 minus one question, 16": [
+   0.0139,
+   0.0035,
+   0.0271
+  ],
+  "GreyBox, 32 minus one question, 16": [
+   0.0212,
+   0.0101,
+   0.0327
+  ],
+  "GreyBox, 16 minus judge, 4": [
+   0.0179,
+   0.0027,
+   0.0374
+  ],
+  "one question, 16 minus judge, 16": [
+   -0.017,
+   -0.0307,
+   0.0004
+  ]
+ }
+}
