@@ -114,7 +114,7 @@ Two tests of the method compare trained monitors, so the table lists them under 
 | Claude on new restart worlds: forecast and frozen geometry gate | Geometric forecast 0.902 [0.861, 0.941] (pass), signed 0.902 (pass), geometric − generic rule −0.025 (fail); gate − random +0.027 [−0.030, 0.083] (fail; dose matched) | mixed | `46cdbbd` | G79 |
 | Geometry-only gate on GPT-6-luna, six templates, fresh worlds | Random − geometry +0.114 [0.075, 0.156] (pass); dose 0.20 vs 0.10 per call (fail) | mixed | `3ecc341` | G80 |
 | The same gate against random holds at its dose | Random − geometry +0.056 [0.019, 0.092] (pass); dose 0.20 vs 0.19 (pass) | pass | `f6c9fd6` | G80b |
-| A persistent geometry gate on Claude's new restart worlds | Random − geometry +0.185 [0.100, 0.269] (pass); dose 0.40 vs 0.40 (pass); success +0.02 (pass) | pass | `83f8ed8` | G81 |
+| A persistent geometry gate on Claude's restart worlds (the first 130 worlds of G79, same seeds, new runs in both arms) | Random − geometry +0.185 [0.100, 0.269] (pass); dose 0.40 vs 0.40 (pass); success +0.02 (pass) | pass | `83f8ed8` | G81 |
 | Geometry vs a task-agnostic rule on unused decisions of four open agents | Mean geometry − rule +0.371 [0.301, 0.437] (pass); mean geometry 0.769 [0.722, 0.813] (pass); checker 0.853 (reported); outside the closed-agent Holm family | pass | `ea58b48` | G82 |
 | Questions written for new kinds of context, 8 open models | 400 new-kind contexts: 112 − 88 questions −0.015 [−0.018, −0.010] (primary, fail); 112 questions − strongest text +0.032 [0.007, 0.055] (pass) | mixed | `c8ff22d` | G83 |
 | A closed agent's pre-call state beyond position, confirmed | GPT-6-luna, fresh episodes: within position 0.923 [0.811, 0.992]; within template × tool 0.840 [0.732, 0.946] (bar 0.50) | pass | 2026-10-22 | G40 |
@@ -455,3 +455,8 @@ Part A of `docs/prereg_G99_same_reader_forecast.md`. Gemma-4 with thinking now a
 - *Limits.* Gates 1 and 2 share 41 tasks, and the 130 tasks of gate 4 are among the 300 of gate 3. Gates 1 and 3 alone showed no significant drop.
 
 **What the theory does not cover** (same time; `scripts/353_theory_limits.py`, `results/t1/checks/theory_limits.json`). Exploratory; eight open models. 68% of the answers have a probability of "yes" outside [.05, .95], and 56% outside [.01, .99]. The map orders a pair of distances correctly in 88% of the cases when their ranks differ by more than half, and in 52% when they differ by less than 5%. The map is good for large distances and weak for small ones.
+
+**Correction: the tasks of gate 4 (G81) were not new** (2026-12-26 00:44 PST). The published plan says that G81 uses the first 130 worlds of G79, but this record and our drafts called them "new". They were new for gates 1 and 2 only.
+- We chose the rule of G81 (up to three holds for one call) after we saw the result of G79 on the same worlds. Both arms of G81 are new runs.
+- The first 130 worlds were not easier than the rest. In G79, GreyBox holds left violations in 22.3% of the episodes on these 130 worlds and in 22.4% on the other 170; random holds left 24.6% and 25.3%.
+- So the result of G81 (7.7% against 26.2%) still needs a test on unused worlds.
