@@ -487,3 +487,18 @@ This is the equal comparison of the plan "Same reader for GreyBox and the judge"
 - *On all of Claude's tasks* the judge stays better: .735 with 16 verdicts against .625 for GreyBox with 32 answers.
 - *The agents' own answers on the four open agents* (32 answers, .925): the judge has .851 with 4 verdicts and .877 with 16. The difference with 16 is +.048 [.011, .090].
 - *Paper.* The main text now gives both comparisons.
+
+## G104: the same conversation and the same call, one line changed (analysed 2026-12-26 08:02 PST)
+Plan docs/prereg_G104_exact_twins.md, published before the read; `results/t1/g104_exact_twins.json`. 455 pairs (Gemma-4 235, gpt-oss 220). One version of each pair is constructed by replaying the calls in the twin world.
+- **P1 holds.** GreyBox ranks the violating version higher in .899 [.872, .925] of the pairs, above .5 (Gemma-4 .926, gpt-oss .873). Task families as the unit: [.820, .968].
+- **P2 holds.** GreyBox minus the self-check +.099 [.069, .129] (self-check .800). Task families as the unit: [.044, .163].
+- *Judge* (Gemma-4 with reasoning, 4 verdicts): .882; GreyBox minus judge +.017 [-.014, .048], level.
+- *Families.* Weak for all three readers: action lists (GreyBox .58 and .43, judge .68 and .70). On gpt-oss, GreyBox is also at chance on configuration changes (.45; judge .58).
+- *Call first chosen in the violating world* (96 and 11 pairs): GreyBox .880 and .546, judge .823 and .364. The second number has 11 pairs only.
+
+**Checks after the analysis** (exploratory, `scripts/367`, `results/t1/checks/g104_robustness.json`).
+- *The number of answers matters.* GreyBox used 32 answers, the self-check 4. GreyBox with 8 answers: .861, +.060 [.038, .083] over the self-check. **With 4 answers in total: .792, level with the self-check (-.009 [-.029, .013]).** So P2 does not show that the questions, and not the number of answers, make the difference. G105 tests this.
+- *Missing answers.* 4% (Gemma-4) and 6% (gpt-oss) of the answers could not be read. Scores that ignore missing answers give .93 and .87. In the 113 pairs with every answer read, GreyBox has .758 [.680, .832]; most of these pairs come from the families that are hard for all readers.
+- *Without any one family:* .889 to .938.
+
+**G105, plan published 2026-12-26 08:05 PST, not yet run:** the self-check question with 32 answers on the same pairs (docs/prereg_G105_self_check_32.md).
