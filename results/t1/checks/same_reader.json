@@ -135,6 +135,8 @@
    "GreyBox, Gemma-4": 0.9891,
    "one question, Gemma-4": 0.939,
    "GreyBox, Gemma-4, 1 answer each": 0.9817,
+   "judge, 16 answers": 0.9905,
+   "judge, 16 answers, unread ones left out": 0.9898,
    "GreyBox, Gemma-4, 16 answers": 0.9868
   },
   "GreyBox by Gemma-4 minus judge, 4 answers": [
@@ -142,15 +144,20 @@
    -0.0152,
    0.0073
   ],
+  "GreyBox by Gemma-4 minus judge, 16 answers": [
+   -0.0014,
+   -0.0107,
+   0.0057
+  ],
   "GreyBox by Gemma-4 minus one question, Gemma-4": [
    0.05,
    0.0201,
    0.0925
   ],
-  "GreyBox by Gemma-4, 16 answers, minus judge, 4 answers": [
-   -0.0044,
-   -0.0234,
-   0.004
+  "GreyBox by Gemma-4, 16 answers, minus judge, 16 answers": [
+   -0.0037,
+   -0.019,
+   0.0028
   ]
  },
  "claude restart": {
@@ -259,6 +266,8 @@
    "GreyBox, Gemma-4": 0.9657,
    "one question, Gemma-4": 0.9356,
    "GreyBox, Gemma-4, 1 answer each": 0.9642,
+   "judge, 16 answers": 0.9669,
+   "judge, 16 answers, unread ones left out": 0.9555,
    "GreyBox, Gemma-4, 16 answers": 0.9664
   },
   "GreyBox by Gemma-4 minus judge, 4 answers": [
@@ -266,15 +275,20 @@
    0.0009,
    0.0249
   ],
+  "GreyBox by Gemma-4 minus judge, 16 answers": [
+   -0.0013,
+   -0.0273,
+   0.0189
+  ],
   "GreyBox by Gemma-4 minus one question, Gemma-4": [
    0.0301,
    0.0147,
    0.0451
   ],
-  "GreyBox by Gemma-4, 16 answers, minus judge, 4 answers": [
-   0.014,
-   0.0032,
-   0.0252
+  "GreyBox by Gemma-4, 16 answers, minus judge, 16 answers": [
+   -0.0005,
+   -0.0247,
+   0.0191
   ]
  },
  "tau2": {
@@ -331,10 +345,22 @@
    "answers": 17920
   },
   "fask_gptoss20b": {
-   "calls": 103,
-   "input tokens per request": 3370.9,
-   "output tokens per answer, with the thinking": 930.4,
-   "answers": 1648
+   "calls": 1526,
+   "input tokens per request": 3390.5,
+   "output tokens per answer, with the thinking": 1013.4,
+   "answers": 24416
+  },
+  "fask_museglimmer": {
+   "calls": 1409,
+   "input tokens per request": 3983.5,
+   "output tokens per answer, with the thinking": 780.9,
+   "answers": 22544
+  },
+  "fask_qwen38": {
+   "calls": 1193,
+   "input tokens per request": 4408.9,
+   "output tokens per answer, with the thinking": 710.2,
+   "answers": 19088
   },
   "fjudge_gemma4": {
    "calls": 1361,
@@ -359,6 +385,24 @@
    "input tokens per request": 560.5,
    "output tokens per answer, with the thinking": 1390.2,
    "answers": 4772
+  },
+  "judge12_adgptoss20b": {
+   "calls": 821,
+   "input tokens per request": 1514.2,
+   "output tokens per answer, with the thinking": 699.4,
+   "answers": 9852
+  },
+  "judge12_gpt": {
+   "calls": 560,
+   "input tokens per request": 1430.4,
+   "output tokens per answer, with the thinking": 786.0,
+   "answers": 6720
+  },
+  "one12_gpt": {
+   "calls": 18,
+   "input tokens per request": 1290.7,
+   "output tokens per answer, with the thinking": 459.5,
+   "answers": 216
   }
  },
  "mean, Claude on restart tasks": {
@@ -389,8 +433,8 @@
   "GreyBox by Gemma-4, 16 answers": 0.9439,
   "16 answers minus judge, 4 answers": [
    0.0233,
-   0.0078,
-   0.0396
+   0.0065,
+   0.0379
   ]
  },
  "mean, Claude on all tasks": {
@@ -421,8 +465,8 @@
   "GreyBox by Gemma-4, 16 answers": 0.905,
   "16 answers minus judge, 4 answers": [
    0.0186,
-   0.0023,
-   0.035
+   0.0012,
+   0.0333
   ]
  }
 }

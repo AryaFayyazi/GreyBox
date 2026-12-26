@@ -423,3 +423,9 @@ Part A of `docs/prereg_G99_same_reader_forecast.md`. Gemma-4 with thinking now a
 - *Not affected.* All other forecasts use 4 answers per question; the agent's own answers stay at .821, difference to the judge +.035 [-.004, .078].
 - *Other way to treat ended draws*, reported for completeness: with ended draws left out in both methods, the agent's own answers .830, judge .787, +.043 [.005, .087]; read by Gemma-4 .801, +.014 [-.027, .054]. We chose this variant after the result, so we claim nothing from it.
 - *G99 (part B) is withdrawn.* Its locked code holds the same error. Nothing of it had run: no draw, no answer. A new plan with corrected code, more decisions and the agents' own answers will be published before it runs. This withdrawal stays in the record.
+
+**More verdicts of the judge** (2026-12-25 22:11 PST; `results/t1/checks/same_reader.json`). The two rows without earlier results now have 16 verdicts per call.
+- *16 GreyBox answers against 16 verdicts:* GPT-6-luna .987, .991, -.004 [-.019, .003]; AgentDojo gpt-oss-20b .966, .967, -.001 [-.025, .019]. **Level on both rows.**
+- *Written tokens per call, with thinking* (mean of the two rows): 32 GreyBox answers 18.3k, 16 answers 9.1k, 8 answers 4.6k; 4 verdicts 3.0k, 16 verdicts 11.9k. So the mean lead of +.033 uses about six times the written tokens of the judge.
+- *GreyBox with one answer per question (8 answers), nine rows:* mean .931 against .921 for 4 verdicts. No interval was computed.
+- The other seven rows have 4 verdicts only.
