@@ -1,0 +1,127 @@
+{
+ "note": "Checks asked for by an outside reader of the draft (exploratory: stored data, test inputs already used). No new model output.\n  python scripts/289_geometry_checks_exploratory.py part=<name>   -> results/t1/checks/<name>.json\nmatrix   answers of model a against hidden states of model b (8 x 8), on both input sets; the same after the shared part is removed with SYMMETRIC controls\nkinds    agreement inside each kind alone, macro mean; and without the questions that name a kind\nknn      nearest-neighbour recall\ncoords   coordinate (hard label, share, log odds, angle, angle - noise, split) x number of sampled answers\nblind    how much of the hidden state the angles determine, and the conditioning of the slice\nreaders  which answers: own angles, own hard answers, another model's answers (as in question embeddings), another model's state\n",
+ "models": [
+  "gemma3_4b",
+  "gptoss20b",
+  "llama31_8b",
+  "mistral7b",
+  "olmo3_7b",
+  "phi4mini",
+  "qwen25_7b",
+  "qwen3_8b"
+ ],
+ "test": {
+  "models": {
+   "gemma3_4b": {
+    "greybox": 0.5655,
+    "best input": 0.3312,
+    "best of five": 0.4864,
+    "which": "r_mpnet"
+   },
+   "gptoss20b": {
+    "greybox": 0.3889,
+    "best input": 0.3976,
+    "best of five": 0.3976,
+    "which": "qemb06"
+   },
+   "llama31_8b": {
+    "greybox": 0.7307,
+    "best input": 0.3337,
+    "best of five": 0.3989,
+    "which": "r_mpnet"
+   },
+   "mistral7b": {
+    "greybox": 0.6999,
+    "best input": 0.3018,
+    "best of five": 0.3018,
+    "which": "mpnet"
+   },
+   "olmo3_7b": {
+    "greybox": 0.5466,
+    "best input": 0.3116,
+    "best of five": 0.3456,
+    "which": "r_mpnet"
+   },
+   "phi4mini": {
+    "greybox": 0.5735,
+    "best input": 0.3027,
+    "best of five": 0.3027,
+    "which": "mpnet"
+   },
+   "qwen25_7b": {
+    "greybox": 0.7408,
+    "best input": 0.3729,
+    "best of five": 0.3776,
+    "which": "r_mpnet"
+   },
+   "qwen3_8b": {
+    "greybox": 0.648,
+    "best input": 0.3688,
+    "best of five": 0.3688,
+    "which": "mpnet"
+   }
+  },
+  "mean": {
+   "greybox": 0.6117,
+   "best input": 0.34,
+   "best of five": 0.3724
+  }
+ },
+ "fresh": {
+  "models": {
+   "gemma3_4b": {
+    "greybox": 0.346,
+    "best input": 0.21,
+    "best of five": 0.4366,
+    "which": "r_mpnet"
+   },
+   "gptoss20b": {
+    "greybox": 0.2198,
+    "best input": 0.3715,
+    "best of five": 0.3715,
+    "which": "qemb06"
+   },
+   "llama31_8b": {
+    "greybox": 0.6429,
+    "best input": 0.2022,
+    "best of five": 0.3351,
+    "which": "r_mpnet"
+   },
+   "mistral7b": {
+    "greybox": 0.5354,
+    "best input": 0.2137,
+    "best of five": 0.2164,
+    "which": "r_mpnet"
+   },
+   "olmo3_7b": {
+    "greybox": 0.478,
+    "best input": 0.2219,
+    "best of five": 0.3411,
+    "which": "r_mpnet"
+   },
+   "phi4mini": {
+    "greybox": 0.4344,
+    "best input": 0.1956,
+    "best of five": 0.2674,
+    "which": "r_mpnet"
+   },
+   "qwen25_7b": {
+    "greybox": 0.6382,
+    "best input": 0.224,
+    "best of five": 0.28,
+    "which": "r_mpnet"
+   },
+   "qwen3_8b": {
+    "greybox": 0.6105,
+    "best input": 0.2367,
+    "best of five": 0.3266,
+    "which": "r_mpnet"
+   }
+  },
+  "mean": {
+   "greybox": 0.4881,
+   "best input": 0.2344,
+   "best of five": 0.3218
+  }
+ }
+}

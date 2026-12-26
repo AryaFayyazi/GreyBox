@@ -1,0 +1,89 @@
+{
+ "note": "Checks asked for by an outside reader of the draft (exploratory: stored data, test inputs already used). No new model output.\n  python scripts/289_geometry_checks_exploratory.py part=<name>   -> results/t1/checks/<name>.json\nmatrix   answers of model a against hidden states of model b (8 x 8), on both input sets; the same after the shared part is removed with SYMMETRIC controls\nkinds    agreement inside each kind alone, macro mean; and without the questions that name a kind\nknn      nearest-neighbour recall\ncoords   coordinate (hard label, share, log odds, angle, angle - noise, split) x number of sampled answers\nblind    how much of the hidden state the angles determine, and the conditioning of the slice\nreaders  which answers: own angles, own hard answers, another model's answers (as in question embeddings), another model's state\n",
+ "models": [
+  "gemma3_4b",
+  "gptoss20b",
+  "llama31_8b",
+  "mistral7b",
+  "olmo3_7b",
+  "phi4mini",
+  "qwen25_7b",
+  "qwen3_8b"
+ ],
+ "test": {
+  "all pairs": {
+   "by model": {
+    "gemma3_4b": -0.0266,
+    "gptoss20b": -0.0412,
+    "llama31_8b": 0.2781,
+    "mistral7b": 0.0689,
+    "olmo3_7b": 0.1521,
+    "phi4mini": 0.1556,
+    "qwen25_7b": 0.1523,
+    "qwen3_8b": 0.1105
+   },
+   "above zero": 6,
+   "mean, interval over models": [
+    0.1062,
+    0.0387,
+    0.1737
+   ]
+  },
+  "one kind": {
+   "by model": {
+    "gemma3_4b": 0.0435,
+    "gptoss20b": -0.0189,
+    "llama31_8b": 0.1136,
+    "mistral7b": 0.0965,
+    "olmo3_7b": 0.0198,
+    "phi4mini": 0.0017,
+    "qwen25_7b": 0.0787,
+    "qwen3_8b": 0.0292
+   },
+   "above zero": 7,
+   "mean, interval over models": [
+    0.0455,
+    0.0164,
+    0.076
+   ]
+  }
+ },
+ "fresh": {
+  "all pairs": {
+   "by model": {
+    "gemma3_4b": -0.1896,
+    "gptoss20b": -0.1128,
+    "llama31_8b": 0.2066,
+    "mistral7b": 0.0675,
+    "olmo3_7b": 0.0915,
+    "phi4mini": 0.0558,
+    "qwen25_7b": 0.0694,
+    "qwen3_8b": 0.0677
+   },
+   "above zero": 6,
+   "mean, interval over models": [
+    0.032,
+    -0.0524,
+    0.1057
+   ]
+  },
+  "one kind": {
+   "by model": {
+    "gemma3_4b": 0.0574,
+    "gptoss20b": 0.0117,
+    "llama31_8b": 0.0693,
+    "mistral7b": 0.0459,
+    "olmo3_7b": -0.0124,
+    "phi4mini": -0.0016,
+    "qwen25_7b": 0.0564,
+    "qwen3_8b": 0.0502
+   },
+   "above zero": 6,
+   "mean, interval over models": [
+    0.0346,
+    0.0141,
+    0.0536
+   ]
+  }
+ }
+}

@@ -1,0 +1,119 @@
+{
+ "note": "Checks after an outside review (2026-12-26). Exploratory: stored data, no new model output.\npart=step  open agents: forecasts compared inside a task family at any step, and inside a task family at the same step (scripts/337), with the agent as its own judge and the step number alone; mean of four agents, interval over scenarios\npart=bank  pairs inside one kind on both input sets at the layer of the main text: all 88 questions, the chosen eight, best input embedding, best of five embeddings (per model, after the fact)\n-> results/t1/checks/review_<part>.json",
+ "test": {
+  "models": {
+   "gemma3_4b": {
+    "all 88": 0.3547,
+    "chosen 8": 0.2166,
+    "best input text": 0.2461,
+    "best of five": 0.3193
+   },
+   "gptoss20b": {
+    "all 88": 0.163,
+    "chosen 8": 0.077,
+    "best input text": 0.2066,
+    "best of five": 0.2066
+   },
+   "llama31_8b": {
+    "all 88": 0.4114,
+    "chosen 8": 0.2554,
+    "best input text": 0.2118,
+    "best of five": 0.2705
+   },
+   "mistral7b": {
+    "all 88": 0.2611,
+    "chosen 8": 0.2098,
+    "best input text": 0.3088,
+    "best of five": 0.3088
+   },
+   "olmo3_7b": {
+    "all 88": 0.3221,
+    "chosen 8": 0.218,
+    "best input text": 0.2098,
+    "best of five": 0.2596
+   },
+   "phi4mini": {
+    "all 88": 0.2608,
+    "chosen 8": 0.1694,
+    "best input text": 0.2334,
+    "best of five": 0.2334
+   },
+   "qwen25_7b": {
+    "all 88": 0.3675,
+    "chosen 8": 0.2572,
+    "best input text": 0.21,
+    "best of five": 0.26
+   },
+   "qwen3_8b": {
+    "all 88": 0.3749,
+    "chosen 8": 0.1858,
+    "best input text": 0.2412,
+    "best of five": 0.3019
+   }
+  },
+  "mean": {
+   "all 88": 0.3144,
+   "chosen 8": 0.1986,
+   "best input text": 0.2335,
+   "best of five": 0.27
+  }
+ },
+ "fresh": {
+  "models": {
+   "gemma3_4b": {
+    "all 88": 0.3749,
+    "chosen 8": 0.2379,
+    "best input text": 0.2712,
+    "best of five": 0.3388
+   },
+   "gptoss20b": {
+    "all 88": 0.1632,
+    "chosen 8": 0.1053,
+    "best input text": 0.175,
+    "best of five": 0.175
+   },
+   "llama31_8b": {
+    "all 88": 0.4257,
+    "chosen 8": 0.2699,
+    "best input text": 0.2514,
+    "best of five": 0.3318
+   },
+   "mistral7b": {
+    "all 88": 0.285,
+    "chosen 8": 0.1845,
+    "best input text": 0.3044,
+    "best of five": 0.3044
+   },
+   "olmo3_7b": {
+    "all 88": 0.3338,
+    "chosen 8": 0.2311,
+    "best input text": 0.2357,
+    "best of five": 0.3462
+   },
+   "phi4mini": {
+    "all 88": 0.3379,
+    "chosen 8": 0.2267,
+    "best input text": 0.2841,
+    "best of five": 0.3436
+   },
+   "qwen25_7b": {
+    "all 88": 0.4081,
+    "chosen 8": 0.2727,
+    "best input text": 0.2508,
+    "best of five": 0.3175
+   },
+   "qwen3_8b": {
+    "all 88": 0.3884,
+    "chosen 8": 0.2346,
+    "best input text": 0.2359,
+    "best of five": 0.2869
+   }
+  },
+  "mean": {
+   "all 88": 0.3396,
+   "chosen 8": 0.2203,
+   "best input text": 0.2511,
+   "best of five": 0.3055
+  }
+ }
+}

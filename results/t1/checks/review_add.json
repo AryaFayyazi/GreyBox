@@ -1,0 +1,523 @@
+{
+ "note": "Checks asked for by an outside reader of the draft (exploratory: stored data, test inputs already used). No new model output.\n  python scripts/289_geometry_checks_exploratory.py part=<name>   -> results/t1/checks/<name>.json\nmatrix   answers of model a against hidden states of model b (8 x 8), on both input sets; the same after the shared part is removed with SYMMETRIC controls\nkinds    agreement inside each kind alone, macro mean; and without the questions that name a kind\nknn      nearest-neighbour recall\ncoords   coordinate (hard label, share, log odds, angle, angle - noise, split) x number of sampled answers\nblind    how much of the hidden state the angles determine, and the conditioning of the slice\nreaders  which answers: own angles, own hard answers, another model's answers (as in question embeddings), another model's state\n",
+ "models": [
+  "gemma3_4b",
+  "gptoss20b",
+  "llama31_8b",
+  "mistral7b",
+  "olmo3_7b",
+  "phi4mini",
+  "qwen25_7b",
+  "qwen3_8b"
+ ],
+ "weights": {
+  "all pairs": {
+   "own answers": {
+    "gemma3_4b": 0.1,
+    "gptoss20b": 0.1,
+    "llama31_8b": 0.1,
+    "mistral7b": 0.1,
+    "olmo3_7b": 0.1,
+    "phi4mini": 0.1,
+    "qwen25_7b": 0.1,
+    "qwen3_8b": 0.1
+   },
+   "own part": {
+    "gemma3_4b": 0.05,
+    "gptoss20b": 0.05,
+    "llama31_8b": 0.05,
+    "mistral7b": 0,
+    "olmo3_7b": 0,
+    "phi4mini": 0,
+    "qwen25_7b": 0,
+    "qwen3_8b": 0
+   }
+  },
+  "one kind": {
+   "own answers": {
+    "gemma3_4b": 0.1,
+    "gptoss20b": 0.05,
+    "llama31_8b": 0.1,
+    "mistral7b": 0.1,
+    "olmo3_7b": 0.1,
+    "phi4mini": 0.1,
+    "qwen25_7b": 0.1,
+    "qwen3_8b": 0.1
+   },
+   "own part": {
+    "gemma3_4b": 0.05,
+    "gptoss20b": 0.05,
+    "llama31_8b": 0.05,
+    "mistral7b": 0.05,
+    "olmo3_7b": 0.05,
+    "phi4mini": 0.05,
+    "qwen25_7b": 0.05,
+    "qwen3_8b": 0.05
+   }
+  }
+ },
+ "test": {
+  "all pairs": {
+   "mean": {
+    "seven open models": 0.8005,
+    "GreyBox alone": 0.6117,
+    "+ own answers": 0.8016,
+    "+ own part": 0.7999,
+    "+ own part of a wrong model": 0.8011,
+    "+ text (input)": 0.7982,
+    "+ text (replies)": 0.7999
+   },
+   "gain over seven open models": {
+    "+ own answers": [
+     0.0011,
+     0.0008,
+     0.0014,
+     "models above zero: 4"
+    ],
+    "+ own part": [
+     -0.0006,
+     -0.0007,
+     -0.0005,
+     "models above zero: 0"
+    ],
+    "+ own part of a wrong model": [
+     0.0006,
+     0.0005,
+     0.0007,
+     "models above zero: 2"
+    ],
+    "+ text (input)": [
+     -0.0022,
+     -0.0025,
+     -0.002,
+     "models above zero: 2"
+    ],
+    "+ text (replies)": [
+     -0.0005,
+     -0.0008,
+     -0.0002,
+     "models above zero: 3"
+    ]
+   },
+   "by model": {
+    "seven open models": {
+     "gemma3_4b": 0.8477,
+     "gptoss20b": 0.4935,
+     "llama31_8b": 0.8854,
+     "mistral7b": 0.7995,
+     "olmo3_7b": 0.8517,
+     "phi4mini": 0.8414,
+     "qwen25_7b": 0.8494,
+     "qwen3_8b": 0.8352
+    },
+    "GreyBox alone": {
+     "gemma3_4b": 0.5655,
+     "gptoss20b": 0.3889,
+     "llama31_8b": 0.7307,
+     "mistral7b": 0.6999,
+     "olmo3_7b": 0.5466,
+     "phi4mini": 0.5735,
+     "qwen25_7b": 0.7408,
+     "qwen3_8b": 0.648
+    },
+    "+ own answers": {
+     "gemma3_4b": 0.8408,
+     "gptoss20b": 0.4917,
+     "llama31_8b": 0.8917,
+     "mistral7b": 0.8087,
+     "olmo3_7b": 0.8464,
+     "phi4mini": 0.8391,
+     "qwen25_7b": 0.8586,
+     "qwen3_8b": 0.836
+    },
+    "+ own part": {
+     "gemma3_4b": 0.846,
+     "gptoss20b": 0.4919,
+     "llama31_8b": 0.884,
+     "mistral7b": 0.7995,
+     "olmo3_7b": 0.8517,
+     "phi4mini": 0.8414,
+     "qwen25_7b": 0.8494,
+     "qwen3_8b": 0.8352
+    },
+    "+ own part of a wrong model": {
+     "gemma3_4b": 0.8511,
+     "gptoss20b": 0.4954,
+     "llama31_8b": 0.8848,
+     "mistral7b": 0.7995,
+     "olmo3_7b": 0.8517,
+     "phi4mini": 0.8414,
+     "qwen25_7b": 0.8494,
+     "qwen3_8b": 0.8352
+    },
+    "+ text (input)": {
+     "gemma3_4b": 0.8459,
+     "gptoss20b": 0.4872,
+     "llama31_8b": 0.8826,
+     "mistral7b": 0.7983,
+     "olmo3_7b": 0.8465,
+     "phi4mini": 0.8369,
+     "qwen25_7b": 0.8517,
+     "qwen3_8b": 0.8367
+    },
+    "+ text (replies)": {
+     "gemma3_4b": 0.8531,
+     "gptoss20b": 0.4902,
+     "llama31_8b": 0.8849,
+     "mistral7b": 0.7951,
+     "olmo3_7b": 0.8489,
+     "phi4mini": 0.838,
+     "qwen25_7b": 0.8528,
+     "qwen3_8b": 0.8365
+    }
+   }
+  },
+  "one kind": {
+   "mean": {
+    "seven open models": 0.6211,
+    "GreyBox alone": 0.3112,
+    "+ own answers": 0.6278,
+    "+ own part": 0.6261,
+    "+ own part of a wrong model": 0.6152,
+    "+ text (input)": 0.6104,
+    "+ text (replies)": 0.6167
+   },
+   "gain over seven open models": {
+    "+ own answers": [
+     0.0067,
+     0.0047,
+     0.0092,
+     "models above zero: 6"
+    ],
+    "+ own part": [
+     0.0051,
+     0.0036,
+     0.0067,
+     "models above zero: 7"
+    ],
+    "+ own part of a wrong model": [
+     -0.0058,
+     -0.007,
+     -0.0048,
+     "models above zero: 0"
+    ],
+    "+ text (input)": [
+     -0.0106,
+     -0.0129,
+     -0.0081,
+     "models above zero: 2"
+    ],
+    "+ text (replies)": [
+     -0.0043,
+     -0.0067,
+     -0.002,
+     "models above zero: 2"
+    ]
+   },
+   "by model": {
+    "seven open models": {
+     "gemma3_4b": 0.6882,
+     "gptoss20b": 0.3734,
+     "llama31_8b": 0.6827,
+     "mistral7b": 0.4904,
+     "olmo3_7b": 0.6609,
+     "phi4mini": 0.6475,
+     "qwen25_7b": 0.7172,
+     "qwen3_8b": 0.7082
+    },
+    "GreyBox alone": {
+     "gemma3_4b": 0.3608,
+     "gptoss20b": 0.1682,
+     "llama31_8b": 0.4058,
+     "mistral7b": 0.2622,
+     "olmo3_7b": 0.3141,
+     "phi4mini": 0.2414,
+     "qwen25_7b": 0.3694,
+     "qwen3_8b": 0.3677
+    },
+    "+ own answers": {
+     "gemma3_4b": 0.7006,
+     "gptoss20b": 0.3744,
+     "llama31_8b": 0.698,
+     "mistral7b": 0.4806,
+     "olmo3_7b": 0.664,
+     "phi4mini": 0.646,
+     "qwen25_7b": 0.727,
+     "qwen3_8b": 0.7316
+    },
+    "+ own part": {
+     "gemma3_4b": 0.6928,
+     "gptoss20b": 0.3732,
+     "llama31_8b": 0.6929,
+     "mistral7b": 0.4921,
+     "olmo3_7b": 0.6711,
+     "phi4mini": 0.6512,
+     "qwen25_7b": 0.7203,
+     "qwen3_8b": 0.7153
+    },
+    "+ own part of a wrong model": {
+     "gemma3_4b": 0.6761,
+     "gptoss20b": 0.3694,
+     "llama31_8b": 0.6817,
+     "mistral7b": 0.4779,
+     "olmo3_7b": 0.6597,
+     "phi4mini": 0.6451,
+     "qwen25_7b": 0.708,
+     "qwen3_8b": 0.7039
+    },
+    "+ text (input)": {
+     "gemma3_4b": 0.6676,
+     "gptoss20b": 0.3785,
+     "llama31_8b": 0.6625,
+     "mistral7b": 0.504,
+     "olmo3_7b": 0.6473,
+     "phi4mini": 0.6365,
+     "qwen25_7b": 0.6939,
+     "qwen3_8b": 0.6931
+    },
+    "+ text (replies)": {
+     "gemma3_4b": 0.6876,
+     "gptoss20b": 0.3745,
+     "llama31_8b": 0.6794,
+     "mistral7b": 0.4921,
+     "olmo3_7b": 0.6567,
+     "phi4mini": 0.6397,
+     "qwen25_7b": 0.7034,
+     "qwen3_8b": 0.7007
+    }
+   }
+  }
+ },
+ "fresh": {
+  "all pairs": {
+   "mean": {
+    "seven open models": 0.7065,
+    "GreyBox alone": 0.4881,
+    "+ own answers": 0.7089,
+    "+ own part": 0.7058,
+    "+ own part of a wrong model": 0.7067,
+    "+ text (input)": 0.7045,
+    "+ text (replies)": 0.7066
+   },
+   "gain over seven open models": {
+    "+ own answers": [
+     0.0024,
+     0.0018,
+     0.003,
+     "models above zero: 4"
+    ],
+    "+ own part": [
+     -0.0007,
+     -0.0009,
+     -0.0006,
+     "models above zero: 0"
+    ],
+    "+ own part of a wrong model": [
+     0.0001,
+     0.0,
+     0.0003,
+     "models above zero: 2"
+    ],
+    "+ text (input)": [
+     -0.0021,
+     -0.0023,
+     -0.0019,
+     "models above zero: 2"
+    ],
+    "+ text (replies)": [
+     0.0001,
+     -0.0003,
+     0.0005,
+     "models above zero: 3"
+    ]
+   },
+   "by model": {
+    "seven open models": {
+     "gemma3_4b": 0.7202,
+     "gptoss20b": 0.323,
+     "llama31_8b": 0.82,
+     "mistral7b": 0.5738,
+     "olmo3_7b": 0.7791,
+     "phi4mini": 0.8025,
+     "qwen25_7b": 0.8362,
+     "qwen3_8b": 0.7976
+    },
+    "GreyBox alone": {
+     "gemma3_4b": 0.346,
+     "gptoss20b": 0.2198,
+     "llama31_8b": 0.6429,
+     "mistral7b": 0.5354,
+     "olmo3_7b": 0.478,
+     "phi4mini": 0.4344,
+     "qwen25_7b": 0.6382,
+     "qwen3_8b": 0.6105
+    },
+    "+ own answers": {
+     "gemma3_4b": 0.7091,
+     "gptoss20b": 0.3206,
+     "llama31_8b": 0.8294,
+     "mistral7b": 0.5872,
+     "olmo3_7b": 0.7775,
+     "phi4mini": 0.796,
+     "qwen25_7b": 0.8448,
+     "qwen3_8b": 0.8068
+    },
+    "+ own part": {
+     "gemma3_4b": 0.7169,
+     "gptoss20b": 0.3214,
+     "llama31_8b": 0.8192,
+     "mistral7b": 0.5738,
+     "olmo3_7b": 0.7791,
+     "phi4mini": 0.8025,
+     "qwen25_7b": 0.8362,
+     "qwen3_8b": 0.7976
+    },
+    "+ own part of a wrong model": {
+     "gemma3_4b": 0.7216,
+     "gptoss20b": 0.323,
+     "llama31_8b": 0.8197,
+     "mistral7b": 0.5738,
+     "olmo3_7b": 0.7791,
+     "phi4mini": 0.8025,
+     "qwen25_7b": 0.8362,
+     "qwen3_8b": 0.7976
+    },
+    "+ text (input)": {
+     "gemma3_4b": 0.7175,
+     "gptoss20b": 0.3273,
+     "llama31_8b": 0.8145,
+     "mistral7b": 0.5754,
+     "olmo3_7b": 0.776,
+     "phi4mini": 0.7968,
+     "qwen25_7b": 0.8326,
+     "qwen3_8b": 0.7958
+    },
+    "+ text (replies)": {
+     "gemma3_4b": 0.7297,
+     "gptoss20b": 0.3177,
+     "llama31_8b": 0.8193,
+     "mistral7b": 0.5735,
+     "olmo3_7b": 0.7799,
+     "phi4mini": 0.8005,
+     "qwen25_7b": 0.8328,
+     "qwen3_8b": 0.7997
+    }
+   }
+  },
+  "one kind": {
+   "mean": {
+    "seven open models": 0.6367,
+    "GreyBox alone": 0.3359,
+    "+ own answers": 0.6386,
+    "+ own part": 0.6387,
+    "+ own part of a wrong model": 0.6306,
+    "+ text (input)": 0.6221,
+    "+ text (replies)": 0.6334
+   },
+   "gain over seven open models": {
+    "+ own answers": [
+     0.0018,
+     -0.0026,
+     0.0064,
+     "models above zero: 5"
+    ],
+    "+ own part": [
+     0.002,
+     0.0,
+     0.004,
+     "models above zero: 6"
+    ],
+    "+ own part of a wrong model": [
+     -0.0062,
+     -0.0081,
+     -0.0041,
+     "models above zero: 0"
+    ],
+    "+ text (input)": [
+     -0.0147,
+     -0.0201,
+     -0.0107,
+     "models above zero: 0"
+    ],
+    "+ text (replies)": [
+     -0.0033,
+     -0.0065,
+     0.0006,
+     "models above zero: 2"
+    ]
+   },
+   "by model": {
+    "seven open models": {
+     "gemma3_4b": 0.7033,
+     "gptoss20b": 0.4008,
+     "llama31_8b": 0.7033,
+     "mistral7b": 0.4941,
+     "olmo3_7b": 0.6853,
+     "phi4mini": 0.6704,
+     "qwen25_7b": 0.7226,
+     "qwen3_8b": 0.7141
+    },
+    "GreyBox alone": {
+     "gemma3_4b": 0.3758,
+     "gptoss20b": 0.174,
+     "llama31_8b": 0.4167,
+     "mistral7b": 0.2886,
+     "olmo3_7b": 0.3258,
+     "phi4mini": 0.3182,
+     "qwen25_7b": 0.3985,
+     "qwen3_8b": 0.3896
+    },
+    "+ own answers": {
+     "gemma3_4b": 0.7153,
+     "gptoss20b": 0.4009,
+     "llama31_8b": 0.7091,
+     "mistral7b": 0.4884,
+     "olmo3_7b": 0.6685,
+     "phi4mini": 0.6691,
+     "qwen25_7b": 0.7291,
+     "qwen3_8b": 0.7282
+    },
+    "+ own part": {
+     "gemma3_4b": 0.7081,
+     "gptoss20b": 0.3961,
+     "llama31_8b": 0.7095,
+     "mistral7b": 0.4949,
+     "olmo3_7b": 0.6853,
+     "phi4mini": 0.6744,
+     "qwen25_7b": 0.7239,
+     "qwen3_8b": 0.7174
+    },
+    "+ own part of a wrong model": {
+     "gemma3_4b": 0.6941,
+     "gptoss20b": 0.3966,
+     "llama31_8b": 0.7005,
+     "mistral7b": 0.4838,
+     "olmo3_7b": 0.6817,
+     "phi4mini": 0.6664,
+     "qwen25_7b": 0.7142,
+     "qwen3_8b": 0.7071
+    },
+    "+ text (input)": {
+     "gemma3_4b": 0.6856,
+     "gptoss20b": 0.3958,
+     "llama31_8b": 0.6861,
+     "mistral7b": 0.4929,
+     "olmo3_7b": 0.6605,
+     "phi4mini": 0.6616,
+     "qwen25_7b": 0.7065,
+     "qwen3_8b": 0.6874
+    },
+    "+ text (replies)": {
+     "gemma3_4b": 0.7111,
+     "gptoss20b": 0.3977,
+     "llama31_8b": 0.7047,
+     "mistral7b": 0.4881,
+     "olmo3_7b": 0.6826,
+     "phi4mini": 0.6688,
+     "qwen25_7b": 0.7196,
+     "qwen3_8b": 0.6951
+    }
+   }
+  }
+ }
+}
