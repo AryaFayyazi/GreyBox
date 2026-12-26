@@ -1,0 +1,47 @@
+{
+ "note": "Checks asked for by an outside reader of the draft (exploratory: stored data, test inputs already used). No new model output.\n  python scripts/289_geometry_checks_exploratory.py part=<name>   -> results/t1/checks/<name>.json\nmatrix   answers of model a against hidden states of model b (8 x 8), on both input sets; the same after the shared part is removed with SYMMETRIC controls\nkinds    agreement inside each kind alone, macro mean; and without the questions that name a kind\nknn      nearest-neighbour recall\ncoords   coordinate (hard label, share, log odds, angle, angle - noise, split) x number of sampled answers\nblind    how much of the hidden state the angles determine, and the conditioning of the slice\nreaders  which answers: own angles, own hard answers, another model's answers (as in question embeddings), another model's state\n",
+ "test": {
+  "best layer, all pairs": {
+   "plain": 0.6118,
+   "subtracted": 0.6117,
+   "largest change of a model": 0.0002
+  },
+  "best layer, one kind": {
+   "plain": 0.3149,
+   "subtracted": 0.3112,
+   "largest change of a model": 0.0258
+  },
+  "six depths, all pairs": {
+   "plain": 0.474,
+   "subtracted": 0.474,
+   "largest change of a model": 0.0002
+  },
+  "six depths, one kind": {
+   "plain": 0.3161,
+   "subtracted": 0.3123,
+   "largest change of a model": 0.0205
+  }
+ },
+ "fresh": {
+  "best layer, all pairs": {
+   "plain": 0.4882,
+   "subtracted": 0.4881,
+   "largest change of a model": 0.0002
+  },
+  "best layer, one kind": {
+   "plain": 0.3398,
+   "subtracted": 0.3359,
+   "largest change of a model": 0.0119
+  },
+  "six depths, all pairs": {
+   "plain": 0.3737,
+   "subtracted": 0.3737,
+   "largest change of a model": 0.0001
+  },
+  "six depths, one kind": {
+   "plain": 0.3269,
+   "subtracted": 0.3221,
+   "largest change of a model": 0.0127
+  }
+ }
+}

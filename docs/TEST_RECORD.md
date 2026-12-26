@@ -529,3 +529,12 @@ Plan docs/prereg_G105_self_check_32.md, published before the read; `results/t1/g
 - **Forecasts of open agents at the same step.** GreyBox .80, judge of the transcript .62 (+.18 [.07, .28]), the agent as its own judge .72 (+.08 [-.02, .16]). The step number alone has .59 across steps.
 - **Do the answers of the target add to the hidden states of seven other open models?** Weight chosen on the other models only. Test inputs, all pairs: .8005 to .8016. Inside one kind: +.007 [.005, .009]. **Fresh inputs, inside one kind: +.002 [-.003, .006], not confirmed.** The seven open models remain the better map of the layout.
 - **Noise subtraction with four answers.** On Claude the agreement with the open models is .53 without the subtraction and .50 with it. An earlier text said that the subtraction changes no result; this holds for eight answers only.
+
+## Plain distance for Claude (computed 2026-12-26; written 2026-12-26 12:21 PST; exploratory, stored data, no new model output)
+`scripts/372_review_checks_claude.py`, `scripts/373_plain_distance_everywhere.py`, `results/t1/checks/review_claude.json`, `results/t1/checks/plain_distance.json`.
+- **Why.** The Claude numbers used a distance from which the expected sampling noise was subtracted. With four answers per question this lowers the agreement. The paper now uses the plain distance of its algorithm everywhere. This choice was made after the data had been seen; the old values stay here and in the appendix of the paper.
+- **Claude, 200 fresh inputs, mean of eight open models.** Plain: .53, gain over the best of five embeddings +.24 [.20, .29] (7 of 8 models). With subtraction: .50 and +.21 [.15, .27].
+- **Six known kinds:** plain +.36 [.31, .41] (8 of 8). **Four new kinds:** plain +.11 [.05, .16] (6 of 8); with subtraction +.02 [-.06, .10].
+- **Eight questions chosen on seven open models, answered by Claude, against the eighth model:** .50; all 88 questions .53; random eight .30.
+- **A label with the kind of input at the six depths:** .560 on the test inputs (GreyBox .474, ahead on 1 of 8 models), .404 on the fresh inputs (GreyBox .374, ahead on 3 of 8).
+- **Open models.** Over all pairs the two distances differ by at most .0002. Inside one kind the mean changes by about .004, for one model by at most .026.

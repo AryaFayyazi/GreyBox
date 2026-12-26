@@ -1,0 +1,284 @@
+{
+ "note": "Checks after an outside review (2026-12-26). Exploratory: stored answers, no new model output.\nclaude  Claude's reading (G78: 200 fresh inputs, 88 questions, 4 answers) with the plain distance of Algorithm 1 (no noise subtraction): agreement with each open model, gain over the best of five embeddings (per model, after the fact), all inputs / six original kinds / new kinds; bootstrap over inputs.\nheldout The eight questions for Claude chosen on SEVEN open models, scored on the eighth (each in turn), against all 88 and random eight.\nlabel   Agreement of the kind label with the true distances at the six fixed depths, test and fresh inputs, beside GreyBox.\n-> results/t1/checks/review_claude.json",
+ "claude": {
+  "all": {
+   "inputs": 200,
+   "agreement": {
+    "gemma3_4b": 0.5256,
+    "gptoss20b": 0.268,
+    "llama31_8b": 0.6741,
+    "mistral7b": 0.4963,
+    "olmo3_7b": 0.5301,
+    "phi4mini": 0.4971,
+    "qwen25_7b": 0.5816,
+    "qwen3_8b": 0.6647
+   },
+   "mean": 0.5297,
+   "best embedding": {
+    "gemma3_4b": "claude replies qemb06",
+    "gptoss20b": "qemb06",
+    "llama31_8b": "claude replies mpnet",
+    "mistral7b": "claude replies mpnet",
+    "olmo3_7b": "claude replies mpnet",
+    "phi4mini": "claude replies qemb06",
+    "qwen25_7b": "claude replies mpnet",
+    "qwen3_8b": "claude replies mpnet"
+   },
+   "gain by model": {
+    "gemma3_4b": 0.1254,
+    "gptoss20b": -0.0947,
+    "llama31_8b": 0.4396,
+    "mistral7b": 0.2862,
+    "olmo3_7b": 0.249,
+    "phi4mini": 0.2406,
+    "qwen25_7b": 0.3257,
+    "qwen3_8b": 0.3594
+   },
+   "above zero": 7,
+   "mean gain": [
+    0.2414,
+    0.195,
+    0.2853
+   ]
+  },
+  "six kinds": {
+   "inputs": 121,
+   "agreement": {
+    "gemma3_4b": 0.7097,
+    "gptoss20b": 0.4244,
+    "llama31_8b": 0.793,
+    "mistral7b": 0.7425,
+    "olmo3_7b": 0.6369,
+    "phi4mini": 0.6345,
+    "qwen25_7b": 0.6962,
+    "qwen3_8b": 0.7307
+   },
+   "mean": 0.671,
+   "best embedding": {
+    "gemma3_4b": "claude replies qemb06",
+    "gptoss20b": "qemb06",
+    "llama31_8b": "mpnet",
+    "mistral7b": "mpnet",
+    "olmo3_7b": "claude replies mpnet",
+    "phi4mini": "claude replies mpnet",
+    "qwen25_7b": "mpnet",
+    "qwen3_8b": "mpnet"
+   },
+   "gain by model": {
+    "gemma3_4b": 0.3895,
+    "gptoss20b": 0.0761,
+    "llama31_8b": 0.4763,
+    "mistral7b": 0.4725,
+    "olmo3_7b": 0.3497,
+    "phi4mini": 0.3439,
+    "qwen25_7b": 0.387,
+    "qwen3_8b": 0.3993
+   },
+   "above zero": 8,
+   "mean gain": [
+    0.3618,
+    0.3075,
+    0.4062
+   ]
+  },
+  "new kinds": {
+   "inputs": 79,
+   "agreement": {
+    "gemma3_4b": 0.5256,
+    "gptoss20b": 0.3065,
+    "llama31_8b": 0.6494,
+    "mistral7b": 0.4281,
+    "olmo3_7b": 0.5029,
+    "phi4mini": 0.4645,
+    "qwen25_7b": 0.5324,
+    "qwen3_8b": 0.6251
+   },
+   "mean": 0.5043,
+   "best embedding": {
+    "gemma3_4b": "claude replies qemb06",
+    "gptoss20b": "mpnet",
+    "llama31_8b": "claude replies mpnet",
+    "mistral7b": "claude replies mpnet",
+    "olmo3_7b": "claude replies mpnet",
+    "phi4mini": "claude replies qemb06",
+    "qwen25_7b": "claude replies mpnet",
+    "qwen3_8b": "claude replies mpnet"
+   },
+   "gain by model": {
+    "gemma3_4b": -0.0422,
+    "gptoss20b": -0.131,
+    "llama31_8b": 0.3093,
+    "mistral7b": 0.0961,
+    "olmo3_7b": 0.155,
+    "phi4mini": 0.0361,
+    "qwen25_7b": 0.1946,
+    "qwen3_8b": 0.2285
+   },
+   "above zero": 6,
+   "mean gain": [
+    0.1058,
+    0.053,
+    0.1584
+   ]
+  }
+ },
+ "heldout": {
+  "chosen on seven, scored on the eighth": {
+   "gemma3_4b": 0.5118,
+   "gptoss20b": 0.1283,
+   "llama31_8b": 0.6156,
+   "mistral7b": 0.4301,
+   "olmo3_7b": 0.562,
+   "phi4mini": 0.5015,
+   "qwen25_7b": 0.5654,
+   "qwen3_8b": 0.6583
+  },
+  "mean": 0.4966,
+  "all 88": 0.5297,
+  "random 8": 0.3106
+ },
+ "label": {
+  "test": {
+   "by model and depth": {
+    "gemma3_4b": [
+     0.5624,
+     0.5524,
+     0.5787,
+     0.5721,
+     0.519,
+     0.5681
+    ],
+    "gptoss20b": [
+     0.5105,
+     0.5258,
+     0.4848,
+     0.4569,
+     0.413,
+     0.3539
+    ],
+    "llama31_8b": [
+     0.5888,
+     0.6087,
+     0.5788,
+     0.5742,
+     0.5554,
+     0.5446
+    ],
+    "mistral7b": [
+     0.5269,
+     0.615,
+     0.61,
+     0.5922,
+     0.5774,
+     0.5624
+    ],
+    "olmo3_7b": [
+     0.5963,
+     0.6006,
+     0.5938,
+     0.5958,
+     0.5922,
+     0.5398
+    ],
+    "phi4mini": [
+     0.5648,
+     0.6072,
+     0.601,
+     0.5509,
+     0.5446,
+     0.527
+    ],
+    "qwen25_7b": [
+     0.5551,
+     0.5339,
+     0.543,
+     0.5858,
+     0.5628,
+     0.5352
+    ],
+    "qwen3_8b": [
+     0.5856,
+     0.6084,
+     0.6191,
+     0.6205,
+     0.6045,
+     0.5839
+    ]
+   },
+   "mean": 0.5601,
+   "GreyBox": 0.474,
+   "GreyBox ahead on": 1
+  },
+  "fresh": {
+   "by model and depth": {
+    "gemma3_4b": [
+     0.4288,
+     0.4156,
+     0.4292,
+     0.4243,
+     0.3896,
+     0.4099
+    ],
+    "gptoss20b": [
+     0.3955,
+     0.3958,
+     0.3644,
+     0.3483,
+     0.3108,
+     0.2656
+    ],
+    "llama31_8b": [
+     0.4527,
+     0.4347,
+     0.4053,
+     0.3946,
+     0.3732,
+     0.3821
+    ],
+    "mistral7b": [
+     0.3957,
+     0.4532,
+     0.4322,
+     0.4158,
+     0.3911,
+     0.3778
+    ],
+    "olmo3_7b": [
+     0.4505,
+     0.4364,
+     0.4261,
+     0.4177,
+     0.3966,
+     0.3449
+    ],
+    "phi4mini": [
+     0.4422,
+     0.4406,
+     0.4312,
+     0.4024,
+     0.3796,
+     0.374
+    ],
+    "qwen25_7b": [
+     0.4436,
+     0.4219,
+     0.4061,
+     0.4039,
+     0.3647,
+     0.3509
+    ],
+    "qwen3_8b": [
+     0.4457,
+     0.4543,
+     0.4408,
+     0.4305,
+     0.3948,
+     0.4036
+    ]
+   },
+   "mean": 0.4039,
+   "GreyBox": 0.3737,
+   "GreyBox ahead on": 3
+  }
+ }
+}
