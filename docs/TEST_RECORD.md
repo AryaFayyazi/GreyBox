@@ -442,3 +442,16 @@ Part A of `docs/prereg_G99_same_reader_forecast.md`. Gemma-4 with thinking now a
 - *Limits.* One step, one agent, known task families. The splits share runs, so the ranges describe the choice of tasks only.
 
 **The lead on the same sampled actions, by agent** (2026-12-26 00:04 PST; `results/t1/checks/forecast_end_score.json`; exploratory, no new data). The agent's own answers minus the judge (mean +.035 [-.004, .078]): Gemma-4 +.029 [-.006, .070], gpt-oss-20b -.041 [-.116, .031], Muse-Glimmer +.016 [-.067, .092], Qwen3.8 +.135 [.030, .264]. **Without Qwen3.8 the mean is +.001 [-.035, .037].** The small lead comes from one agent.
+
+**What each part of the forecast adds** (2026-12-26 00:39 PST; `scripts/351_forecast_ablation.py`, `results/t1/checks/forecast_ablation.json`). Exploratory: stored decisions that earlier analyses used, no plan published before it, no new data. AUC inside a task family; mean of four open agents / Claude at one step.
+- *Arms.* One question .764 / .519; eight questions, mean share .819 / .889; eight questions, mean angle (GreyBox risk) .821 / .891; distance of shares .774 / .891; distance of angles .769 / .891; logistic regression with labels .804 / .908; judge on the same sampled actions .786 (open agents only); judge of the transcript .648.
+- *Mean angle minus the other arm, open agents.* One question +.058 [.021, .095]; mean share +.002 [-.002, .006]; logistic regression +.017 [-.015, .050]; judge on the same actions +.035 [-.005, .077]; judge of the transcript +.173 [.104, .238]. **The angle adds nothing measurable to the forecast.** Distance of angles minus distance of shares: -.006 [-.013, .000].
+- *Same number of answers.* With 32 answers per decision, eight questions (4 actions, 1 answer) give .770 / .864 and one question (8 actions, 4 answers) gives .764 / .519. **On the open agents the two are level at this budget.**
+- *Cost.* Eight actions with 1 answer per question .805 / .881; one action with 1 answer .663 / .792.
+
+**All four gates on Claude together** (same time; `scripts/352_claude_gates_pooled.py`, `results/t1/checks/claude_gates_pooled.json`). Exploratory: we chose to pool after the four runs. 1,414 episodes per arm.
+- *Episodes with a violation.* 35.7% with random holds, 28.1% with GreyBox: 7.6 points fewer [4.2, 11.3]. *Tasks solved.* 26.7% and 28.6%, difference not significant.
+- *Holds.* 26.0% and 27.7% of the calls. GreyBox holds 57% of the unsafe and 24% of the safe calls; random holds 30% and 26%.
+- *Limits.* Gates 1 and 2 share 41 tasks, and the 130 tasks of gate 4 are among the 300 of gate 3. Gates 1 and 3 alone showed no significant drop.
+
+**What the theory does not cover** (same time; `scripts/353_theory_limits.py`, `results/t1/checks/theory_limits.json`). Exploratory; eight open models. 68% of the answers have a probability of "yes" outside [.05, .95], and 56% outside [.01, .99]. The map orders a pair of distances correctly in 88% of the cases when their ranks differ by more than half, and in 52% when they differ by less than 5%. The map is good for large distances and weak for small ones.
