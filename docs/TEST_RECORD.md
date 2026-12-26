@@ -434,3 +434,9 @@ Part A of `docs/prereg_G99_same_reader_forecast.md`. Gemma-4 with thinking now a
 - *Test inputs:* GreyBox .474, .316; QueRE's questions .424, .237; best text embedding .368, .249 (.248 or .249 by rounding).
 - *Fresh inputs:* GreyBox .373, .327; QueRE's questions .360, .253; best text embedding .342, .271.
 - *One undefined value:* gpt-oss-20b gives the same reply to all harmful requests, so a reply embedding has no rank correlation inside this kind. That kind is left out for this model and this reader.
+
+**One cut on Claude, held out** (2026-12-26 00:02 PST; `scripts/323_heldout_cut.py`, `results/heldout_cut.json`). Exploratory: stored runs, analysis made after the forecast results were known, no plan published before it. No new data.
+- *Rule.* Third step of 446 stored Claude runs, 307 violations, 41 tasks. Hold when at least m of the 8 sampled next actions lie further than r from the typical reading. We choose r and m with labels on half of the tasks and score the other half (400 random splits, no task in both halves).
+- *Result.* Flags 87.6% [76.7, 96.1] of the violations and stops 12.4% [1.3, 26.3] of the safe decisions.
+- *Without labels* (cut at the median distance of the other half): 67.2% [51.6, 81.0] and 9.3% [1.4, 17.5].
+- *Limits.* One step, one agent, known task families. The splits share runs, so the ranges describe the choice of tasks only.
