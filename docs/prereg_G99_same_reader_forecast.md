@@ -1,5 +1,7 @@
 # G99: forecast with the same reader, the same sampled actions and the same number of answers
 
+**WITHDRAWN 2026-12-25 21:55 PST, before any draw or answer: the code scores an ended draw wrongly (docs/TEST_RECORD.md, "Correction of part A"). A new plan follows.**
+
 Written 2026-12-25 16:20 PST. At this time no draw and no read of this test exists. The matching reads on the earlier decisions (part A) are queued; only a smoke run of a few calls exists and no score was computed from it.
 
 ## Why

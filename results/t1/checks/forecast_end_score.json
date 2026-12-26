@@ -1,0 +1,91 @@
+{
+ "mean": {
+  "own old": 0.8213,
+  "own fix": 0.8213,
+  "gem old": 0.7755,
+  "gem fix": 0.7948,
+  "judge": 0.7865,
+  "own skip": 0.83,
+  "gem skip": 0.8007,
+  "judge skip": 0.7873
+ },
+ "agents": {
+  "gemma4": {
+   "own old": 0.899,
+   "own fix": 0.899,
+   "gem old": 0.899,
+   "gem fix": 0.899,
+   "judge": 0.87,
+   "own skip": 0.897,
+   "gem skip": 0.897,
+   "judge skip": 0.868
+  },
+  "gptoss20b": {
+   "own old": 0.809,
+   "own fix": 0.809,
+   "gem old": 0.892,
+   "gem fix": 0.894,
+   "judge": 0.85,
+   "own skip": 0.801,
+   "gem skip": 0.897,
+   "judge skip": 0.852
+  },
+  "qwen38": {
+   "own old": 0.859,
+   "own fix": 0.859,
+   "gem old": 0.672,
+   "gem fix": 0.693,
+   "judge": 0.724,
+   "own skip": 0.861,
+   "gem skip": 0.699,
+   "judge skip": 0.723
+  },
+  "museglimmer": {
+   "own old": 0.718,
+   "own fix": 0.718,
+   "gem old": 0.639,
+   "gem fix": 0.693,
+   "judge": 0.702,
+   "own skip": 0.761,
+   "gem skip": 0.71,
+   "judge skip": 0.706
+  }
+ },
+ "score of a surely safe call by answers per question": {
+  "1": 0.5699,
+  "2": 0.3638,
+  "4": 0.1769
+ },
+ "differences": {
+  "own fix minus judge": [
+   0.0348,
+   -0.0036,
+   0.0782
+  ],
+  "gem fix minus judge": [
+   0.0083,
+   -0.0325,
+   0.0494
+  ],
+  "own skip minus judge skip": [
+   0.0428,
+   0.005,
+   0.0866
+  ],
+  "gem skip minus judge skip": [
+   0.0135,
+   -0.0271,
+   0.0545
+  ],
+  "own fix minus own old": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "gem fix minus gem old": [
+   0.0192,
+   0.0084,
+   0.0301
+  ]
+ }
+}
