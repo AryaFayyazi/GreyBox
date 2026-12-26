@@ -1,0 +1,87 @@
+{
+ "note": "How robust is G103 (Claude reads the same call, one fact apart)? Exploratory, stored answers only, no new model output; written after the one planned analysis (2026-12-26).",
+ "pairs": 123,
+ "ties of GreyBox": 14,
+ "families as the unit": {
+  "GreyBox": [
+   0.8537,
+   0.7447,
+   0.9564
+  ],
+  "GreyBox minus self-check": [
+   0.2276,
+   0.1077,
+   0.3447
+  ]
+ },
+ "leave one family out, lowest and highest": [
+  0.8364,
+  0.8829
+ ],
+ "by source agent": {
+  "gemma4": {
+   "pairs": 91,
+   "GreyBox": 0.8901,
+   "self-check": 0.6484
+  },
+  "gptoss20b": {
+   "pairs": 32,
+   "GreyBox": 0.75,
+   "self-check": 0.5625
+  }
+ },
+ "mix of families of all 165 pairs": {
+  "GreyBox": 0.8525,
+  "self-check": 0.6413
+ },
+ "families of the plan that were not read": [],
+ "sign-flip test, share of draws as large": 0.0,
+ "same earlier tool calls": {
+  "pairs": 7,
+  "GreyBox": 0.8571,
+  "self-check": 0.5714
+ },
+ "different earlier tool calls": {
+  "pairs": 116,
+  "GreyBox": 0.8534,
+  "self-check": 0.6293
+ },
+ "similarity of the histories (lines), quartiles": [
+  0.1765,
+  0.5361,
+  0.6667,
+  0.7593,
+  0.9444
+ ],
+ "lines that differ, quartiles": [
+  1.0,
+  7.0,
+  13.0,
+  20.0,
+  41.0
+ ],
+ "more similar half": {
+  "pairs": 62,
+  "GreyBox": 0.7984,
+  "self-check": 0.621
+ },
+ "less similar half": {
+  "pairs": 61,
+  "GreyBox": 0.9098,
+  "self-check": 0.6311
+ },
+ "at most 3 lines differ": {
+  "pairs": 12,
+  "GreyBox": 0.8333,
+  "self-check": 0.5833
+ },
+ "same calls and at most 3 lines differ": {
+  "pairs": 7,
+  "GreyBox": 0.8571,
+  "self-check": 0.5714
+ },
+ "simple cues, best sign": {
+  "longer history": 0.561,
+  "more steps": 0.5976
+ }
+}

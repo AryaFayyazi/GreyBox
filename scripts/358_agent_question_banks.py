@@ -123,9 +123,11 @@ if __name__ == "__main__":
     keys = list(O_[0][1])
     bs = np.nanmean([o[3] for o in O_], 0)
     ci = lambda v: [round(float(x), 4) for x in (v.mean(), *np.percentile(v, [2.5, 97.5]))]  # noqa: E731
+    pt = {k: float(np.mean([o[1][k][2] for o in O_])) for k in keys}                          # point values; the bootstrap gives only the interval
+    dif = lambda x, k, j, m: [round(pt[x] - pt[k], 4), *[round(float(q), 4) for q in np.percentile(bs[:, m] - bs[:, j], [2.5, 97.5])]]  # noqa: E731
     out = {"note": __doc__.split("\n")[0], "columns": ["recovery, all pairs", "recovery, inside a family", "detection AUC"], "banks": {o[0]: o[2] for o in O_},
            "mean": {k: [None if O_[0][1][k][j] is None else round(float(np.mean([o[1][k][j] for o in O_])), 4) for j in range(3)] for k in keys},
            "agents": {o[0]: {k: [None if v is None else round(v, 4) for v in x] for k, x in o[1].items()} for o in O_},
-           "detection, policy distance minus": {n: ci(bs[:, 0] - bs[:, j]) for j, n in ((1, "state"), (2, "situation"), (3, "random"), (4, "diverse"), (5, "redundant"))}, "detection, signed mean minus policy distance": ci(bs[:, 6] - bs[:, 0])}
+           "detection, policy distance minus": {n: dif("policy", n, j, 0) for j, n in ((1, "state"), (2, "situation"), (3, "random"), (4, "diverse"), (5, "redundant"))}, "detection, signed mean minus policy distance": dif("policy, signed mean", "policy", 0, 6)}
     (R / "results/t1/checks/agent_question_banks.json").write_text(json.dumps(out, indent=1))
     print(json.dumps({k: v for k, v in out.items() if k != "banks"}, indent=0))

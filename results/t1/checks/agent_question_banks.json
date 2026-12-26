@@ -557,33 +557,33 @@
  },
  "detection, policy distance minus": {
   "state": [
-   0.3884,
+   0.4146,
    0.2319,
    0.5501
   ],
   "situation": [
-   0.3197,
+   0.334,
    0.2235,
    0.4201
   ],
   "random": [
-   0.2346,
+   0.2506,
    0.1493,
    0.3164
   ],
   "diverse": [
-   0.2487,
+   0.2846,
    0.0815,
    0.4203
   ],
   "redundant": [
-   0.1874,
+   0.2043,
    0.044,
    0.3423
   ]
  },
  "detection, signed mean minus policy distance": [
-  0.0449,
+  0.0415,
   -0.0109,
   0.1215
  ]

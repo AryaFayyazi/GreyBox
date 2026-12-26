@@ -1,0 +1,19 @@
+{
+ "gemma4": [
+  "xm_gemma4_core24b_minus",
+  "xm_gemma4_core24b_minus2345",
+  "xm_gemma4_core24b_minus6789",
+  "xm_gemma4_core24b_minus10111213",
+  "gb_gemma4_core24b_minus40414243",
+  "xm_gemma4_core24b_plus",
+  "gb_gemma4_core24b_plus4041"
+ ],
+ "gptoss20b": [
+  "xm_gptoss20b_core24b_minus",
+  "xm_gptoss20b_core24b_minus2345",
+  "xm_gptoss20b_core24b_minus6789",
+  "xm_gptoss20b_core24b_minus10111213",
+  "xm_gptoss20b_core24b_plus",
+  "xm_gptoss20b_core24b_plus2345"
+ ]
+}
