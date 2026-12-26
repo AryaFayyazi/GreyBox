@@ -507,3 +507,13 @@ Plan docs/prereg_G104_exact_twins.md, published before the read; `results/t1/g10
 - *Claude (G103, 123 pairs).* GreyBox with 4 answers in total .763 [.727, .798], self-check with 4 answers .626: **+.137 [.100, .176] at equal numbers.** With 8 answers .841. On 92 of the 123 pairs Claude's answers to the one question are the same in both versions.
 - *Open agents (G86, 247 pairs).* GreyBox with 4 answers .783, self-check .797: **level, -.013 [-.043, .018].** With 8 answers +.040 [.006, .073].
 - *So* on Claude the lead over one question does not come from more answers; on the two open agents this is not shown (G105 tests 32 against 32).
+
+## G105: the self-check with 32 answers on the G104 pairs (analysed 2026-12-26 10:44 PST)
+Plan docs/prereg_G105_self_check_32.md, published before the read; `results/t1/g105_self_check_32.json`.
+- **The endpoint holds, by a small margin.** GreyBox .899, self-check with 32 answers .865 [.836, .891]: difference +.034 [.003, .065]. Gemma-4 .926 / .902, gpt-oss .873 / .827.
+- **With task families as the unit the interval includes zero:** [-.005, .081].
+- *About two thirds of the lead in G104 came from the number of answers* (self-check .800 with 4 answers, .865 with 32).
+- *Judge:* .882; self-check with 32 answers minus judge -.018 [-.048, .013].
+- *Families.* GreyBox is better on code comments, billing corrections and action lists, the self-check on meeting notes and configuration changes.
+- *Written tokens* for 32 answers to the one question: 30.9k (Gemma-4), 8.4k (gpt-oss) per call.
+- *Paper.* The main text now gives the comparison at 32 answers each, and for Claude the one at 4 answers each.
