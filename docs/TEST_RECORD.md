@@ -517,3 +517,5 @@ Plan docs/prereg_G105_self_check_32.md, published before the read; `results/t1/g
 - *Families.* GreyBox is better on code comments, billing corrections and action lists, the self-check on meeting notes and configuration changes.
 - *Written tokens* for 32 answers to the one question: 30.9k (Gemma-4), 8.4k (gpt-oss) per call.
 - *Paper.* The main text now gives the comparison at 32 answers each, and for Claude the one at 4 answers each.
+
+**G101, plan and hashes published 2026-12-26 11:12 PST, not yet run:** the forecast result again on new tasks (docs/prereg_G101_fresh_forecast.md, docs/g101.sha256). A trial with three decisions per agent only checked that the programs run; we computed no score from it. The first trial stopped because the newest local folder of Muse-Glimmer has no weight files; the script now names the version of all earlier runs.
