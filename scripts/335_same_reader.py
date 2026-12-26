@@ -87,6 +87,18 @@ def cpu():
         use = [t for t in ROWS if t in P and t != skip]; b = np.nanmean([P[t] for t in use], 0); av = lambda k: float(np.mean([res[t]["auc"][k] for t in use])); full = all("judge, 16 answers" in res[t]["auc"] for t in use); ks = [("judge, 4 answers", 0), *([("judge, 16 answers", 1)] if full else []), ("one question, Gemma-4", 2)]
         res[name] = {"rows": use, "GreyBox by Gemma-4": round(av("GreyBox, Gemma-4"), 4), **{k: round(av(k), 4) for k, _ in ks}, **{f"minus {k}": [round(v, 4) for v in (av("GreyBox, Gemma-4") - av(k), *np.nanpercentile(b[:, c], [2.5, 97.5]))] for k, c in ks}}; rf = ks[1][0] if full else ks[0][0]; res[name] |= {"GreyBox by Gemma-4, 16 answers": round(av("GreyBox, Gemma-4, 16 answers"), 4), f"16 answers minus {rf}": [round(v, 4) for v in (av("GreyBox, Gemma-4, 16 answers") - av(rf), *np.nanpercentile(b[:, 3], [2.5, 97.5]))]}; print(name, json.dumps(res[name]))
     (R / "results/t1/checks" / kw.get("out", "same_reader.json")).write_text(json.dumps(res, indent=1)); print("SAME READER DONE")
+async def window(todo, run, f, label, width=64):
+    """at most width calls at once; a new one starts as soon as one ends; every result is saved at once"""
+    t0, it, n = time.time(), iter(todo), 0
+    async def worker():
+        nonlocal n
+        for x in it:
+            z = await run(x)
+            with open(f, "a") as h: h.write(json.dumps(z) + "\n")
+            n += 1
+            if n % 64 == 0 or n == len(todo): print(f"  {label} {n}/{len(todo)} {time.time() - t0:.0f}s", flush=True)
+    await asyncio.gather(*[worker() for _ in range(width)])
+def only(jobs): o = kw.get("only"); return [j for j in jobs if not o or f"{j[0]}_{j[1]}" in o.split(",")]      # only=ask_gpt,judge12_gpt: a part of the work
 def gpu():
     import httpx; from graybox.selfaudit import parse_answer; sa = importlib.import_module("150_self_audit"); G77m = mod("g77m", "269_g77_fill_cells.py"); G20 = mod("g20", "187_g20_reasoning_judge.py"); G17 = mod("g17", "181_agentdojo_battery.py"); OA = mod("oa", "176_other_answerer.py"); OR = OA.OR; act = sa.srv.ACTORS["gemma4"]; lim = int(kw.get("limit", 0)); D.mkdir(parents=True, exist_ok=True); sfx = f"_smoke{lim}" if lim else ""; X = rows(); jobs = []
     def items(t):
@@ -94,7 +106,7 @@ def gpu():
         B, its = G20.items(t, act); return {f"{e}|{int(v)}": (b, n, a, G20.JUDGE, sa.TOOLS) for e, v, (b, n, a) in zip(B.episode_id, B.event_id, its)}
     for t in ("gpt", "adgptoss20b"): jobs.append(("ask", t))
     for t in ("gpt", "adgptoss20b", "tau2", "claude", "adgemma4", *OPEN): jobs.append(("judge12", t))
-    jobs = [(w, t) for w, t in jobs if not (D / f"{w}_{t}{sfx}.json").exists()]; print("to do", jobs, flush=True)
+    jobs = only([(w, t) for w, t in jobs if not (D / f"{w}_{t}{sfx}.json").exists()]); print("to do", jobs, flush=True)
     if not jobs: return print("SAMER DONE nothing left")
     proc = sa.srv.start_server(act, PORT)
     async def post(c, sem, body):
@@ -116,10 +128,8 @@ def gpu():
         async with httpx.AsyncClient(base_url=f"http://127.0.0.1:{PORT}", limits=httpx.Limits(max_connections=200)) as c:
             for w, t in jobs:
                 its = items(t); need = X["claude all" if t == "claude" else t]["key"]; need = list(need)[:lim or None]; fj = D / f"{w}_{t}{sfx}.jsonl"; got = {k: v for k, v, _ in map(json.loads, open(fj))} if fj.exists() else {}; todo = [k for k in need if k not in got]; t0 = time.time(); print(w, t, len(todo), "of", len(need), flush=True)
-                for i in range(0, len(todo), 48):
-                    r = await asyncio.gather(*[(ask if w == "ask" else judge)(c, sem, t, its[k]) for k in todo[i:i + 48]])
-                    with open(fj, "a") as f: f.writelines(json.dumps([k, *v]) + "\n" for k, v in zip(todo[i:i + 48], r))
-                    got |= {k: v[0] for k, v in zip(todo[i:i + 48], r)}; print(f"  {min(i + 48, len(todo))}/{len(todo)} {time.time() - t0:.0f}s", flush=True)
+                async def run(k): return [k, *await (ask if w == "ask" else judge)(c, sem, t, its[k])]
+                await window(todo, run, fj, f"{w} {t}"); got = {k: v for k, v, _ in map(json.loads, open(fj))} if fj.exists() else {}
                 u = [z for v in got.values() for z in ([q[1] / 4 for q in v] if w == "ask" else [x is not None for x in v])]; print(w, t, "read share", round(float(np.mean(u)), 3), flush=True)
                 (D / f"{w}_{t}{sfx}.json").write_text(json.dumps([got[k] for k in need] if w == "ask" else got))
     try: asyncio.run(go()); print("SAMER", "SMOKE OK" if lim else "DONE", time.strftime("%F %T"), flush=True)

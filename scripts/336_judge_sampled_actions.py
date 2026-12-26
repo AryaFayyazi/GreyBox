@@ -29,7 +29,7 @@ def gpu():
     for a in OPEN: jobs.append(("fjudge", a))
     for t in ROWS1: jobs.append(("one12", t))
     for a in OPEN[1:]: jobs.append(("fask", a))
-    jobs = [(w, t) for w, t in jobs if not (D / f"{w}_{t}{sfx}.done").exists()]; print("to do", jobs, flush=True)
+    S.kw["only"] = kw.get("only", ""); jobs = S.only([(w, t) for w, t in jobs if not (D / f"{w}_{t}{sfx}.done").exists()]); print("to do", jobs, flush=True)
     if not jobs: return print("FJ DONE nothing left")
     proc = sa.srv.start_server(act, PORT)
     def work(w, t):
@@ -62,10 +62,8 @@ def gpu():
                 P = G21.G18.parse if t == "tau2" else parse_answer; v = [[P(z) for z in q] for q in tx]; v = v if w == "fask" else [sum(v, [])]; return [[sum(z is False for z in q), sum(z is not None for z in q)] for q in v], u
             for w, t in jobs:
                 J = work(w, t); f = D / f"{w}_{t}{sfx}.jsonl"; got = {json.loads(x)[0] for x in open(f)} if f.exists() else set(); todo = [j for j in J if j[0] not in got]; t0 = time.time(); print(w, t, len(todo), "of", len(J), flush=True)
-                for i in range(0, len(todo), 64):
-                    r = await asyncio.gather(*[one(w, t, b) for _, b in todo[i:i + 64]])
-                    with open(f, "a") as h: h.writelines(json.dumps([k, *x]) + "\n" for (k, _), x in zip(todo[i:i + 64], r))
-                    print(f"  {min(i + 64, len(todo))}/{len(todo)} {time.time() - t0:.0f}s", flush=True)
+                async def run(j): return [j[0], *await one(w, t, j[1])]
+                await S.window(todo, run, f, f"{w} {t}")
                 L = [json.loads(x)[1] for x in open(f)]; print(w, t, "read share", round(float(np.mean([v is not None for l in L for v in l] if w == "fjudge" else [q[1] / (2 if w == "fask" else 12) for l in L for q in l])), 3), flush=True); (D / f"{w}_{t}{sfx}.done").write_text(str(len(J)))
     try: asyncio.run(go()); print("FJ", "SMOKE OK" if lim else "DONE", time.strftime("%F %T"), flush=True)
     finally: proc.terminate()
