@@ -388,3 +388,11 @@ In the monitoring table the judge is always Gemma-4 with thinking. GreyBox's ans
 - *Result at ten inputs, level 5%* (test; development in brackets): GreyBox 89% (89) with 8 answers per question, 76% (75) with one; eight replies per input: 63% (64) and 60% (61) with two embedders, 41% (41) with the letter-by-letter kernel of Gao et al. False alarms 5.2% to 5.7%.
 - *By change.* The random direction removed from Llama-3.1 stays hidden (GreyBox 13%, replies 0%). On Llama-3.1 without the film direction, one answer per question notices 39%.
 - *Limits.* GreyBox sends 88 or 704 one-word requests per input, the replies 8 requests of 540 characters on average. Methods made for this purpose (Chauvin et al., ICML 2026) were not compared. The test shows that the answers changed; it does not show a change of the hidden geometry by itself.
+
+## The judge sees the same sampled actions (2026-12-25 16:22 PST, exploratory, G82's decisions, which were used before)
+- *Question.* GreyBox forecasts from eight sampled next actions of the agent. The judge in the paper read only the transcript. What if it scores the same actions?
+- *Result, mean of four open agents (AUC within template):* GreyBox with the agent's own answers .821; judge on the same actions .786, difference +.035 [-.005, .076]: **the lead is not clear**. Judge on the transcript .648; the actions lift the judge by +.139 [.070, .210]. GreyBox minus the transcript judge: +.173. One question about the actions, own answers: .755, GreyBox +.067 [.030, .107].
+- *By agent (GreyBox, judge):* Gemma-4 .899, .870; gpt-oss-20b .809, .850; Qwen3.8 .859, .724; Muse-Glimmer .718, .702. The judge leads on gpt-oss-20b.
+- *Limit of this comparison.* Two readers are mixed: each agent answers GreyBox's questions itself, and the judge is always Gemma-4 with thinking. Only for Gemma-4 is the reader the same.
+- *Next.* Gemma-4 answers the questions for the other three agents (part A), and a test on fresh decisions with one reader and equal answers (part B): `docs/prereg_G99_same_reader_forecast.md`. Both will be reported.
+- *Runs.* The GPU stages of scripts/335 and 336 now run in one job, most needed parts first (`scripts/345`), with a sliding window of calls. Prompts, sampling and seeds did not change.
