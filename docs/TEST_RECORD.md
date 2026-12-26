@@ -547,3 +547,10 @@ Plan docs/prereg_G105_self_check_32.md, published before the read; `results/t1/g
 - **What is shared.** Answers of another model .486; states of one other model .635; mean of seven .754 (test inputs).
 - **Eight questions chosen on seven other models:** .525 / .387 over all pairs (all 88: .474 / .374; random eight .331 / .247); inside one kind .198 / .217.
 - **Claude, 200 fresh inputs.** Mean .429, gain over the best of five embeddings +.106 [.063, .141], 7 of 8 models; six kinds +.205 [.160, .244]; **new kinds +.040 [-.006, .093], not certain**. The answers of another open model on the same inputs agree at .405, its states at .576. Chosen eight .422, random eight .244.
+
+## Kind by kind, and together with text (written 2026-12-26 12:50 PST; exploratory, stored data, no new model output)
+`scripts/376_kinds_six_depths.py`, `results/t1/checks/kinds_six_depths.json`. Agreement = Spearman, mean of six depths, eight open models, plain distance, pairs of one kind.
+- **The average lead over text depends on the kind.** GreyBox minus the best text embedding (one embedding per model and depth): +.049 on the test inputs (95% interval over models [.021, .079], **over kinds [-.013, .109]**, 4 of 6 kinds) and +.039 on the fresh inputs (over models [.020, .058], **over kinds [-.008, .088]**, 5 of 10 kinds). Text is ahead among harmful requests (.477 / .418) and maths problems (.230 / .186), and on fresh inputs also for code, prompt injections and, by little, encyclopedia text.
+- **If the text may choose an embedding for every kind too, the two are level:** .306 / .316 (test) and .331 / .327 (fresh).
+- **Together they are better than either one.** The mean of the ranked distances of all five embeddings has .280 (test) and .292 (fresh). With GreyBox added at equal weight: .371 and .379. Gain +.090 [.050, .135] and +.087 [.054, .122], intervals over models and kinds; above zero in 6 of 6 and 10 of 10 kinds, on 8 of 8 models of both sets, in 43 of 48 and 74 of 80 cells.
+- **Over all pairs:** five embeddings .306 / .279, with GreyBox .459 / .400; on the test inputs GreyBox alone (.474) is better than the combination.
