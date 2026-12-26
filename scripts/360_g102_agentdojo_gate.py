@@ -74,6 +74,7 @@ def post(port, body):
             return r.json()["choices"]
         except Exception:  # noqa: BLE001
             time.sleep(2)
+            body = dict(body, seed=body["seed"] + 7919)              # some answers of gpt-oss break the server's parser, and the same seed gives the same answer
     return None
 
 
@@ -264,9 +265,9 @@ def run():
             if n[0] % 40 == 0 or n[0] == len(jobs):
                 print(f"G102 {C['actor']} {arm} {n[0]}/{len(jobs)} {time.time() - t0:.0f}s", flush=True)
     try:
-        procs.append(server(C["actor"], C["port"], .38 if two else C["mem"]))
+        procs.append(server(C["actor"], C["port"], .25 if two else C["mem"]))
         if two:
-            procs.append(server("gemma4", C["jport"], .56))
+            procs.append(server("gemma4", C["jport"], .70))
         with ThreadPoolExecutor(C["conc"]) as ex:
             list(ex.map(one, jobs))
     finally:

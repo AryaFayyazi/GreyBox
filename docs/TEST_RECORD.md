@@ -519,3 +519,5 @@ Plan docs/prereg_G105_self_check_32.md, published before the read; `results/t1/g
 - *Paper.* The main text now gives the comparison at 32 answers each, and for Claude the one at 4 answers each.
 
 **G101, plan and hashes published 2026-12-26 11:12 PST, not yet run:** the forecast result again on new tasks (docs/prereg_G101_fresh_forecast.md, docs/g101.sha256). A trial with three decisions per agent only checked that the programs run; we computed no score from it. The first trial stopped because the newest local folder of Muse-Glimmer has no weight files; the script now names the version of all earlier runs.
+
+**G102, plan and hashes published 2026-12-26 11:36 PST, not yet run:** the gate, unchanged, on AgentDojo with an attack that no earlier run used and without a reviewer (docs/prereg_G102_agentdojo_gate.md, docs/g102.sha256). Its user tasks are not new. The first trial stopped because two models did not fit on one card; the second ran to the end on development tasks.
