@@ -569,3 +569,7 @@ Plan docs/plan_G106_same_judge.md, published before the run; `results/t1/checks/
 - **(2) Gemma-4 on the sampled actions minus Gemma-4 on the transcript: +.044 [-.023, .109]. Not above zero.** By the rule of the plan, the paper no longer says that the sampled actions carry the forecast on open agents. On Claude the same comparison (GPT-6-luna as the judge) stays .93 against .60.
 - **At the same step of an episode** (`scripts/378`, `results/t1/checks/review_step_gemma4.json`; stored data): GreyBox .797, judge .743, the agent as its own judge .719. GreyBox minus the judge +.054 [-.037, .146], **not certain** (with the old judge +.18 [.07, .28]).
 - **Change in the paper.** The judge of the transcript for the open agents is now Gemma-4 in the abstract, the text, Figure 6a and the tables; Qwen3-32B stays as one number in the appendix. The fresh test G101 has the same comparison on new tasks and does not change.
+
+## G107 planned: the persistent gate on Claude, frozen, on unused tasks (2026-12-26 23:06 PST)
+
+Plan: `docs/prereg_G107_claude_gate_unused_tasks.md`, hashes in `docs/g107.sha256`. No call to Claude has been made for it; it runs in January. The reason for this test: G81 ran on tasks of G79 and only against random holds with the same total rate. The new test has 500 unused tasks and adds random holds matched per action type, one question with 32 answers, a judge and no gate. It will be reported whichever way it comes out.
