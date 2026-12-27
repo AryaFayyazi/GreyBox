@@ -573,3 +573,7 @@ Plan docs/plan_G106_same_judge.md, published before the run; `results/t1/checks/
 ## G107 planned: the persistent gate on Claude, frozen, on unused tasks (2026-12-26 23:06 PST)
 
 Plan: `docs/prereg_G107_claude_gate_unused_tasks.md`, hashes in `docs/g107.sha256`. No call to Claude has been made for it; it runs in January. The reason for this test: G81 ran on tasks of G79 and only against random holds with the same total rate. The new test has 500 unused tasks and adds random holds matched per action type, one question with 32 answers, a judge and no gate. It will be reported whichever way it comes out.
+
+## G108 planned: the exact twins of G104 read by Claude (2026-12-27 00:26 PST)
+
+Plan: `docs/prereg_G108_claude_exact_twins.md`, hashes in `docs/g108.sha256`. No Claude answer on these pairs exists; it runs in January. The same 455 pairs as in G104, with one question at 32 answers and Claude itself as a judge. It will be reported whichever way it comes out.
