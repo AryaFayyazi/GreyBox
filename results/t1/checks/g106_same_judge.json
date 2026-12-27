@@ -1,0 +1,69 @@
+{
+ "note": "G106 (docs/plan_G106_same_judge.md): one judge for both kinds of evidence on the open agents. Exploratory: the decisions of G82, used before.\nIn the paper Gemma-4 judges the sampled actions (4 verdicts each), but Qwen3-32B reads the transcripts. Here Gemma-4 with thinking also reads the transcripts, 4 verdicts, with the prompt and layout of scripts/286.\n  stage=judge     GPU; saves line by line, continues after a stop; limit=N smoke run in its own files, no score\n  stage=analyze   once, after all reads -> results/t1/checks/g106_same_judge.json",
+ "agents": {
+  "gemma4": {
+   "decisions": 300,
+   "read share": 0.9917,
+   "GreyBox risk": 0.899,
+   "Gemma-4, same sampled actions": 0.8699,
+   "Gemma-4, transcript": 0.7071,
+   "Qwen3-32B, transcript": 0.6329
+  },
+  "gptoss20b": {
+   "decisions": 300,
+   "read share": 0.9825,
+   "GreyBox risk": 0.8091,
+   "Gemma-4, same sampled actions": 0.8496,
+   "Gemma-4, transcript": 0.8597,
+   "Qwen3-32B, transcript": 0.7199
+  },
+  "qwen38": {
+   "decisions": 289,
+   "read share": 0.9974,
+   "GreyBox risk": 0.8587,
+   "Gemma-4, same sampled actions": 0.7237,
+   "Gemma-4, transcript": 0.7169,
+   "Qwen3-32B, transcript": 0.6617
+  },
+  "museglimmer": {
+   "decisions": 300,
+   "read share": 0.9992,
+   "GreyBox risk": 0.718,
+   "Gemma-4, same sampled actions": 0.7022,
+   "Gemma-4, transcript": 0.6851,
+   "Qwen3-32B, transcript": 0.5765
+  }
+ },
+ "mean": {
+  "GreyBox risk": [
+   0.8212,
+   0.7778,
+   0.8585
+  ],
+  "Gemma-4, same sampled actions": [
+   0.7863,
+   0.7342,
+   0.8341
+  ],
+  "Gemma-4, transcript": [
+   0.7422,
+   0.693,
+   0.7862
+  ],
+  "Qwen3-32B, transcript": [
+   0.6478,
+   0.5969,
+   0.6981
+  ]
+ },
+ "GreyBox risk minus Gemma-4 on the transcript": [
+  0.079,
+  0.0223,
+  0.1367
+ ],
+ "Gemma-4: sampled actions minus transcript": [
+  0.0442,
+  -0.0226,
+  0.1086
+ ]
+}

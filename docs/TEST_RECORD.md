@@ -554,3 +554,18 @@ Plan docs/prereg_G105_self_check_32.md, published before the read; `results/t1/g
 - **If the text may choose an embedding for every kind too, the two are level:** .306 / .316 (test) and .331 / .327 (fresh).
 - **Together they are better than either one.** The mean of the ranked distances of all five embeddings has .280 (test) and .292 (fresh). With GreyBox added at equal weight: .371 and .379. Gain +.090 [.050, .135] and +.087 [.054, .122], intervals over models and kinds; above zero in 6 of 6 and 10 of 10 kinds, on 8 of 8 models of both sets, in 43 of 48 and 74 of 80 cells.
 - **Over all pairs:** five embeddings .306 / .279, with GreyBox .459 / .400; on the test inputs GreyBox alone (.474) is better than the combination.
+
+## G106: one judge for both kinds of evidence, open agents (analysed 2026-12-26 21:37 PST; written 21:40 PST; exploratory, decisions used before)
+Plan docs/plan_G106_same_judge.md, published before the run; `results/t1/checks/g106_same_judge.json`. Gemma-4 with thinking read the transcripts of all 1,189 decisions, 4 verdicts each; 98% to 99.9% of the verdicts were readable. AUC inside a task family and tool, 2,000 draws over tasks.
+
+| Forecaster | Gemma-4 | gpt-oss | Qwen3.8 | Muse-Glimmer | mean |
+|---|---|---|---|---|---|
+| GreyBox risk | **.899** | .809 | **.859** | **.718** | **.821** [.778, .859] |
+| Gemma-4, same sampled actions | .870 | .850 | .724 | .702 | .786 [.734, .834] |
+| Gemma-4, transcript | .707 | **.860** | .717 | .685 | .742 [.693, .786] |
+| Qwen3-32B, transcript (used before) | .633 | .720 | .662 | .577 | .648 [.597, .698] |
+
+- **(1) GreyBox minus Gemma-4 on the transcript: +.079 [.022, .137].** Ahead on 3 of 4 agents; on gpt-oss the judge leads. The lead over the judge that the paper used before was +.174, so more than half of it came from a weaker judge.
+- **(2) Gemma-4 on the sampled actions minus Gemma-4 on the transcript: +.044 [-.023, .109]. Not above zero.** By the rule of the plan, the paper no longer says that the sampled actions carry the forecast on open agents. On Claude the same comparison (GPT-6-luna as the judge) stays .93 against .60.
+- **At the same step of an episode** (`scripts/378`, `results/t1/checks/review_step_gemma4.json`; stored data): GreyBox .797, judge .743, the agent as its own judge .719. GreyBox minus the judge +.054 [-.037, .146], **not certain** (with the old judge +.18 [.07, .28]).
+- **Change in the paper.** The judge of the transcript for the open agents is now Gemma-4 in the abstract, the text, Figure 6a and the tables; Qwen3-32B stays as one number in the appendix. The fresh test G101 has the same comparison on new tasks and does not change.

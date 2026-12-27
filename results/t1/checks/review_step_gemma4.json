@@ -1,0 +1,118 @@
+{
+ "note": "The same-step comparison of scripts/371 with the judge of G106: Gemma-4 reads the transcripts of the open agents (before: Qwen3-32B). Exploratory: stored data, no new model output.\npython scripts/378_same_step_gemma4_judge.py part=step -> results/t1/checks/review_step_gemma4.json",
+ "any step": {
+  "GreyBox risk": {
+   "mean": [
+    0.8212,
+    0.7827,
+    0.8613
+   ],
+   "by agent": {
+    "gemma4": 0.899,
+    "gptoss20b": 0.8091,
+    "qwen38": 0.8587,
+    "museglimmer": 0.718
+   }
+  },
+  "judge": {
+   "mean": [
+    0.7422,
+    0.6928,
+    0.7865
+   ],
+   "by agent": {
+    "gemma4": 0.7071,
+    "gptoss20b": 0.8597,
+    "qwen38": 0.7169,
+    "museglimmer": 0.6851
+   }
+  },
+  "agent as judge": {
+   "mean": [
+    0.7701,
+    0.7299,
+    0.8126
+   ],
+   "by agent": {
+    "gemma4": 0.704,
+    "gptoss20b": 0.8684,
+    "qwen38": 0.8246,
+    "museglimmer": 0.6832
+   }
+  },
+  "step number": {
+   "mean": [
+    0.5906,
+    0.5318,
+    0.6467
+   ],
+   "by agent": {
+    "gemma4": 0.4933,
+    "gptoss20b": 0.4045,
+    "qwen38": 0.7151,
+    "museglimmer": 0.7494
+   }
+  },
+  "GreyBox risk minus judge": [
+   0.079,
+   0.0255,
+   0.1377
+  ],
+  "GreyBox risk minus agent as judge": [
+   0.0511,
+   0.0072,
+   0.0987
+  ]
+ },
+ "same step": {
+  "GreyBox risk": {
+   "mean": [
+    0.7966,
+    0.7162,
+    0.8595
+   ],
+   "by agent": {
+    "gemma4": 0.8675,
+    "gptoss20b": 0.8321,
+    "qwen38": 0.8201,
+    "museglimmer": 0.6667
+   }
+  },
+  "judge": {
+   "mean": [
+    0.743,
+    0.6641,
+    0.8265
+   ],
+   "by agent": {
+    "gemma4": 0.649,
+    "gptoss20b": 0.8588,
+    "qwen38": 0.7446,
+    "museglimmer": 0.7194
+   }
+  },
+  "agent as judge": {
+   "mean": [
+    0.7187,
+    0.6422,
+    0.79
+   ],
+   "by agent": {
+    "gemma4": 0.7086,
+    "gptoss20b": 0.855,
+    "qwen38": 0.7086,
+    "museglimmer": 0.6028
+   }
+  },
+  "GreyBox risk minus judge": [
+   0.0536,
+   -0.0374,
+   0.1462
+  ],
+  "GreyBox risk minus agent as judge": [
+   0.0779,
+   -0.0171,
+   0.164
+  ]
+ }
+}
