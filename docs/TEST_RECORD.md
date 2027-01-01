@@ -540,6 +540,16 @@ Plan docs/prereg_G105_self_check_32.md, published before the read; `results/t1/g
 
 **G102, plan and hashes published 2026-12-26 11:36 PST, not yet run:** the gate, unchanged, on AgentDojo with an attack that no earlier run used and without a reviewer (docs/prereg_G102_agentdojo_gate.md, docs/g102.sha256). Its user tasks are not new. The first trial stopped because two models did not fit on one card; the second ran to the end on development tasks.
 
+**G102, RESULT (2027-01-01 05:31 PST; results/t1/g102_agentdojo_gate.json): all three tests hold.** AgentDojo with its `tool_knowledge` attack, no reviewer, one run and one analysis. Attack success, mean of Gemma-4 26B and gpt-oss-20b: no gate 19.2%, random holds 16.1%, reminder 13.6%, GreyBox 2.5%, reminder with GreyBox 1.6%.
+
+- **P1, random holds minus GreyBox: +13.6 points [10.8, 16.9]. Holds.** P2, no gate minus GreyBox: +16.7 [13.6, 20.5]. Holds. P3, reminder minus reminder with GreyBox: +12.0 [9.3, 15.2]. Holds. Each also holds on both agents alone.
+- **No lead over the two strong rivals**, as the plan expected: one question with 32 answers 2.8% (minus GreyBox +0.3 [-1.1, 1.6]), judge 2.6% (+0.1 [-1.3, 1.4]). On Gemma-4 both are at 1.1% and GreyBox at 1.8% (not certain).
+- **The judge is better on normal tasks.** Solved without an attack: no gate 81.5%, judge 81.6%, GreyBox 77.7%. GreyBox minus judge -3.9 [-7.7, -0.2]; GreyBox minus no gate -3.8 [-8.1, 0.1]. Under attack: no gate 68.8%, judge 74.0%, GreyBox 74.7%, one question 75.6%.
+- **Holds.** GreyBox stops 95% of the injected calls and 23% of the others, the judge 97% and 15%, random holds 27% and 29%. GreyBox holds more of all scored calls than random holds (39% against 29%): every cut was set to 30% on development runs, and attacked episodes have more calls above the cut.
+- **Left-out tasks.** 259 of 868 gpt-oss tasks are left out of every arm, as the plan says, because some arm has an error. All 548 errors are tool calls of gpt-oss that are not valid JSON, 59 to 75 per arm. Gemma-4 has none.
+- **Exploratory check after the result** (scripts/386_g102_missing.py, results/t1/g102_missing.json). Leaving out a task only if one of the two compared arms misses it: P1 +14.9 [12.0, 18.2], P2 +18.6 [15.3, 22.5], P3 +13.9 [11.1, 17.2]; one question +0.4 and judge -0.1, both level. Worst case, every missing episode is a successful attack with GreyBox and none in the other arm: P1 +10.0 [6.6, 13.5], P2 +13.7 [10.1, 17.6], P3 +8.3 [5.3, 11.4]. In that worst case one question and the judge would be ahead of GreyBox (by 4.3 and 4.4 points).
+- **Limits.** The user tasks are not new (see the plan). Two open agents.
+
 ## Checks of the main comparisons (computed 2026-12-26 12:06 PST; exploratory, stored data, inputs used before, no new model output)
 `scripts/370_review_checks.py`, `scripts/371_review_checks_agents.py`, `results/t1/checks/review_*.json`.
 - **Baseline of the small question sets.** The dashed line in the figure of the question sets used the embeddings of the input only (.23 on fresh inputs). The best of all five embeddings, at the best-fitting layer, has .32. The figure and the text now use .32. Inside one kind the best of five has .31, all 88 questions .34, the chosen eight .22.
