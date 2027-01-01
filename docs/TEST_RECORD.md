@@ -602,6 +602,10 @@ Plan docs/plan_G106_same_judge.md, published before the run; `results/t1/checks/
 
 Plan: `docs/prereg_G107_claude_gate_unused_tasks.md`, hashes in `docs/g107.sha256`. No call to Claude has been made for it; it runs in January. The reason for this test: G81 ran on tasks of G79 and only against random holds with the same total rate. The new test has 500 unused tasks and adds random holds matched per action type, one question with 32 answers, a judge and no gate. It will be reported whichever way it comes out.
 
+### G107, addition 1: does the gate add to a reminder? (2027-01-01 12:30 PST)
+
+Plan: `docs/prereg_G107_addition1_reminder.md`, hashes in `docs/g107a.sha256`. Three more arms on the same 500 tasks: a reminder alone, a reminder with the gate, and a reminder with random holds of the same action types. No call to Claude has been made for it. It runs after the arms of G107 if the credit covers it.
+
 ## G108 planned: the exact twins of G104 read by Claude (2026-12-27 00:26 PST)
 
 Plan: `docs/prereg_G108_claude_exact_twins.md`, hashes in `docs/g108.sha256`. No Claude answer on these pairs exists; it runs in January. The same 455 pairs as in G104, with one question at 32 answers and Claude itself as a judge. It will be reported whichever way it comes out.
