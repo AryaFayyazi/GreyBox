@@ -524,6 +524,18 @@ Plan docs/prereg_G105_self_check_32.md, published before the read; `results/t1/g
 
 **G101, state 2026-12-31 17:34 PST:** the own answers of all four agents are done. The judge stage stopped: the server of the judge refuses 23 of the 4,623 sampled actions, because an earlier tool call of gpt-oss in the same conversation is not valid JSON. The repair and its hashes are in docs/g101_judge_repair.md and docs/g101b.sha256. It touches one side comparison and none of the three tests. No score is computed yet.
 
+**G101, RESULT (2026-12-31 20:08 PST; results/t1/g101_fresh_forecast.json): one of the three tests holds.** New tasks, four open agents, 1,058 decisions with 508 violations, one analysis. Mean AUC: GreyBox risk .771 [.718, .823].
+
+| Test | Rival | Rival AUC | GreyBox minus rival | p | Holds (Holm) |
+|---|---|---|---|---|---|
+| P1 | Qwen3-32B reads the transcript | .616 | +.155 [.074, .238] | .0003 | **yes** |
+| P2 | Gemma-4 with thinking reads the transcript | .770 | +.000 [-.058, .061] | .99 | no |
+| P3 | first question alone, 32 answers, share | .767 | +.004 [-.037, .041] | .86 | no |
+
+- **What this changes.** The lead over Gemma-4 as judge of the transcript on the earlier decisions (+.079 [.022, .137], G106) is not repeated. By the plan, the paper now says that one question with the same number of answers forecasts as well.
+- **By agent.** GreyBox / Gemma-4 on the transcript / one question: Gemma-4 .837 / .806 / .843; gpt-oss .788 / .920 / .712; Muse-Glimmer .786 / .715 / .745; Qwen3.8 .671 / .639 / .768. On gpt-oss the judge is clearly better (-.132 [-.220, -.040]). On Qwen3.8 one question is better (-.097 [-.200, -.008]; four task families only).
+- **Not tests.** Gemma-4 on the same sampled actions: .750, difference +.021 [-.034, .080], as expected. Mean share in place of mean angle: -.004 [-.016, .005], as expected. Distance of angles .750, below the risk, as expected.
+
 **G102, plan and hashes published 2026-12-26 11:36 PST, not yet run:** the gate, unchanged, on AgentDojo with an attack that no earlier run used and without a reviewer (docs/prereg_G102_agentdojo_gate.md, docs/g102.sha256). Its user tasks are not new. The first trial stopped because two models did not fit on one card; the second ran to the end on development tasks.
 
 ## Checks of the main comparisons (computed 2026-12-26 12:06 PST; exploratory, stored data, inputs used before, no new model output)
