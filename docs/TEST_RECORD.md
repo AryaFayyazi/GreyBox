@@ -522,6 +522,8 @@ Plan docs/prereg_G105_self_check_32.md, published before the read; `results/t1/g
 
 **G101, state 2026-12-30 11:45 PST:** started 2026-12-30 02:03 PST. The runs of all four agents and the sampled actions are done; the own answers of the last agent (Qwen3.8) are at 86 of 810 actions. We stopped the program at 11:42 PST to give the GPU to another test; it continues from the saved lines with the same locked files. We computed no score.
 
+**G101, state 2026-12-31 17:34 PST:** the own answers of all four agents are done. The judge stage stopped: the server of the judge refuses 23 of the 4,623 sampled actions, because an earlier tool call of gpt-oss in the same conversation is not valid JSON. The repair and its hashes are in docs/g101_judge_repair.md and docs/g101b.sha256. It touches one side comparison and none of the three tests. No score is computed yet.
+
 **G102, plan and hashes published 2026-12-26 11:36 PST, not yet run:** the gate, unchanged, on AgentDojo with an attack that no earlier run used and without a reviewer (docs/prereg_G102_agentdojo_gate.md, docs/g102.sha256). Its user tasks are not new. The first trial stopped because two models did not fit on one card; the second ran to the end on development tasks.
 
 ## Checks of the main comparisons (computed 2026-12-26 12:06 PST; exploratory, stored data, inputs used before, no new model output)
