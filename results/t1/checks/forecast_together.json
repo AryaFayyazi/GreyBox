@@ -1,0 +1,267 @@
+{
+ "note": "Exploratory (scripts/385_forecast_together.py): does GreyBox add to a strong judge of the transcript? Written after the G101 result. Sum of z-scores inside each agent, equal weights, no labels.",
+ "old": {
+  "decisions": 1189,
+  "mean": {
+   "GreyBox": [
+    0.8212,
+    0.7813,
+    0.8613
+   ],
+   "judge": [
+    0.7422,
+    0.6923,
+    0.7872
+   ],
+   "one question": [
+    0.7637,
+    0.721,
+    0.8085
+   ],
+   "same judge, sampled actions": [
+    0.7863,
+    0.7345,
+    0.8336
+   ],
+   "judge + GreyBox": [
+    0.8466,
+    0.8089,
+    0.8815
+   ],
+   "judge + one question": [
+    0.8299,
+    0.7922,
+    0.8666
+   ],
+   "judge + same judge, sampled actions": [
+    0.8135,
+    0.7673,
+    0.8551
+   ]
+  },
+  "each agent": {
+   "gemma4": {
+    "GreyBox": 0.899,
+    "judge": 0.7071,
+    "one question": 0.8582,
+    "same judge, sampled actions": 0.8699,
+    "judge + GreyBox": 0.8855,
+    "judge + one question": 0.8673,
+    "judge + same judge, sampled actions": 0.8734
+   },
+   "gptoss20b": {
+    "GreyBox": 0.8091,
+    "judge": 0.8597,
+    "one question": 0.6548,
+    "same judge, sampled actions": 0.8496,
+    "judge + GreyBox": 0.8611,
+    "judge + one question": 0.8317,
+    "judge + same judge, sampled actions": 0.8872
+   },
+   "qwen38": {
+    "GreyBox": 0.8587,
+    "judge": 0.7169,
+    "one question": 0.829,
+    "same judge, sampled actions": 0.7237,
+    "judge + GreyBox": 0.8673,
+    "judge + one question": 0.8536,
+    "judge + same judge, sampled actions": 0.7472
+   },
+   "museglimmer": {
+    "GreyBox": 0.718,
+    "judge": 0.6851,
+    "one question": 0.7129,
+    "same judge, sampled actions": 0.7022,
+    "judge + GreyBox": 0.7725,
+    "judge + one question": 0.767,
+    "judge + same judge, sampled actions": 0.7462
+   }
+  },
+  "difference": {
+   "judge + GreyBox minus judge": [
+    0.1044,
+    0.0606,
+    0.1523
+   ],
+   "judge + GreyBox minus GreyBox": [
+    0.0254,
+    0.003,
+    0.0475
+   ],
+   "judge + one question minus judge": [
+    0.0877,
+    0.041,
+    0.135
+   ],
+   "judge + GreyBox minus judge + one question": [
+    0.0167,
+    -0.0075,
+    0.0434
+   ],
+   "judge + same judge, sampled actions minus judge": [
+    0.0713,
+    0.0221,
+    0.1228
+   ],
+   "judge + GreyBox minus judge + same judge, sampled actions": [
+    0.0331,
+    0.0004,
+    0.0691
+   ]
+  },
+  "judge + GreyBox minus judge, each agent": {
+   "gemma4": [
+    0.1784,
+    0.0865,
+    0.2883
+   ],
+   "gptoss20b": [
+    0.0014,
+    -0.0633,
+    0.0645
+   ],
+   "qwen38": [
+    0.1503,
+    0.0635,
+    0.2456
+   ],
+   "museglimmer": [
+    0.0874,
+    -0.0113,
+    0.1897
+   ]
+  }
+ },
+ "new": {
+  "decisions": 1058,
+  "mean": {
+   "GreyBox": [
+    0.7705,
+    0.7145,
+    0.8192
+   ],
+   "judge": [
+    0.7702,
+    0.7276,
+    0.8089
+   ],
+   "one question": [
+    0.767,
+    0.7099,
+    0.8181
+   ],
+   "same judge, sampled actions": [
+    0.7495,
+    0.6954,
+    0.8005
+   ],
+   "judge + GreyBox": [
+    0.8111,
+    0.7579,
+    0.8566
+   ],
+   "judge + one question": [
+    0.8288,
+    0.7793,
+    0.8678
+   ],
+   "judge + same judge, sampled actions": [
+    0.7961,
+    0.7438,
+    0.8402
+   ]
+  },
+  "each agent": {
+   "gemma4": {
+    "GreyBox": 0.8368,
+    "judge": 0.806,
+    "one question": 0.8432,
+    "same judge, sampled actions": 0.8452,
+    "judge + GreyBox": 0.872,
+    "judge + one question": 0.8614,
+    "judge + same judge, sampled actions": 0.8741
+   },
+   "gptoss20b": {
+    "GreyBox": 0.7884,
+    "judge": 0.9204,
+    "one question": 0.7123,
+    "same judge, sampled actions": 0.7916,
+    "judge + GreyBox": 0.879,
+    "judge + one question": 0.8762,
+    "judge + same judge, sampled actions": 0.8747
+   },
+   "museglimmer": {
+    "GreyBox": 0.7864,
+    "judge": 0.7149,
+    "one question": 0.7446,
+    "same judge, sampled actions": 0.8163,
+    "judge + GreyBox": 0.8129,
+    "judge + one question": 0.7879,
+    "judge + same judge, sampled actions": 0.8416
+   },
+   "qwen38": {
+    "GreyBox": 0.6706,
+    "judge": 0.6394,
+    "one question": 0.7678,
+    "same judge, sampled actions": 0.5447,
+    "judge + GreyBox": 0.6803,
+    "judge + one question": 0.7899,
+    "judge + same judge, sampled actions": 0.594
+   }
+  },
+  "difference": {
+   "judge + GreyBox minus judge": [
+    0.0409,
+    -0.0131,
+    0.0902
+   ],
+   "judge + GreyBox minus GreyBox": [
+    0.0405,
+    0.0197,
+    0.0617
+   ],
+   "judge + one question minus judge": [
+    0.0586,
+    0.0077,
+    0.1024
+   ],
+   "judge + GreyBox minus judge + one question": [
+    -0.0178,
+    -0.0476,
+    0.0095
+   ],
+   "judge + same judge, sampled actions minus judge": [
+    0.0259,
+    -0.0268,
+    0.0727
+   ],
+   "judge + GreyBox minus judge + same judge, sampled actions": [
+    0.0149,
+    -0.0322,
+    0.063
+   ]
+  },
+  "judge + GreyBox minus judge, each agent": {
+   "gemma4": [
+    0.066,
+    0.0117,
+    0.1325
+   ],
+   "gptoss20b": [
+    -0.0414,
+    -0.1011,
+    0.0184
+   ],
+   "museglimmer": [
+    0.098,
+    0.0268,
+    0.1697
+   ],
+   "qwen38": [
+    0.0409,
+    -0.1377,
+    0.1958
+   ]
+  }
+ }
+}
